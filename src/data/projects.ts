@@ -13,6 +13,8 @@ export const projects: ProjectSummary[] = [
       'An attendance platform for SMK Citra Negara Depok, used by more than 2,000 people. Students submit attendance with photo and location evidence; teachers and staff review requests and manage school-wide reporting.',
     thumbnail: {
       src: '/images/project/absensi-cn/hero-overview.png',
+      srcSet:
+        '/images/project/absensi-cn/hero-overview-960.webp 960w, /images/project/absensi-cn/hero-overview-1600.webp 1600w',
       alt: 'Citra Negara Attendance System landing page introducing the school attendance service.',
     },
     stack: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Go', 'MySQL'],

@@ -121,16 +121,22 @@ const detailsBySlug: Partial<Record<string, ProjectDetails>> = {
     gallery: [
       {
         src: '/images/project/absensi-cn/hero-overview.png',
+        srcSet:
+          '/images/project/absensi-cn/hero-overview-960.webp 960w, /images/project/absensi-cn/hero-overview-1600.webp 1600w',
         alt: 'Citra Negara Attendance System landing page introducing the school attendance service.',
         label: 'Product overview',
       },
       {
         src: '/images/project/absensi-cn/attendance-flow.png',
+        srcSet:
+          '/images/project/absensi-cn/attendance-flow-960.webp 960w, /images/project/absensi-cn/attendance-flow-1600.webp 1600w',
         alt: 'Attendance guidance showing the sign-in, photo evidence, location, and review steps.',
         label: 'Attendance flow',
       },
       {
         src: '/images/project/absensi-cn/student-login.png',
+        srcSet:
+          '/images/project/absensi-cn/student-login-960.webp 960w, /images/project/absensi-cn/student-login-1600.webp 1600w',
         alt: 'Citra Negara student sign-in screen with empty NIS and password fields.',
         label: 'Student login',
       },
