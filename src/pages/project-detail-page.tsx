@@ -1,6 +1,7 @@
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { MediaPlaceholder } from '@/components/common/media-placeholder'
+import { ResponsiveImage } from '@/components/common/responsive-image'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { getProjectBySlug } from '@/data/project-details'
 import { projects } from '@/data/projects'
@@ -62,11 +63,15 @@ export default function ProjectDetailPage() {
         <figure className="case-hero-cover">
           <MediaPlaceholder
             src={project.thumbnail?.src}
+            srcSet={project.thumbnail?.srcSet}
+            sizes="(max-width: 760px) calc(100vw - 2.5rem), (max-width: 1440px) 46vw, 42rem"
             alt={project.thumbnail?.alt}
             label={project.thumbnail?.label ?? project.name}
             hint={project.thumbnail?.src ? undefined : 'Project screenshot coming soon'}
             aspect="wide"
             preview
+            loading="eager"
+            fetchPriority="high"
             className="case-cover-visual"
           />
         </figure>
@@ -159,6 +164,8 @@ export default function ProjectDetailPage() {
               <figure key={item.label}>
                 <MediaPlaceholder
                   src={item.src}
+                  srcSet={item.srcSet}
+                  sizes="(max-width: 760px) calc(100vw - 2.5rem), 38vw"
                   alt={item.alt}
                   label={item.label}
                   hint={item.hint ?? (item.src ? undefined : 'Screenshot coming soon')}
@@ -195,11 +202,15 @@ export default function ProjectDetailPage() {
               >
                 <span className="project-recommendation-image">
                   {item.thumbnail?.src && (
-                    <img
+                    <ResponsiveImage
                       src={item.thumbnail.src}
+                      srcSet={item.thumbnail.srcSet}
+                      sizes="(max-width: 760px) calc(100vw - 2.5rem), 24vw"
                       alt={item.thumbnail.alt}
                       loading="lazy"
                       decoding="async"
+                      className="size-full"
+                      imageClassName="size-full object-cover"
                     />
                   )}
                   <span className="project-recommendation-index">

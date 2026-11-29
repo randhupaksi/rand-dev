@@ -32,6 +32,7 @@ export type ProjectSummary = {
   summary: string
   thumbnail?: {
     src?: string
+    srcSet?: string
     alt: string
     label?: string
     hint?: string
@@ -48,6 +49,7 @@ export type ProjectDetails = {
   caseStudy: CaseStudyBlock[]
   gallery?: {
     src?: string
+    srcSet?: string
     alt: string
     label: string
     hint?: string

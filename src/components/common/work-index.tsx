@@ -1,5 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
+
+import { ResponsiveImage } from '@/components/common/responsive-image'
 import type { ProjectSummary } from '@/types/project'
 
 export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
@@ -18,7 +20,16 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
           <span className="work-index-stack">{project.stack.slice(0, 3).join(' / ')}</span>
           {project.thumbnail?.src && (
             <figure className="work-index-image">
-              <img src={project.thumbnail.src} alt={project.thumbnail.alt} loading="lazy" />
+              <ResponsiveImage
+                src={project.thumbnail.src}
+                srcSet={project.thumbnail.srcSet}
+                sizes="(max-width: 900px) calc(100vw - 3rem), 18vw"
+                alt={project.thumbnail.alt}
+                loading="lazy"
+                decoding="async"
+                className="size-full"
+                imageClassName="size-full object-cover"
+              />
             </figure>
           )}
           <Link

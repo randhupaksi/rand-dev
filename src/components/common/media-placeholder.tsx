@@ -1,6 +1,7 @@
 import { Eye, Image as ImageIcon } from 'lucide-react'
 import { useState, type HTMLAttributes } from 'react'
 
+import { ResponsiveImage } from '@/components/common/responsive-image'
 import { Modal, ModalContent, ModalTitle, ModalTrigger } from '@/components/ui/modal'
 import { cn } from '@/lib/utils'
 
@@ -8,10 +9,14 @@ type MediaPlaceholderProps = HTMLAttributes<HTMLDivElement> & {
   label?: string
   hint?: string
   src?: string
+  srcSet?: string
+  sizes?: string
   alt?: string
   aspect?: 'video' | 'wide' | 'square'
   cropBottom?: boolean
   preview?: boolean
+  loading?: 'eager' | 'lazy'
+  fetchPriority?: 'high' | 'low' | 'auto'
   className?: string
 }
 
@@ -25,10 +30,14 @@ export function MediaPlaceholder({
   label = 'Visual coming soon',
   hint,
   src,
+  srcSet,
+  sizes = '100vw',
   alt = label,
   aspect = 'wide',
   cropBottom = false,
   preview = false,
+  loading = 'lazy',
+  fetchPriority = 'auto',
   className,
   ...props
 }: MediaPlaceholderProps) {
@@ -45,11 +54,19 @@ export function MediaPlaceholder({
     >
       {src ? (
         <>
-          <img
-            loading="lazy"
+          <ResponsiveImage
             src={src}
+            srcSet={srcSet}
+            sizes={sizes}
             alt={alt}
-            className={cn('absolute inset-0 size-full object-cover', cropBottom && 'scale-[1.02]')}
+            loading={loading}
+            fetchPriority={fetchPriority}
+            decoding="async"
+            className="absolute inset-0 size-full"
+            imageClassName={cn(
+              'absolute inset-0 size-full object-cover',
+              cropBottom && 'scale-[1.02]',
+            )}
           />
 
           {preview ? (
@@ -63,7 +80,16 @@ export function MediaPlaceholder({
               </ModalTrigger>
               <ModalContent className="max-w-6xl bg-background/95 p-3 sm:p-4">
                 <ModalTitle className="sr-only">Preview {label}</ModalTitle>
-                <img src={src} alt={alt} className="max-h-[82vh] w-full object-contain" />
+                <ResponsiveImage
+                  src={src}
+                  srcSet={srcSet}
+                  sizes="(max-width: 1280px) 90vw, 72rem"
+                  alt={alt}
+                  loading="eager"
+                  decoding="async"
+                  className="w-full"
+                  imageClassName="max-h-[82vh] w-full object-contain"
+                />
               </ModalContent>
             </Modal>
           ) : null}
