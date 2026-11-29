@@ -3,6 +3,13 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/geist-sans/Geist-Regular.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Randhu Paksi Membumi - Frontend Developer</title>
     <meta
@@ -17,6 +24,17 @@
       content="Portfolio of Randhu Paksi Membumi, a Frontend Developer at Matik Creative Technology building responsive websites and apps with React, Next.js, and TypeScript."
     />
     <meta property="og:locale" content="id_ID" />
+    <script>
+      if (window.location.pathname === '/') {
+        const portraitPreload = document.createElement('link')
+        portraitPreload.rel = 'preload'
+        portraitPreload.as = 'image'
+        portraitPreload.href = '/images/profile/randhu-no-bg-clean.avif'
+        portraitPreload.type = 'image/avif'
+        portraitPreload.fetchPriority = 'high'
+        document.head.append(portraitPreload)
+      }
+    </script>
   </head>
   <body class="min-h-full bg-background text-foreground font-sans">
     <div id="root"></div>
