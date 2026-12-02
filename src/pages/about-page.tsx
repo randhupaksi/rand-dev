@@ -1,15 +1,24 @@
 import { ArrowUpRight } from 'lucide-react'
+import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '@/components/ui/section-heading'
+import { WorkIndex } from '@/components/common/work-index'
 import { aboutFacts, journeyItems, profileHighlights, skillGroups } from '@/data/about'
 import { editorial } from '@/data/editorial'
 import { projects } from '@/data/projects'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { useReveal } from '@/hooks/use-reveal'
+import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 export default function AboutPage() {
   const pageMotionRef = useReveal<HTMLDivElement>()
+  const { containerRef: journeyRef, activeIndex: activeJourneyIndex } =
+    useActiveScrollIndex<HTMLOListElement>(journeyItems.length)
   const primarySkillGroups = skillGroups.filter(group => !group.isAdditional)
   const additionalSkillGroups = skillGroups.filter(group => group.isAdditional)
+  const highlightProjects = profileHighlights.flatMap(highlight => {
+    const project = projects.find(({ slug }) => slug === highlight.projectSlug)
+    return project ? [project] : []
+  })
 
   usePageMeta('Randhu Paksi Membumi — Frontend Developer', editorial.aboutIntro)
   return (
@@ -70,35 +79,7 @@ export default function AboutPage() {
             </>
           }
         />
-        <div className="principle-grid">
-          {profileHighlights.map((item, index) => {
-            const project = projects.find(({ slug }) => slug === item.projectSlug)
-
-            if (!project) {
-              return null
-            }
-
-            return (
-              <article key={project.slug} data-reveal>
-                <p className="folio-label">/0{index + 1}</p>
-                <h3>{project.name}</h3>
-                <p className="highlight-fact">{item.fact}</p>
-                <p className="highlight-description">{item.description}</p>
-                {project.links.demo ? (
-                  <a
-                    className="highlight-project-link"
-                    href={project.links.demo}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    <span>Open {project.name}</span>
-                    <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                ) : null}
-              </article>
-            )
-          })}
-        </div>
+        <WorkIndex projects={highlightProjects} highlights={profileHighlights} />
       </section>
       <section className="folio-section">
         <SectionHeading
@@ -142,40 +123,67 @@ export default function AboutPage() {
             </>
           }
         />
-        <ol className="journey-list">
-          {journeyItems.map(item => (
-            <li key={item.title} data-reveal>
-              <span className="folio-label">{item.period}</span>
-              <div>
-                <h3>{item.title}</h3>
-                <p>{item.organization}</p>
-              </div>
-              <div>
-                <p>{item.description}</p>
-                {item.organizationHref && (
-                  <a
-                    className="folio-text-link"
-                    href={item.organizationHref}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    Visit organization <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                )}
-                {item.evidence && (
-                  <a
-                    className="folio-text-link"
-                    href={item.evidence.href}
-                    target="_blank"
-                    rel="noreferrer"
-                  >
-                    {item.evidence.label} <ArrowUpRight size={16} aria-hidden="true" />
-                  </a>
-                )}
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="journey-story-layout">
+          <aside
+            className="journey-story-aside"
+            style={
+              {
+                '--journey-progress': `${((activeJourneyIndex + 1) / journeyItems.length) * 100}%`,
+              } as CSSProperties
+            }
+          >
+            <p className="folio-label">Career timeline</p>
+            <strong>{String(activeJourneyIndex + 1).padStart(2, '0')}</strong>
+            <span>{journeyItems[activeJourneyIndex]?.period}</span>
+            <p className="journey-story-current-title">{journeyItems[activeJourneyIndex]?.title}</p>
+            <div className="journey-story-progress" aria-hidden="true">
+              <span />
+            </div>
+          </aside>
+          <ol className="journey-list" ref={journeyRef}>
+            {journeyItems.map((item, index) => (
+              <li
+                key={item.title}
+                data-reveal
+                data-scroll-item
+                data-scroll-index={index}
+                data-active={index === activeJourneyIndex}
+              >
+                <span className="journey-story-marker" aria-hidden="true">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+                <span className="folio-label">{item.period}</span>
+                <div>
+                  <h3>{item.title}</h3>
+                  <p>{item.organization}</p>
+                </div>
+                <div>
+                  <p>{item.description}</p>
+                  {item.organizationHref && (
+                    <a
+                      className="folio-text-link"
+                      href={item.organizationHref}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Visit organization <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                  {item.evidence && (
+                    <a
+                      className="folio-text-link"
+                      href={item.evidence.href}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {item.evidence.label} <ArrowUpRight size={16} aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
       <section className="about-project-cta" aria-labelledby="about-project-cta-title">
         <div className="about-project-cta-copy" data-reveal>

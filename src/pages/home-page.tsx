@@ -10,6 +10,7 @@ import { projects } from '@/data/projects'
 import { siteIdentity } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { useReveal } from '@/hooks/use-reveal'
+import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 
 const homeFeaturedSlugs = ['absensi-cn', 'ranbience', 'ranmotion'] as const
 const homeFeaturedProjects = homeFeaturedSlugs.flatMap(slug => {
@@ -20,6 +21,10 @@ const homeFeaturedProjects = homeFeaturedSlugs.flatMap(slug => {
 export default function HomePage() {
   usePageMeta('Randhu Paksi Membumi — Frontend Developer', editorial.intro)
   const pageMotionRef = useReveal<HTMLDivElement>()
+  const { containerRef: processRef, activeIndex: activeProcessIndex } =
+    useActiveScrollIndex<HTMLOListElement>(processSteps.length)
+  const { containerRef: capabilitiesRef, activeIndex: activeCapabilityIndex } =
+    useActiveScrollIndex<HTMLDivElement>(expertiseItems.length)
   return (
     <div ref={pageMotionRef} className="creative-home">
       <section id="home" className="home-cover" data-scroll-chapter>
@@ -142,10 +147,28 @@ export default function HomePage() {
           <p data-reveal>
             Frontend development, production school software, and interactive learning products.
           </p>
+          <div className="capability-current">
+            <span className="folio-label">
+              {String(activeCapabilityIndex + 1).padStart(2, '0')} /{' '}
+              {String(expertiseItems.length).padStart(2, '0')}
+            </span>
+            <strong>{expertiseItems[activeCapabilityIndex]?.title}</strong>
+            <span className="capability-current-track" aria-hidden="true">
+              <span
+                style={{ width: `${((activeCapabilityIndex + 1) / expertiseItems.length) * 100}%` }}
+              />
+            </span>
+          </div>
         </header>
-        <div className="capability-list">
+        <div className="capability-list" ref={capabilitiesRef}>
           {expertiseItems.map((item, index) => (
-            <article key={item.title} data-reveal>
+            <article
+              key={item.title}
+              data-reveal
+              data-scroll-item
+              data-scroll-index={index}
+              data-active={index === activeCapabilityIndex}
+            >
               <span className="capability-number">0{index + 1}</span>
               <h3>{item.title}</h3>
               <div>
@@ -173,10 +196,9 @@ export default function HomePage() {
                 0{index + 1} / {group.title}
               </span>
               <p>
-                {group.items.map((item, itemIndex) => (
-                  <span key={item}>
+                {group.items.map(item => (
+                  <span key={item} className="toolkit-item">
                     {item}
-                    {itemIndex < group.items.length - 1 && <i aria-hidden="true"> · </i>}
                   </span>
                 ))}
               </p>
@@ -186,25 +208,52 @@ export default function HomePage() {
       </section>
 
       <section className="home-process">
-        <header className="process-heading">
-          <p className="folio-label" data-reveal>
-            <span>05</span> PROJECT WORKFLOW
-          </p>
-          <h2 data-reveal-mask>
-            How I <em>work</em>
-          </h2>
-        </header>
-        <ol className="process-list">
-          {processSteps.map(step => (
-            <li key={step.step} data-reveal>
-              <span className="process-marker">{step.step}</span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.description}</p>
-              </div>
-            </li>
-          ))}
-        </ol>
+        <div className="process-story-layout">
+          <header className="process-heading">
+            <p className="folio-label" data-reveal>
+              <span>05</span> PROJECT WORKFLOW
+            </p>
+            <h2 data-reveal-mask>
+              How I <em>work</em>
+            </h2>
+            <p className="process-story-intro">
+              I work frontend-first: clarify the workflow, make states visible, then build a clean
+              interface and refine every interaction for real use.
+            </p>
+            <div className="process-story-current">
+              <span className="folio-label">
+                {String(activeProcessIndex + 1).padStart(2, '0')} /{' '}
+                {String(processSteps.length).padStart(2, '0')}
+              </span>
+              <strong>{processSteps[activeProcessIndex]?.title}</strong>
+              <span className="process-story-progress" aria-hidden="true">
+                <span
+                  style={{ width: `${((activeProcessIndex + 1) / processSteps.length) * 100}%` }}
+                />
+              </span>
+            </div>
+          </header>
+          <ol className="process-list" ref={processRef}>
+            {processSteps.map((step, index) => (
+              <li
+                key={step.step}
+                data-reveal
+                data-scroll-item
+                data-scroll-index={index}
+                data-active={index === activeProcessIndex}
+              >
+                <span className="process-marker" aria-hidden="true">
+                  {step.step}
+                </span>
+                <div>
+                  <h3>{step.title}</h3>
+                  <p>{step.description}</p>
+                </div>
+                <span className="process-step-line" aria-hidden="true" />
+              </li>
+            ))}
+          </ol>
+        </div>
       </section>
 
       <section className="home-contact">

@@ -1,12 +1,15 @@
+import { useCallback } from 'react'
 import { ArrowLeft, ArrowUpRight } from 'lucide-react'
 import { Link, useParams } from 'react-router-dom'
 import { MediaPlaceholder } from '@/components/common/media-placeholder'
 import { ResponsiveImage } from '@/components/common/responsive-image'
 import { SectionHeading } from '@/components/ui/section-heading'
+import { SnapGallery } from '@/components/common/snap-gallery'
 import { getProjectBySlug } from '@/data/project-details'
 import { projects } from '@/data/projects'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { useReveal } from '@/hooks/use-reveal'
+import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 import NotFoundPage from '@/pages/not-found-page'
 
 function getRecommendedProjects(currentSlug: string, limit = 4) {
@@ -22,10 +25,31 @@ export default function ProjectDetailPage() {
   const project = slug ? getProjectBySlug(slug) : undefined
   const recommendedProjects = project ? getRecommendedProjects(project.slug) : []
   const pageMotionRef = useReveal<HTMLDivElement>(project?.slug)
+  const chapters = project
+    ? [
+        { id: 'project-scope', label: 'Scope' },
+        ...(project.capabilities?.length
+          ? [{ id: 'project-capabilities', label: 'Features' }]
+          : []),
+        ...(project.technicalStack?.length
+          ? [{ id: 'project-implementation', label: 'Implementation' }]
+          : []),
+        ...(project.gallery?.length ? [{ id: 'project-gallery', label: 'Interface' }] : []),
+      ]
+    : []
+  const { containerRef: chapterRef, activeIndex: activeChapterIndex } =
+    useActiveScrollIndex<HTMLDivElement>(chapters.length, project?.slug)
+  const setCaseStudyRef = useCallback(
+    (node: HTMLDivElement | null) => {
+      pageMotionRef.current = node
+      chapterRef.current = node
+    },
+    [chapterRef, pageMotionRef],
+  )
   usePageMeta(project ? `${project.name} — Case study` : 'Project not found', project?.summary)
   if (!project) return <NotFoundPage />
   return (
-    <div ref={pageMotionRef} className="editorial-page case-study">
+    <div ref={setCaseStudyRef} className="editorial-page case-study">
       <header className="folio-page-intro case-hero">
         <div className="case-hero-copy">
           <Link className="folio-text-link" to="/projects" data-reveal>
@@ -78,7 +102,28 @@ export default function ProjectDetailPage() {
           />
         </figure>
       </header>
-      <section className="folio-section paper-field">
+      <nav className="case-chapter-nav" aria-label="Project case study sections">
+        <span className="folio-label">Case study</span>
+        <ol>
+          {chapters.map((chapter, index) => (
+            <li key={chapter.id} data-active={index === activeChapterIndex}>
+              <a
+                href={`#${chapter.id}`}
+                aria-current={index === activeChapterIndex ? 'location' : undefined}
+              >
+                <span>{String(index + 1).padStart(2, '0')}</span>
+                {chapter.label}
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+      <section
+        id="project-scope"
+        className="folio-section paper-field"
+        data-scroll-item
+        data-scroll-index="0"
+      >
         <SectionHeading
           index="01"
           label="Project details"
@@ -102,7 +147,12 @@ export default function ProjectDetailPage() {
         </div>
       </section>
       {project.capabilities?.length && (
-        <section className="folio-section">
+        <section
+          id="project-capabilities"
+          className="folio-section"
+          data-scroll-item
+          data-scroll-index={chapters.findIndex(chapter => chapter.id === 'project-capabilities')}
+        >
           <SectionHeading
             index="02"
             label="Product features"
@@ -123,7 +173,12 @@ export default function ProjectDetailPage() {
         </section>
       )}
       {project.technicalStack?.length && (
-        <section className="folio-section paper-field technical-stack-section">
+        <section
+          id="project-implementation"
+          className="folio-section paper-field technical-stack-section"
+          data-scroll-item
+          data-scroll-index={chapters.findIndex(chapter => chapter.id === 'project-implementation')}
+        >
           <SectionHeading
             index="03"
             label="Implementation"
@@ -151,7 +206,12 @@ export default function ProjectDetailPage() {
         </section>
       )}
       {project.gallery?.length && (
-        <section className="folio-section">
+        <section
+          id="project-gallery"
+          className="folio-section"
+          data-scroll-item
+          data-scroll-index={chapters.findIndex(chapter => chapter.id === 'project-gallery')}
+        >
           <SectionHeading
             index="04"
             label="Product screenshots"
@@ -161,7 +221,7 @@ export default function ProjectDetailPage() {
               </>
             }
           />
-          <div className="case-gallery">
+          <SnapGallery className="case-gallery-snap" label={`${project.name} interface gallery`}>
             {project.gallery.map((item, index) => (
               <figure key={item.label} data-reveal>
                 <MediaPlaceholder
@@ -180,7 +240,7 @@ export default function ProjectDetailPage() {
                 </figcaption>
               </figure>
             ))}
-          </div>
+          </SnapGallery>
         </section>
       )}
       {recommendedProjects.length > 0 && (
