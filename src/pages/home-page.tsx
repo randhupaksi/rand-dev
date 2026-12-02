@@ -3,40 +3,55 @@ import { Link } from 'react-router-dom'
 
 import { FaviconMark } from '@/components/common/favicon-mark'
 import { SocialLinks } from '@/components/common/social-links'
-import { WorkIndex } from '@/components/common/work-index'
+import { FeaturedWorkExplorer } from '@/components/sections/featured-work-explorer'
 import { editorial } from '@/data/editorial'
 import { expertiseItems, processSteps, toolGroups } from '@/data/home'
 import { projects } from '@/data/projects'
 import { siteIdentity } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { useReveal } from '@/hooks/use-reveal'
+
+const homeFeaturedSlugs = ['absensi-cn', 'ranbience', 'ranmotion'] as const
+const homeFeaturedProjects = homeFeaturedSlugs.flatMap(slug => {
+  const project = projects.find(item => item.slug === slug)
+  return project ? [project] : []
+})
 
 export default function HomePage() {
   usePageMeta('Randhu Paksi Membumi — Frontend Developer', editorial.intro)
+  const pageMotionRef = useReveal<HTMLDivElement>()
   return (
-    <div className="creative-home">
-      <section id="home" className="home-cover">
+    <div ref={pageMotionRef} className="creative-home">
+      <section id="home" className="home-cover" data-scroll-chapter>
         <FaviconMark className="home-cover-brand-mark" />
         <div className="home-cover-copy">
-          <p className="folio-label">
+          <p className="folio-label" data-reveal>
             <span>PRODUCT-MINDED FRONTEND</span>
           </p>
-          <p className="home-cover-greeting">Hi, I’m Randhu Paksi Membumi</p>
+          <p className="home-cover-greeting" data-reveal>
+            Hi, I’m Randhu Paksi Membumi
+          </p>
           <h1>
-            <span className="home-cover-heading">
+            <span className="home-cover-heading" data-reveal-mask>
               Creative <em>Frontend Developer</em>
             </span>
           </h1>
           <div className="home-cover-bottom">
-            <p>{editorial.intro}</p>
-            <a href="#portfolio" className="cover-scroll" aria-label="Explore selected work">
+            <p data-reveal>{editorial.intro}</p>
+            <a
+              href="#portfolio"
+              className="cover-scroll"
+              aria-label="Explore selected work"
+              data-reveal
+            >
               <span className="cover-scroll-icon" aria-hidden="true">
                 <ArrowDownRight />
               </span>
             </a>
           </div>
         </div>
-        <div className="home-cover-profile">
-          <figure className="home-cover-portrait">
+        <div className="home-cover-profile" data-scroll-drift>
+          <figure className="home-cover-portrait" data-reveal>
             <div className="cover-portrait-image">
               <span className="cover-portrait-marker" aria-hidden="true">
                 R
@@ -58,12 +73,14 @@ export default function HomePage() {
               <span>Learning tools</span>
             </figcaption>
           </figure>
-          <SocialLinks
-            className="cover-profile-links"
-            include={['github', 'instagram', 'linkedin']}
-          />
+          <div data-reveal>
+            <SocialLinks
+              className="cover-profile-links"
+              include={['github', 'instagram', 'linkedin']}
+            />
+          </div>
         </div>
-        <div className="cover-baseline">
+        <div className="cover-baseline" data-reveal>
           <span>React / Next.js / Vite / TypeScript</span>
           <span>Interfaces / Product flows / Web motion</span>
         </div>
@@ -71,21 +88,21 @@ export default function HomePage() {
 
       <section id="portfolio" className="home-work-section">
         <div className="home-work-heading">
-          <p className="folio-label">
+          <p className="folio-label" data-reveal>
             <span>01</span> SELECTED WORK
           </p>
           <div>
-            <h2>
+            <h2 data-reveal-mask>
               Selected <em>projects</em>
             </h2>
-            <p>
+            <p data-reveal>
               Work across school workflows, an independent studio, ambient SVG motion, learning
               tools, personal finance, and digital storytelling.
             </p>
           </div>
         </div>
-        <WorkIndex projects={projects.slice(0, 3)} />
-        <Link className="home-index-link" to="/projects">
+        <FeaturedWorkExplorer projects={homeFeaturedProjects} />
+        <Link className="home-index-link" to="/projects" data-reveal>
           <span>See the full project index</span>
           <ArrowUpRight aria-hidden="true" />
         </Link>
@@ -93,14 +110,14 @@ export default function HomePage() {
 
       <section id="about" className="home-manifesto">
         <div className="manifesto-index">
-          <span>02 / CURRENT ROLE</span>
+          <span data-reveal>02 / CURRENT ROLE</span>
           <FaviconMark className="manifesto-brand-mark" />
         </div>
         <div className="manifesto-content">
-          <h2>
+          <h2 data-reveal-mask>
             Frontend <em>Developer</em>
           </h2>
-          <div className="manifesto-details">
+          <div className="manifesto-details" data-reveal>
             <div className="manifesto-position">
               <p>Matik Creative Technology</p>
               <span>Since January 2026</span>
@@ -118,17 +135,17 @@ export default function HomePage() {
 
       <section id="skills" className="home-capabilities">
         <header className="capability-heading">
-          <p className="folio-label">
+          <p className="folio-label" data-reveal>
             <span>03</span> CURRENT FOCUS
           </p>
-          <h2>What I work on</h2>
-          <p>
+          <h2 data-reveal-mask>What I work on</h2>
+          <p data-reveal>
             Frontend development, production school software, and interactive learning products.
           </p>
         </header>
         <div className="capability-list">
           {expertiseItems.map((item, index) => (
-            <article key={item.title}>
+            <article key={item.title} data-reveal>
               <span className="capability-number">0{index + 1}</span>
               <h3>{item.title}</h3>
               <div>
@@ -142,16 +159,16 @@ export default function HomePage() {
 
       <section className="home-toolkit">
         <header>
-          <p className="folio-label">
+          <p className="folio-label" data-reveal>
             <span>04</span> TOOLS & TECHNOLOGIES
           </p>
-          <h2>
+          <h2 data-reveal-mask>
             Tools I use in <em>projects</em>
           </h2>
         </header>
         <div className="toolkit-grid">
           {toolGroups.map((group, index) => (
-            <article key={group.title}>
+            <article key={group.title} data-reveal>
               <span className="folio-label">
                 0{index + 1} / {group.title}
               </span>
@@ -170,16 +187,16 @@ export default function HomePage() {
 
       <section className="home-process">
         <header className="process-heading">
-          <p className="folio-label">
+          <p className="folio-label" data-reveal>
             <span>05</span> PROJECT WORKFLOW
           </p>
-          <h2>
+          <h2 data-reveal-mask>
             How I <em>work</em>
           </h2>
         </header>
         <ol className="process-list">
           {processSteps.map(step => (
-            <li key={step.step}>
+            <li key={step.step} data-reveal>
               <span className="process-marker">{step.step}</span>
               <div>
                 <h3>{step.title}</h3>
@@ -194,11 +211,13 @@ export default function HomePage() {
         <div className="contact-orbit" aria-hidden="true">
           <FaviconMark className="contact-orbit-mark" />
         </div>
-        <p className="folio-label">06 / AVAILABILITY</p>
-        <h2>
+        <p className="folio-label" data-reveal>
+          06 / AVAILABILITY
+        </p>
+        <h2 data-reveal-mask>
           Contact <em>Randhu</em>
         </h2>
-        <div className="home-contact-bottom">
+        <div className="home-contact-bottom" data-reveal>
           <p>Frontend roles, product UI work, and web application collaboration.</p>
           <div>
             <Link className="contact-primary" to="/contact">

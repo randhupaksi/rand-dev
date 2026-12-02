@@ -15,7 +15,7 @@ The foundation is a dark, near-black plum canvas with controlled violet identity
 | Geist Sans / Mono            | Editorial content and compact technical metadata respectively       |
 | Localized gradients and glow | Gentle depth around important composition, never blanket decoration |
 
-`src/styles/design-system.css` owns tokens and shared utilities, including warm-paper surface and text pairs. `src/styles/editorial.css` owns editorial patterns and responsive route composition. `SectionHeading` provides the recurring indexed section introduction; `WorkCard` presents the same project record consistently on Home and Projects. Content remains in typed data modules. Start with these foundations before adding new arbitrary color, spacing, or radius values.
+`src/styles/design-system.css` owns tokens and shared utilities, including warm-paper surface and text pairs. `src/styles/editorial.css` owns editorial patterns and responsive route composition. `SectionHeading` provides the recurring indexed section introduction. The Projects route uses `WorkIndex` for a scannable project list; Home uses `FeaturedWorkExplorer` for a keyboard-accessible preview selector backed by the same project records. Content remains in typed data modules. Start with these foundations before adding new arbitrary color, spacing, or radius values.
 
 ## Layout and composition
 
@@ -46,6 +46,8 @@ Motion is a refinement, not content delivery. Use the existing GSAP or Framer Mo
 - Use short reveal, hover lift, and continuity effects that do not delay reading.
 - Respect `prefers-reduced-motion`; important content must stay available without animation.
 - Keep glows and floating movement localized. Repeated, dramatic, or decorative motion makes a portfolio harder to read.
+
+Active route compositions use the shared `useReveal` hook for ScrollTrigger-based section entrances and masked editorial headings. The floating capsule navigation retracts on downward scroll and returns on upward scroll. Home's portrait gets a slight desktop-only scroll drift; the featured-project selector uses keyboard arrow keys, Home, and End as well as pointer input. These effects must stay useful without motion and must not trap or hijack scrolling.
 
 ## Accessibility and responsive review
 
