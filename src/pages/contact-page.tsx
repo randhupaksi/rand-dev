@@ -6,6 +6,7 @@ import { contactFaqGroups } from '@/data/about'
 import { contactChannels, siteIdentity, socialLinks } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { SectionHeading } from '@/components/ui/section-heading'
+import { useReveal } from '@/hooks/use-reveal'
 export default function ContactPage() {
   usePageMeta(
     'Contact Randhu Paksi Membumi',
@@ -13,17 +14,20 @@ export default function ContactPage() {
   )
   const channels = contactChannels.filter(channel => channel.href)
   const [openFaq, setOpenFaq] = useState<number | null>(null)
+  const pageMotionRef = useReveal<HTMLDivElement>()
   const faqCount = contactFaqGroups.reduce((total, group) => total + group.items.length, 0)
   let faqIndex = 0
   return (
-    <div className="editorial-page">
+    <div ref={pageMotionRef} className="editorial-page">
       <header className="folio-page-intro contact-intro">
         <FaviconMark className="folio-intro-brand-mark" />
-        <p className="folio-label">Contact / Randhu Paksi Membumi</p>
-        <h1>
+        <p className="folio-label" data-reveal>
+          Contact / Randhu Paksi Membumi
+        </p>
+        <h1 data-reveal-mask>
           Contact <em>Randhu</em>
         </h1>
-        <p>
+        <p data-reveal>
           Frontend Developer at Matik Creative Technology. Open to frontend roles, product UI work,
           and web application collaboration.
         </p>
@@ -40,7 +44,7 @@ export default function ContactPage() {
         />
         <div className="contact-links">
           {channels.map(channel => (
-            <a key={channel.key} href={channel.href!}>
+            <a key={channel.key} href={channel.href!} data-reveal>
               <span className="folio-label">{channel.label}</span>
               <span>{channel.value}</span>
               <ArrowUpRight aria-hidden="true" />
@@ -49,14 +53,14 @@ export default function ContactPage() {
           {socialLinks
             .filter(link => link.href)
             .map(link => (
-              <a key={link.key} href={link.href!} target="_blank" rel="noreferrer">
+              <a key={link.key} href={link.href!} target="_blank" rel="noreferrer" data-reveal>
                 <span className="folio-label">Profile</span>
                 <span>{link.label}</span>
                 <ArrowUpRight aria-hidden="true" />
               </a>
             ))}
           {siteIdentity.cvHref && (
-            <a href={siteIdentity.cvHref} target="_blank" rel="noreferrer">
+            <a href={siteIdentity.cvHref} target="_blank" rel="noreferrer" data-reveal>
               <span className="folio-label">Background</span>
               <span>Read my CV</span>
               <ArrowUpRight aria-hidden="true" />
@@ -101,7 +105,7 @@ export default function ContactPage() {
               className="contact-faq-group"
               aria-labelledby={`contact-faq-group-${groupIndex + 1}`}
             >
-              <header className="contact-faq-group-heading">
+              <header className="contact-faq-group-heading" data-reveal>
                 <p className="folio-label">
                   {String(groupIndex + 1).padStart(2, '0')} / {group.eyebrow}
                 </p>
@@ -115,7 +119,7 @@ export default function ContactPage() {
                   const isOpen = openFaq === index
 
                   return (
-                    <div key={faq.question} className="faq-item" data-open={isOpen}>
+                    <div key={faq.question} className="faq-item" data-open={isOpen} data-reveal>
                       <h4 className="faq-heading">
                         <button
                           id={`contact-faq-trigger-${itemNumber}`}

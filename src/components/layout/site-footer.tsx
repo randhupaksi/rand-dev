@@ -3,6 +3,7 @@ import { Link, NavLink } from 'react-router-dom'
 import { SocialLinks } from '@/components/common/social-links'
 import { navigationItems } from '@/data/navigation'
 import { contactChannels, siteIdentity } from '@/data/site'
+import { useReveal } from '@/hooks/use-reveal'
 
 const navigationIcons = {
   '/': House,
@@ -12,12 +13,13 @@ const navigationIcons = {
 } as const
 
 export function SiteFooter() {
+  const footerMotionRef = useReveal<HTMLElement>()
   const email = contactChannels.find(channel => channel.key === 'email')
 
   return (
-    <footer className="folio-footer">
+    <footer ref={footerMotionRef} className="folio-footer">
       <div className="footer-top">
-        <div className="footer-intro">
+        <div className="footer-intro" data-reveal>
           <Link to="/" className="footer-brand">
             Randhu <span>Paksi</span>
           </Link>
@@ -31,7 +33,7 @@ export function SiteFooter() {
           <SocialLinks className="footer-socials" />
         </div>
 
-        <nav className="footer-nav" aria-label="Footer navigation">
+        <nav className="footer-nav" aria-label="Footer navigation" data-reveal>
           <p className="footer-eyebrow">Explore</p>
           <ul>
             {navigationItems.map(item => {
@@ -49,7 +51,7 @@ export function SiteFooter() {
           </ul>
         </nav>
 
-        <section className="footer-focus" aria-labelledby="footer-focus-title">
+        <section className="footer-focus" aria-labelledby="footer-focus-title" data-reveal>
           <p className="footer-eyebrow">Current focus</p>
           <h2 id="footer-focus-title">Frontend &amp; product UI</h2>
           <p>Web applications, responsive interfaces, and interactive experiences.</p>
@@ -58,7 +60,7 @@ export function SiteFooter() {
           </Link>
         </section>
       </div>
-      <div className="footer-bottom">
+      <div className="footer-bottom" data-reveal>
         <span>
           © {new Date().getFullYear()} {siteIdentity.name}
         </span>

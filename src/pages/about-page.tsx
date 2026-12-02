@@ -5,20 +5,24 @@ import { aboutFacts, journeyItems, profileHighlights, skillGroups } from '@/data
 import { editorial } from '@/data/editorial'
 import { projects } from '@/data/projects'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { useReveal } from '@/hooks/use-reveal'
 export default function AboutPage() {
+  const pageMotionRef = useReveal<HTMLDivElement>()
   const primarySkillGroups = skillGroups.filter(group => !group.isAdditional)
   const additionalSkillGroups = skillGroups.filter(group => group.isAdditional)
 
   usePageMeta('Randhu Paksi Membumi — Frontend Developer', editorial.aboutIntro)
   return (
-    <div className="about-page editorial-page">
+    <div ref={pageMotionRef} className="about-page editorial-page">
       <header className="folio-page-intro">
-        <p className="folio-label">Profile / Randhu Paksi Membumi</p>
-        <h1>
+        <p className="folio-label" data-reveal>
+          Profile / Randhu Paksi Membumi
+        </p>
+        <h1 data-reveal-mask>
           Frontend <em>Developer</em>
         </h1>
         <div className="about-profile">
-          <div className="about-profile-portrait">
+          <div className="about-profile-portrait" data-reveal>
             <picture>
               <source srcSet="/images/profile/randhu-no-bg-clean.avif" type="image/avif" />
               <img
@@ -31,8 +35,8 @@ export default function AboutPage() {
             </picture>
           </div>
           <div>
-            <p>{editorial.aboutIntro}</p>
-            <dl>
+            <p data-reveal>{editorial.aboutIntro}</p>
+            <dl data-reveal>
               {aboutFacts.map(fact => (
                 <div key={fact.label}>
                   <dt className="folio-label">{fact.label}</dt>
@@ -75,7 +79,7 @@ export default function AboutPage() {
             }
 
             return (
-              <article key={project.slug}>
+              <article key={project.slug} data-reveal>
                 <p className="folio-label">/0{index + 1}</p>
                 <h3>{project.name}</h3>
                 <p className="highlight-fact">{item.fact}</p>
@@ -108,7 +112,7 @@ export default function AboutPage() {
         />
         <div className="skill-list">
           {primarySkillGroups.map(group => (
-            <article key={group.title}>
+            <article key={group.title} data-reveal>
               <h3>{group.title}</h3>
               <div>
                 <p>{group.description}</p>
@@ -118,7 +122,7 @@ export default function AboutPage() {
           ))}
         </div>
         {additionalSkillGroups.map(group => (
-          <aside key={group.title} className="additional-skill">
+          <aside key={group.title} className="additional-skill" data-reveal>
             <p className="folio-label">Additional skill</p>
             <div>
               <h3>{group.title}</h3>
@@ -140,7 +144,7 @@ export default function AboutPage() {
         />
         <ol className="journey-list">
           {journeyItems.map(item => (
-            <li key={item.title}>
+            <li key={item.title} data-reveal>
               <span className="folio-label">{item.period}</span>
               <div>
                 <h3>{item.title}</h3>
@@ -174,7 +178,7 @@ export default function AboutPage() {
         </ol>
       </section>
       <section className="about-project-cta" aria-labelledby="about-project-cta-title">
-        <div className="about-project-cta-copy">
+        <div className="about-project-cta-copy" data-reveal>
           <p className="folio-label">
             <span>04</span>
             Project index
@@ -184,7 +188,7 @@ export default function AboutPage() {
           </h2>
           <p>Browse project details, implementation choices, and product context.</p>
         </div>
-        <Link to="/projects" className="about-project-cta-link">
+        <Link to="/projects" className="about-project-cta-link" data-reveal>
           View all projects <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </section>

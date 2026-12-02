@@ -5,11 +5,54 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import { navigationItems } from '@/data/navigation'
 export function SiteNavbar() {
   const [open, setOpen] = useState(false)
+  const [hidden, setHidden] = useState(false)
   const location = useLocation()
+  const headerRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     setOpen(false)
+    setHidden(false)
   }, [location.pathname])
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return
+    }
+
+    let previousY = window.scrollY
+    let framePending = false
+
+    const updateVisibility = () => {
+      const currentY = Math.max(0, window.scrollY)
+      const delta = currentY - previousY
+      const activeElement = document.activeElement
+      const focusInsideNavbar =
+        (headerRef.current?.contains(activeElement) ?? false) &&
+        (activeElement?.matches(':focus-visible') ?? false)
+
+      if (open || focusInsideNavbar || currentY < 120) {
+        setHidden(false)
+      } else if (delta > 8 && currentY > 200) {
+        setHidden(true)
+      } else if (delta < -5) {
+        setHidden(false)
+      }
+
+      previousY = currentY
+      framePending = false
+    }
+
+    const onScroll = () => {
+      if (framePending) {
+        return
+      }
+
+      framePending = true
+      window.requestAnimationFrame(updateVisibility)
+    }
+
+    window.addEventListener('scroll', onScroll, { passive: true })
+    return () => window.removeEventListener('scroll', onScroll)
+  }, [open])
   useEffect(() => {
     if (!open) return
     const escape = (event: KeyboardEvent) => {
@@ -22,7 +65,13 @@ export function SiteNavbar() {
     return () => window.removeEventListener('keydown', escape)
   }, [open])
   return (
-    <header className="folio-navbar">
+    <header
+      ref={headerRef}
+      className="folio-navbar"
+      data-hidden={hidden}
+      data-menu-open={open}
+      onFocusCapture={() => setHidden(false)}
+    >
       <Link to="/" className="folio-brand" aria-label="RandhuPaksi home">
         RandhuPaksi
       </Link>

@@ -8,7 +8,11 @@ export function WorkIndex({ projects }: { projects: ProjectSummary[] }) {
   return (
     <ol className="work-index-list">
       {projects.map((project, index) => (
-        <li key={project.slug} className={project.thumbnail?.src ? 'has-image' : undefined}>
+        <li
+          key={project.slug}
+          className={project.thumbnail?.src ? 'has-image' : undefined}
+          data-reveal
+        >
           <span className="work-index-number">{String(index + 1).padStart(2, '0')}</span>
           <div className="work-index-title">
             <span className="folio-label">{project.category}</span>

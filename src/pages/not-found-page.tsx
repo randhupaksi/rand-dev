@@ -3,14 +3,20 @@ import { Link } from 'react-router-dom'
 
 import { FaviconMark } from '@/components/common/favicon-mark'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { useReveal } from '@/hooks/use-reveal'
 
 export default function NotFoundPage() {
   usePageMeta('Page not found — Randhu Paksi Membumi')
+  const pageMotionRef = useReveal<HTMLElement>()
 
   return (
-    <section className="folio-section not-found" aria-labelledby="not-found-title">
+    <section
+      ref={pageMotionRef}
+      className="folio-section not-found"
+      aria-labelledby="not-found-title"
+    >
       <article className="not-found-panel">
-        <div className="not-found-mark" aria-hidden="true">
+        <div className="not-found-mark" aria-hidden="true" data-reveal>
           <span className="not-found-mark-label">ROUTE / 404</span>
           <strong className="not-found-mark-code">404</strong>
           <FaviconMark className="not-found-brand-mark" />
@@ -18,12 +24,14 @@ export default function NotFoundPage() {
         </div>
 
         <div className="not-found-copy">
-          <p className="folio-label">404 / A small detour</p>
-          <h1 id="not-found-title">
+          <p className="folio-label" data-reveal>
+            404 / A small detour
+          </p>
+          <h1 id="not-found-title" data-reveal-mask>
             This page took a different <em>turn</em>
           </h1>
-          <p>The link may have moved. There’s still plenty to explore.</p>
-          <div className="not-found-actions">
+          <p data-reveal>The link may have moved. There’s still plenty to explore.</p>
+          <div className="not-found-actions" data-reveal>
             <Link className="not-found-primary" to="/">
               Back home <ArrowUpRight size={18} aria-hidden="true" />
             </Link>

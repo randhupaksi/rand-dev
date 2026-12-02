@@ -102,6 +102,16 @@
   background: var(--background);
   box-shadow: 0 12px 32px rgb(0 0 0 / 0.18);
   transform: translateX(-50%);
+  transition:
+    transform 360ms var(--ease-standard),
+    opacity 240ms var(--ease-standard),
+    box-shadow 240ms var(--ease-standard);
+  will-change: transform;
+}
+.folio-navbar[data-hidden='true'] {
+  pointer-events: none;
+  opacity: 0.92;
+  transform: translate(-50%, calc(-100% - var(--folio-navbar-offset) - 1rem));
 }
 .folio-brand {
   display: inline-flex;

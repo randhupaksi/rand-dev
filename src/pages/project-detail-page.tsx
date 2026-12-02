@@ -6,6 +6,7 @@ import { SectionHeading } from '@/components/ui/section-heading'
 import { getProjectBySlug } from '@/data/project-details'
 import { projects } from '@/data/projects'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { useReveal } from '@/hooks/use-reveal'
 import NotFoundPage from '@/pages/not-found-page'
 
 function getRecommendedProjects(currentSlug: string, limit = 4) {
@@ -20,24 +21,25 @@ export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const project = slug ? getProjectBySlug(slug) : undefined
   const recommendedProjects = project ? getRecommendedProjects(project.slug) : []
+  const pageMotionRef = useReveal<HTMLDivElement>(project?.slug)
   usePageMeta(project ? `${project.name} — Case study` : 'Project not found', project?.summary)
   if (!project) return <NotFoundPage />
   return (
-    <div className="editorial-page case-study">
+    <div ref={pageMotionRef} className="editorial-page case-study">
       <header className="folio-page-intro case-hero">
         <div className="case-hero-copy">
-          <Link className="folio-text-link" to="/projects">
+          <Link className="folio-text-link" to="/projects" data-reveal>
             <ArrowLeft size={16} aria-hidden="true" />
             All projects
           </Link>
-          <p className="folio-label case-category">
+          <p className="folio-label case-category" data-reveal>
             {project.category} /{' '}
             {project.period.isPlaceholder ? 'Timeline not published' : project.period.value}
             {project.status === 'draft' ? ' / Case study in progress' : ''}
           </p>
-          <h1>{project.name}</h1>
-          <p>{project.summary}</p>
-          <div className="case-links">
+          <h1 data-reveal-mask>{project.name}</h1>
+          <p data-reveal>{project.summary}</p>
+          <div className="case-links" data-reveal>
             {project.links.demo && (
               <a
                 className="folio-text-link"
@@ -60,7 +62,7 @@ export default function ProjectDetailPage() {
             )}
           </div>
         </div>
-        <figure className="case-hero-cover">
+        <figure className="case-hero-cover" data-reveal>
           <MediaPlaceholder
             src={project.thumbnail?.src}
             srcSet={project.thumbnail?.srcSet}
@@ -88,7 +90,7 @@ export default function ProjectDetailPage() {
         />
         <div className="case-narrative">
           {project.caseStudy.map((block, index) => (
-            <article key={block.title}>
+            <article key={block.title} data-reveal>
               <span className="folio-label">/0{index + 1}</span>
               <h2>{block.title}</h2>
               <p>
@@ -112,7 +114,7 @@ export default function ProjectDetailPage() {
           />
           <div className="skill-list">
             {project.capabilities.map(item => (
-              <article key={item.title}>
+              <article key={item.title} data-reveal>
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
@@ -133,7 +135,7 @@ export default function ProjectDetailPage() {
           />
           <div className="skill-list technical-stack-list">
             {project.technicalStack.map(group => (
-              <article key={group.title}>
+              <article key={group.title} data-reveal>
                 <h3>{group.title}</h3>
                 <div>
                   <p>{group.description}</p>
@@ -161,7 +163,7 @@ export default function ProjectDetailPage() {
           />
           <div className="case-gallery">
             {project.gallery.map((item, index) => (
-              <figure key={item.label}>
+              <figure key={item.label} data-reveal>
                 <MediaPlaceholder
                   src={item.src}
                   srcSet={item.srcSet}
@@ -188,7 +190,7 @@ export default function ProjectDetailPage() {
         >
           <div className="project-recommendations-heading">
             <p className="folio-label">More selected work</p>
-            <h2 id="project-recommendations-title">
+            <h2 id="project-recommendations-title" data-reveal-mask>
               See another <em>project</em>
             </h2>
           </div>
@@ -199,6 +201,7 @@ export default function ProjectDetailPage() {
                 key={item.slug}
                 to={`/projects/${item.slug}`}
                 aria-label={`View ${item.name} project`}
+                data-reveal
               >
                 <span className="project-recommendation-image">
                   {item.thumbnail?.src && (
