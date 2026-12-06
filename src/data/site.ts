@@ -2,6 +2,8 @@ import type { ContactChannel, SiteIdentity, SocialLink } from '@/types/site'
 
 const env = import.meta.env
 
+export const siteOrigin = 'https://ndhura.com'
+
 const email = (env.VITE_EMAIL as string | undefined) || ''
 const cvUrl =
   (env.VITE_CV_URL as string | undefined) || '/files/Randhu_Paksi_Membumi_Frontend_Developer_CV.pdf'

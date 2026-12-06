@@ -47,7 +47,7 @@ export const projects: ProjectSummary[] = [
     focusAreas: ['Service positioning and fit', 'Clear project scope', 'Client-side project brief'],
     status: 'verified',
     links: {
-      demo: null,
+      demo: 'https://studio.ndhura.com',
       repository: null,
     },
   },
@@ -73,7 +73,7 @@ export const projects: ProjectSummary[] = [
     ],
     status: 'verified',
     links: {
-      demo: 'https://ranbience.my.id',
+      demo: 'https://ranbience.ndhura.com',
       repository: null,
     },
   },
@@ -99,7 +99,7 @@ export const projects: ProjectSummary[] = [
     ],
     status: 'verified',
     links: {
-      demo: 'https://ranmotion.my.id',
+      demo: 'https://ranmotion.ndhura.com',
       repository: null,
     },
   },
@@ -135,7 +135,7 @@ export const projects: ProjectSummary[] = [
     ],
     status: 'verified',
     links: {
-      demo: 'https://rancodelab.vercel.app',
+      demo: 'https://rancodelab.ndhura.com',
       repository: null,
     },
   },
@@ -171,7 +171,7 @@ export const projects: ProjectSummary[] = [
     ],
     status: 'verified',
     links: {
-      demo: 'https://ranledger.vercel.app',
+      demo: 'https://ranledger.ndhura.com',
       repository: null,
     },
   },
@@ -197,7 +197,7 @@ export const projects: ProjectSummary[] = [
     ],
     status: 'verified',
     links: {
-      demo: 'https://ranfession.vercel.app',
+      demo: 'https://ranfession.ndhura.com',
       repository: null,
     },
   },

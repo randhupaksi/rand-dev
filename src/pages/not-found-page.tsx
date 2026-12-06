@@ -6,7 +6,7 @@ import { usePageMeta } from '@/hooks/use-page-meta'
 import { useReveal } from '@/hooks/use-reveal'
 
 export default function NotFoundPage() {
-  usePageMeta('Page not found — Randhu Paksi Membumi')
+  usePageMeta('Page not found — Randhu Paksi Membumi', undefined, null)
   const pageMotionRef = useReveal<HTMLElement>()
 
   return (
