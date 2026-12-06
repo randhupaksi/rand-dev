@@ -304,140 +304,116 @@ const detailsBySlug: Partial<Record<string, ProjectDetails>> = {
   'rancode-lab': {
     capabilities: [
       {
-        title: 'A complete frontend learning journey',
+        title: 'A flexible route through frontend fundamentals',
         description:
-          'The main path moves through nine stages, 272 lessons, nine readiness checkpoints, and nine self-reviewed projects - from logic and developer tools to HTML, CSS, JavaScript, browser work, React, TypeScript, and Next.js.',
+          'The core path spans nine stages, 272 lessons, nine checkpoints, and nine self-reviewed projects, from logic and web fundamentals through React, TypeScript, and Next.js. Readiness checks offer later entry points while earlier material stays open.',
       },
       {
-        title: 'Optional paths for focused practice',
+        title: 'Lessons move from ideas to practice',
         description:
-          'Tailwind CSS adds forty-five lessons across nine modules, while Vibe Coding adds twenty-four lessons across six modules. These companion paths extend the catalog without becoming mandatory stages.',
+          'Each lesson follows Explain, Visualize, Play, Challenge, and Recap. Visual models and runnable examples lead into short challenges, with answer explanations and project criteria for self-review.',
       },
       {
-        title: 'A consistent learn-by-doing rhythm',
+        title: 'Practice matched to the topic',
         description:
-          'Lessons connect explanation, visualization, a small experiment, a challenge, and a recap. Checkpoints explain answers, and project criteria support learner self-review rather than presenting themselves as automated certification.',
+          'Practice spans a browser playground, JavaScript console, TypeScript type inspector, sandboxed React preview, Tailwind lab, and a Next.js route and data-state simulator. The Next.js capstone does not run a Next.js server.',
       },
       {
-        title: 'Different tools for different concepts',
+        title: 'Companion paths extend the core',
         description:
-          'The browser includes focused labs for HTML/CSS, JavaScript, TypeScript, React, Tailwind, and project work. The Next.js capstone is an explicit route and data-state simulator, so its behavior is clear without pretending to run a Next.js server.',
+          'Optional Tailwind CSS and Vibe Coding paths add 45 and 24 lessons. Vibe Coding helps learners prepare a prompt for an AI tool they choose, then build and review a Study Sprint in the browser lab; Rancode does not call an AI service.',
       },
       {
-        title: 'Learner-owned work',
+        title: 'Learners keep their progress and work',
         description:
-          'Progress, checkpoint results, project drafts, review notes, and language preference stay in the current browser. Project work can be downloaded, and an unavailable browser store falls back to session-only work.',
+          'Progress, checkpoint results, project drafts, review notes, and language preference stay in the current browser. There is no account or cloud sync; if browser storage is unavailable, work lasts for the session and can still be downloaded.',
       },
     ],
     technicalStack: [
       {
-        title: 'Typed curriculum & route assembly',
+        title: 'Typed curriculum and route assembly',
         description:
-          'Course content is authored as TypeScript modules across foundation, framework, and expansion paths. A build-time generator creates runtime navigation data; React Router composes lesson, course, and project routes around that catalog.',
+          'Course material is authored in TypeScript across foundation, framework, and companion paths. A build-time generator creates runtime navigation data, while React Router assembles learning routes and loads full lesson material only where it is needed.',
         items: [
           'React 19',
-          'TypeScript',
-          'Vite',
+          'TypeScript 7',
+          'Vite 8',
           'React Router 7',
           'Generated course catalog',
           'Tailwind CSS 4',
         ],
       },
       {
-        title: 'Browser labs & code execution',
+        title: 'Interactive browser labs',
         description:
-          'Each practice surface uses a bounded runtime: JavaScript and web previews run in isolated frames, TypeScript checks in a Web Worker, and the Tailwind lab compiles utilities separately. The Next.js capstone simulates routes and data states instead of starting a Next.js server.',
+          'CodeMirror editors connect to the right boundary for each topic: web and React previews use restricted frames, TypeScript checks in a Web Worker, and Tailwind utilities compile in a separate local worker. The Next.js capstone remains a route and data-state simulator.',
         items: [
           'CodeMirror 6',
-          'TypeScript browser compiler in a worker',
-          'Sandboxed HTML / CSS / React previews',
-          'Tailwind compiler worker',
-          'Zod',
+          'TypeScript compiler in a Web Worker',
+          'Sandboxed HTML, CSS, and React previews',
+          'Tailwind CSS worker',
+          'Zod-validated lab contracts',
         ],
       },
       {
-        title: 'Progress, search & project work',
+        title: 'Search and learner-owned work',
         description:
-          'Progress, drafts, checkpoint results, and language preference are validated and stored in the learner’s browser. Search indexes the local catalog, filters remain linkable in the URL, and project labs provide downloadable work plus self-review criteria without a learner account or cloud service.',
+          'Progress, drafts, checkpoint results, and language preference are validated and stored in the current browser. Search indexes the local catalog, filters remain linkable in the URL, and project labs provide downloadable work plus self-review criteria without an account or cloud service.',
         items: [
-          'Zod-validated browser storage',
           'MiniSearch',
           'URL-backed filters',
+          'Zod-validated browser storage',
+          'Session-only storage fallback',
           'Downloadable project artifacts',
-          'No application backend',
+          'No account, cloud sync, or app backend',
         ],
       },
     ],
     caseStudy: [
       {
-        title: 'Course placement',
-        body: 'Rancode Lab is a bilingual programming platform. Learners can start with logic and web fundamentals or use readiness checks to begin at a later stage without completing every earlier lesson.',
+        title: 'A path with flexible entry points',
+        body: 'The main journey starts with logic and web foundations, then moves through browser work, React, TypeScript, and Next.js. New learners can begin at the first stage; learners with experience can use readiness checks to join further along without marking skipped stages complete.',
         isPlaceholder: false,
       },
       {
-        title: 'Course catalog',
-        body: 'The core frontend path has nine stages and 272 lessons. Optional Tailwind CSS and Vibe Coding paths add 45 and 24 lessons, for 341 lessons across the published catalog.',
+        title: 'One lesson, five deliberate steps',
+        body: 'Lessons move through Explain, Visualize, Play, Challenge, and Recap. Short practice connects each idea to a result learners can inspect. Checkpoints are readiness samples, and project criteria support self-review rather than automated code grading.',
         isPlaceholder: false,
       },
       {
-        title: 'Lesson format & assessment',
-        body: 'Lessons use Explain, Visualize, Play, Challenge, and Recap sections. Checkpoints are readiness samples, not certifications. Learners review projects against criteria and can reopen, revise, and download their work.',
+        title: 'Practice with clear boundaries',
+        body: 'The platform pairs each topic with a focused environment: browser previews for HTML, CSS, and React; a contained JavaScript runner; a TypeScript inspector; and a local Tailwind compiler. The Next.js capstone demonstrates routes and data states without presenting itself as a running server.',
         isPlaceholder: false,
       },
       {
-        title: 'Interactive practice environments',
-        body: 'Practice tools include a three-file web workspace and DOM inspector, JavaScript console, TypeScript type inspector, React preview, local Tailwind compiler, and Vibe Coding prompt builder. The Next.js capstone simulates routes and loading, empty, success, and error states rather than running a Next.js server.',
-        isPlaceholder: false,
-      },
-      {
-        title: 'Languages & progress storage',
-        body: 'English and Indonesian share the same lesson and answer contracts. Lesson progress, challenge and checkpoint results, onboarding choice, drafts, and project reviews are validated and stored in the current browser; there is no account or cloud sync.',
+        title: 'Progress stays with the learner',
+        body: 'The interface and learning material are available in English and Indonesian. Progress, checkpoint results, drafts, review notes, and language preference stay in browser storage. When storage is unavailable, the session continues and project work remains downloadable.',
         isPlaceholder: false,
       },
     ],
     gallery: [
       {
-        src: '/images/project/rancode-lab/overview.jpg',
-        alt: 'Rancode Lab homepage with an editable coding example and browser preview.',
-        label: 'Learning platform',
-      },
-      {
         src: '/images/project/rancode-lab/curriculum.jpg',
-        alt: 'Rancode Lab frontend curriculum with nine stages and learner starting-point guidance.',
+        alt: 'Learning hub showing the starting-point prompt, learner progress, and first frontend stage.',
         label: 'Frontend curriculum',
       },
       {
-        src: '/images/project/rancode-lab/logic-learning-path.jpg',
-        alt: 'Logic and Problem Solving learning path with guided concepts, stages, and progress details.',
-        label: 'Logic learning path',
-      },
-      {
         src: '/images/project/rancode-lab/concept-library.jpg',
-        alt: 'Rancode Lab concept explorer with searchable topics and a guided concept explanation.',
+        alt: 'Concept explorer with a searchable topic index, selected explanation, code example, and visual model.',
         label: 'Concept explorer',
       },
       {
         src: '/images/project/rancode-lab/lab.jpg',
-        alt: 'Rancode Lab browser playground with a coding example, instructions, and run control.',
-        label: 'Browser coding lab',
-      },
-      {
-        src: '/images/project/rancode-lab/challenge-board.jpg',
-        alt: 'Rancode Lab challenge board with a challenge list, progress, and a selected coding prompt.',
-        label: 'Challenge board',
+        alt: 'Guided playground showing a selected example, prediction steps, and its Run code control.',
+        label: 'Browser playground',
       },
       {
         src: '/images/project/rancode-lab/stage-projects.jpg',
-        alt: 'Rancode Lab project index with self-reviewed projects across the learning stages.',
-        label: 'Stage projects',
-      },
-      {
-        src: '/images/project/rancode-lab/quick-reference.jpg',
-        alt: 'Rancode Lab quick reference with searchable programming examples and topic filters.',
-        label: 'Quick reference',
+        alt: 'Stage project index listing project briefs, practice modes, and review status.',
+        label: 'Stage project index',
       },
     ],
-    gallerySlots: 8,
+    gallerySlots: 4,
   },
   ranledger: {
     capabilities: [

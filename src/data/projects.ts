@@ -106,29 +106,31 @@ export const projects: ProjectSummary[] = [
   {
     slug: 'rancode-lab',
     name: 'Rancode Lab',
-    category: 'Bilingual programming curriculum',
+    category: 'Bilingual frontend learning platform',
     period: {
       value: 'Project timeline not published',
       isPlaceholder: true,
     },
     summary:
-      'A bilingual path from logic and web fundamentals through Next.js: 272 core lessons, nine checkpoints, and nine self-reviewed projects. Optional Tailwind CSS and Vibe Coding paths bring the full catalog to 341 lessons.',
+      'A bilingual frontend learning path with 272 core lessons, nine checkpoints, and nine self-reviewed projects. Optional Tailwind CSS and Vibe Coding paths extend the catalog to 341 lessons.',
     thumbnail: {
       src: '/images/project/rancode-lab/overview.jpg',
-      alt: 'Rancode Lab homepage with a coding lesson, editable example, and rendered browser preview.',
+      alt: 'Rancode Lab homepage introducing hands-on programming with an editable web example and browser preview.',
     },
     stack: [
       'React 19',
-      'TypeScript',
-      'Vite',
+      'TypeScript 7',
+      'Vite 8',
       'React Router 7',
       'Tailwind CSS 4',
       'CodeMirror 6',
+      'Web Workers',
       'Zod',
+      'MiniSearch',
     ],
     focusAreas: [
-      'Structured frontend curriculum',
-      'Browser-based coding practice',
+      'Flexible entry through frontend fundamentals',
+      'Sandboxed browser-based code practice',
       'Learner-owned progress and projects',
     ],
     status: 'verified',
@@ -226,6 +228,25 @@ export const projects: ProjectSummary[] = [
     },
   },
 ]
+
+export const publicProjectSlugs = [
+  'absensi-cn',
+  'ranbience',
+  'ranmotion',
+  'rancode-lab',
+  'ranledger',
+  'rand-studio',
+  'ranfession',
+] as const
+
+export function getPublicProjects(): ProjectSummary[] {
+  const projectsBySlug = new Map(projects.map(project => [project.slug, project] as const))
+
+  return publicProjectSlugs.flatMap(slug => {
+    const project = projectsBySlug.get(slug)
+    return project ? [project] : []
+  })
+}
 
 export function getAdjacentProjects(slug: string): {
   previous: ProjectSummary | null
