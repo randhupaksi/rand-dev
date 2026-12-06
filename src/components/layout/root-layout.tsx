@@ -2,6 +2,7 @@ import { Suspense } from 'react'
 import { Outlet } from 'react-router-dom'
 
 import { PageSkeleton } from '@/components/common/page-skeleton'
+import { MobileBottomNavigation } from '@/components/layout/mobile-bottom-navigation'
 import { SiteFooter } from '@/components/layout/site-footer'
 import { SiteNavbar } from '@/components/layout/site-navbar'
 
@@ -21,6 +22,7 @@ export function RootLayout() {
         </main>
         <SiteFooter />
       </div>
+      <MobileBottomNavigation />
     </>
   )
 }

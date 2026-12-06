@@ -6,17 +6,23 @@ import { ResponsiveImage } from '@/components/common/responsive-image'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { SnapGallery } from '@/components/common/snap-gallery'
 import { getProjectBySlug } from '@/data/project-details'
-import { projects } from '@/data/projects'
+import { getPublicProjects } from '@/data/projects'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { useReveal } from '@/hooks/use-reveal'
 import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 import NotFoundPage from '@/pages/not-found-page'
 
+const publicProjects = getPublicProjects()
+
 function getRecommendedProjects(currentSlug: string, limit = 4) {
-  const currentIndex = projects.findIndex(item => item.slug === currentSlug)
+  const currentIndex = publicProjects.findIndex(item => item.slug === currentSlug)
   if (currentIndex === -1) return []
 
-  const otherProjects = [...projects.slice(currentIndex + 1), ...projects.slice(0, currentIndex)]
+  const otherProjects = [
+    ...publicProjects.slice(currentIndex + 1),
+    ...publicProjects.slice(0, currentIndex),
+  ]
   return otherProjects.slice(0, Math.min(limit, otherProjects.length))
 }
 
@@ -24,6 +30,7 @@ export default function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const project = slug ? getProjectBySlug(slug) : undefined
   const recommendedProjects = project ? getRecommendedProjects(project.slug) : []
+  const heroMotionRef = usePageHeroReveal<HTMLElement>(false, project?.slug)
   const pageMotionRef = useReveal<HTMLDivElement>(project?.slug)
   const chapters = project
     ? [
@@ -46,24 +53,23 @@ export default function ProjectDetailPage() {
     },
     [chapterRef, pageMotionRef],
   )
-  usePageMeta(project ? `${project.name} — Case study` : 'Project not found', project?.summary)
+  usePageMeta(project ? `${project.name} - Case study` : 'Project not found', project?.summary)
   if (!project) return <NotFoundPage />
   return (
     <div ref={setCaseStudyRef} className="editorial-page case-study">
-      <header className="folio-page-intro case-hero">
+      <header ref={heroMotionRef} className="folio-page-intro case-hero">
         <div className="case-hero-copy">
-          <Link className="folio-text-link" to="/projects" data-reveal>
+          <Link className="folio-text-link" to="/projects" data-page-hero-reveal="prelude">
             <ArrowLeft size={16} aria-hidden="true" />
             All projects
           </Link>
-          <p className="folio-label case-category" data-reveal>
-            {project.category} /{' '}
-            {project.period.isPlaceholder ? 'Timeline not published' : project.period.value}
-            {project.status === 'draft' ? ' / Case study in progress' : ''}
+          <p className="folio-label case-category" data-page-hero-reveal="eyebrow">
+            {project.category}
+            {!project.period.isPlaceholder && ` / ${project.period.value}`}
           </p>
-          <h1 data-reveal-mask>{project.name}</h1>
-          <p data-reveal>{project.summary}</p>
-          <div className="case-links" data-reveal>
+          <h1 data-page-hero-reveal="title">{project.name}</h1>
+          <p data-page-hero-reveal="copy">{project.summary}</p>
+          <div className="case-links" data-page-hero-reveal="action">
             {project.links.demo && (
               <a
                 className="folio-text-link"
@@ -86,7 +92,7 @@ export default function ProjectDetailPage() {
             )}
           </div>
         </div>
-        <figure className="case-hero-cover" data-reveal>
+        <figure className="case-hero-cover" data-page-hero-reveal="visual">
           <MediaPlaceholder
             src={project.thumbnail?.src}
             srcSet={project.thumbnail?.srcSet}
@@ -248,9 +254,15 @@ export default function ProjectDetailPage() {
           className="folio-section paper-field project-recommendations"
           aria-labelledby="project-recommendations-title"
         >
-          <div className="project-recommendations-heading">
-            <p className="folio-label">More selected work</p>
-            <h2 id="project-recommendations-title" data-reveal-mask>
+          <div className="project-recommendations-heading" data-section-reveal>
+            <p className="folio-label" data-section-reveal-part="eyebrow">
+              More selected work
+            </p>
+            <h2
+              id="project-recommendations-title"
+              data-reveal-mask
+              data-section-reveal-part="title"
+            >
               See another <em>project</em>
             </h2>
           </div>

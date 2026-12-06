@@ -24,7 +24,13 @@ export function FeaturedWorkExplorer({ projects }: { projects: ProjectSummary[] 
             to={'/projects/' + project.slug}
             aria-label={'Open ' + project.name + ' case study'}
           >
-            <div className="home-featured-card-preview">
+            <div
+              className={
+                project.slug === 'absensi-cn'
+                  ? 'home-featured-card-preview is-cover'
+                  : 'home-featured-card-preview'
+              }
+            >
               {project.thumbnail?.src ? (
                 <ResponsiveImage
                   src={project.thumbnail.src}

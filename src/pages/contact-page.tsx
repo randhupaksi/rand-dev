@@ -5,6 +5,7 @@ import { FaviconMark } from '@/components/common/favicon-mark'
 import { contactFaqGroups } from '@/data/about'
 import { contactChannels, siteIdentity, socialLinks } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { useReveal } from '@/hooks/use-reveal'
 export default function ContactPage() {
@@ -13,21 +14,22 @@ export default function ContactPage() {
     'Frontend Developer at Matik Creative Technology, open to frontend roles and product UI or web app collaboration.',
   )
   const channels = contactChannels.filter(channel => channel.href)
+  const heroMotionRef = usePageHeroReveal<HTMLElement>()
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const pageMotionRef = useReveal<HTMLDivElement>()
   const faqCount = contactFaqGroups.reduce((total, group) => total + group.items.length, 0)
   let faqIndex = 0
   return (
     <div ref={pageMotionRef} className="editorial-page">
-      <header className="folio-page-intro contact-intro">
+      <header ref={heroMotionRef} className="folio-page-intro contact-intro">
         <FaviconMark className="folio-intro-brand-mark" />
-        <p className="folio-label" data-reveal>
+        <p className="folio-label" data-page-hero-reveal="eyebrow">
           Contact / Randhu Paksi Membumi
         </p>
-        <h1 data-reveal-mask>
+        <h1 data-page-hero-reveal="title">
           Contact <em>Randhu</em>
         </h1>
-        <p data-reveal>
+        <p data-page-hero-reveal="copy">
           Frontend Developer at Matik Creative Technology. Open to frontend roles, product UI work,
           and web application collaboration.
         </p>

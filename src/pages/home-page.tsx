@@ -4,18 +4,21 @@ import { Link } from 'react-router-dom'
 import { FaviconMark } from '@/components/common/favicon-mark'
 import { SocialLinks } from '@/components/common/social-links'
 import { FeaturedWorkExplorer } from '@/components/sections/featured-work-explorer'
+import { ToolsSection } from '@/components/sections/tools-section'
 import { editorial } from '@/data/editorial'
-import { expertiseItems, processSteps, toolGroups } from '@/data/home'
+import { expertiseItems, processSteps } from '@/data/home'
 import { getPublicProjects } from '@/data/projects'
 import { siteIdentity } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { useReveal } from '@/hooks/use-reveal'
 import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 
-const homeFeaturedProjects = getPublicProjects()
+const homeFeaturedProjects = getPublicProjects().filter(project => project.slug !== 'ranfession')
 
 export default function HomePage() {
-  usePageMeta('Randhu Paksi Membumi — Frontend Developer', editorial.intro)
+  usePageMeta('Randhu Paksi Membumi - Frontend Developer', editorial.intro)
+  const heroMotionRef = usePageHeroReveal<HTMLElement>()
   const pageMotionRef = useReveal<HTMLDivElement>()
   const { containerRef: processRef, activeIndex: activeProcessIndex } =
     useActiveScrollIndex<HTMLOListElement>(processSteps.length)
@@ -23,27 +26,27 @@ export default function HomePage() {
     useActiveScrollIndex<HTMLDivElement>(expertiseItems.length)
   return (
     <div ref={pageMotionRef} className="creative-home">
-      <section id="home" className="home-cover" data-scroll-chapter>
+      <section ref={heroMotionRef} id="home" className="home-cover" data-scroll-chapter>
         <FaviconMark className="home-cover-brand-mark" />
         <div className="home-cover-copy">
-          <p className="folio-label" data-reveal>
+          <p className="folio-label" data-page-hero-reveal="eyebrow">
             <span>PRODUCT-MINDED FRONTEND</span>
           </p>
-          <p className="home-cover-greeting" data-reveal>
+          <p className="home-cover-greeting" data-page-hero-reveal="eyebrow">
             Hi, I’m Randhu Paksi Membumi
           </p>
           <h1>
-            <span className="home-cover-heading" data-reveal-mask>
+            <span className="home-cover-heading" data-page-hero-reveal="title">
               Creative <em>Frontend Developer</em>
             </span>
           </h1>
           <div className="home-cover-bottom">
-            <p data-reveal>{editorial.intro}</p>
+            <p data-page-hero-reveal="copy">{editorial.intro}</p>
             <a
               href="#portfolio"
               className="cover-scroll"
               aria-label="Explore selected work"
-              data-reveal
+              data-page-hero-reveal="action"
             >
               <span className="cover-scroll-icon" aria-hidden="true">
                 <ArrowDownRight />
@@ -52,7 +55,7 @@ export default function HomePage() {
           </div>
         </div>
         <div className="home-cover-profile" data-scroll-drift>
-          <figure className="home-cover-portrait" data-reveal>
+          <figure className="home-cover-portrait" data-page-hero-reveal="visual">
             <div className="cover-portrait-image">
               <span className="cover-portrait-marker" aria-hidden="true">
                 R
@@ -74,31 +77,31 @@ export default function HomePage() {
               <span>Learning tools</span>
             </figcaption>
           </figure>
-          <div data-reveal>
+          <div data-page-hero-reveal="support">
             <SocialLinks
               className="cover-profile-links"
               include={['github', 'instagram', 'linkedin']}
             />
           </div>
         </div>
-        <div className="cover-baseline" data-reveal>
+        <div className="cover-baseline" data-page-hero-reveal="support">
           <span>React / Next.js / Vite / TypeScript</span>
           <span>Interfaces / Product flows / Web motion</span>
         </div>
       </section>
 
       <section id="portfolio" className="home-work-section">
-        <div className="home-work-heading">
-          <p className="folio-label" data-reveal>
+        <div className="home-work-heading" data-section-reveal>
+          <p className="folio-label" data-reveal data-section-reveal-part="eyebrow">
             <span>01</span> SELECTED WORK
           </p>
           <div>
-            <h2 data-reveal-mask>
+            <h2 data-reveal-mask data-section-reveal-part="title">
               Selected <em>projects</em>
             </h2>
-            <p data-reveal>
+            <p data-reveal data-section-reveal-part="copy">
               Work across school workflows, an independent studio, ambient SVG motion, learning
-              tools, personal finance, and digital storytelling.
+              tools, personal finance, and reusable project starters.
             </p>
           </div>
         </div>
@@ -109,13 +112,15 @@ export default function HomePage() {
         </Link>
       </section>
 
-      <section id="about" className="home-manifesto">
+      <section id="about" className="home-manifesto" data-section-reveal>
         <div className="manifesto-index">
-          <span data-reveal>02 / CURRENT ROLE</span>
+          <span data-reveal data-section-reveal-part="eyebrow">
+            02 / CURRENT ROLE
+          </span>
           <FaviconMark className="manifesto-brand-mark" />
         </div>
         <div className="manifesto-content">
-          <h2 data-reveal-mask>
+          <h2 data-reveal-mask data-section-reveal-part="title">
             Frontend <em>Developer</em>
           </h2>
           <div className="manifesto-details" data-reveal>
@@ -135,12 +140,14 @@ export default function HomePage() {
       </section>
 
       <section id="skills" className="home-capabilities">
-        <header className="capability-heading">
-          <p className="folio-label" data-reveal>
+        <header className="capability-heading" data-section-reveal>
+          <p className="folio-label" data-reveal data-section-reveal-part="eyebrow">
             <span>03</span> CURRENT FOCUS
           </p>
-          <h2 data-reveal-mask>What I work on</h2>
-          <p data-reveal>
+          <h2 data-reveal-mask data-section-reveal-part="title">
+            What I work on
+          </h2>
+          <p data-reveal data-section-reveal-part="copy">
             Frontend development, production school software, and interactive learning products.
           </p>
           <div className="capability-current">
@@ -176,43 +183,18 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-toolkit">
-        <header>
-          <p className="folio-label" data-reveal>
-            <span>04</span> TOOLS & TECHNOLOGIES
-          </p>
-          <h2 data-reveal-mask>
-            Tools I use in <em>projects</em>
-          </h2>
-        </header>
-        <div className="toolkit-grid">
-          {toolGroups.map((group, index) => (
-            <article key={group.title} data-reveal>
-              <span className="folio-label">
-                0{index + 1} / {group.title}
-              </span>
-              <p>
-                {group.items.map(item => (
-                  <span key={item} className="toolkit-item">
-                    {item}
-                  </span>
-                ))}
-              </p>
-            </article>
-          ))}
-        </div>
-      </section>
+      <ToolsSection />
 
       <section className="home-process">
         <div className="process-story-layout">
-          <header className="process-heading">
-            <p className="folio-label" data-reveal>
+          <header className="process-heading" data-section-reveal>
+            <p className="folio-label" data-reveal data-section-reveal-part="eyebrow">
               <span>05</span> PROJECT WORKFLOW
             </p>
-            <h2 data-reveal-mask>
+            <h2 data-reveal-mask data-section-reveal-part="title">
               How I <em>work</em>
             </h2>
-            <p className="process-story-intro">
+            <p className="process-story-intro" data-reveal data-section-reveal-part="copy">
               I work frontend-first: clarify the workflow, make states visible, then build a clean
               interface and refine every interaction for real use.
             </p>
@@ -252,17 +234,17 @@ export default function HomePage() {
         </div>
       </section>
 
-      <section className="home-contact">
+      <section className="home-contact" data-section-reveal>
         <div className="contact-orbit" aria-hidden="true">
           <FaviconMark className="contact-orbit-mark" />
         </div>
-        <p className="folio-label" data-reveal>
+        <p className="folio-label" data-reveal data-section-reveal-part="eyebrow">
           06 / AVAILABILITY
         </p>
-        <h2 data-reveal-mask>
+        <h2 data-reveal-mask data-section-reveal-part="title">
           Contact <em>Randhu</em>
         </h2>
-        <div className="home-contact-bottom" data-reveal>
+        <div className="home-contact-bottom" data-reveal data-section-reveal-part="action">
           <p>Frontend roles, product UI work, and web application collaboration.</p>
           <div>
             <Link className="contact-primary" to="/contact">

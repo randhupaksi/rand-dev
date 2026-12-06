@@ -7,7 +7,7 @@ export const aboutProfile: AboutProfile = {
   summary:
     'I work as a Frontend Developer at Matik Creative Technology, building web interfaces with React, Next.js, TypeScript, and JavaScript.',
   statement:
-    'My selected work includes a school attendance system used by 2,000+ people, two browser-based programming learning tools, and a local-first finance app.',
+    'My selected work includes Citra Negara Attendance System for SMK Citra Negara Depok, two browser-based programming learning tools, and a local-first finance app.',
   tags: ['React & Next.js', 'Product UI', 'Go & REST APIs'],
 }
 
@@ -21,8 +21,8 @@ export const expertiseItems: ExpertiseItem[] = [
   {
     title: 'Production school software',
     description:
-      'I built the Citra Negara Attendance System for SMK Citra Negara Depok. The live platform serves more than 2,000 people.',
-    bullets: ['2,000+ users', 'Attendance workflows', 'Go & MySQL'],
+      'The Citra Negara Attendance System supports school attendance, review, and reporting workflows for SMK Citra Negara Depok. Its case study documents the frontend and Go API architecture.',
+    bullets: ['Attendance review', 'School reporting', 'React, Go & MySQL'],
   },
   {
     title: 'Interactive learning products',
@@ -65,23 +65,29 @@ export const processSteps: ProcessStep[] = [
 
 export const toolGroups: ToolGroup[] = [
   {
-    title: 'Frontend',
-    items: ['React', 'Next.js', 'TypeScript', 'JavaScript', 'Vite', 'Tailwind CSS'],
+    kind: 'build',
+    title: 'Build',
+    description: 'Frontend frameworks and foundations for the interfaces I build.',
+    items: ['React', 'TypeScript', 'Next.js', 'Vite', 'Tailwind CSS'],
+    usedInProjectSlugs: ['absensi-cn', 'rancode-lab'],
   },
   {
-    title: 'APIs & data',
-    items: ['Go', 'REST APIs', 'MySQL', 'TanStack Query', 'Zod'],
+    kind: 'data',
+    title: 'Data & API',
+    description: 'Different tools for service integration, remote state, validation, and storage.',
+    items: ['Go', 'REST APIs', 'TanStack Query', 'Zod', 'MySQL'],
+    layers: ['Language', 'Integration', 'Remote state', 'Validation', 'Database'],
+    usedInProjectSlugs: ['absensi-cn', 'ranledger'],
   },
   {
-    title: 'UI/UX',
-    items: ['Figma', 'Responsive UI', 'Visual hierarchy', 'Interaction states'],
-  },
-  {
-    title: 'Additional',
-    items: ['IT Club mentoring', 'UI/UX instruction', 'Git', 'Figma handoff'],
+    kind: 'design',
+    title: 'Design & Motion',
+    description: 'Product interface details and browser-based animation practice.',
+    items: ['Figma', 'GSAP', 'Responsive UI'],
+    layers: ['Design', 'Motion', 'Interface'],
+    usedInProjectSlugs: ['ranbience', 'ranmotion', 'rand-studio'],
   },
 ]
-
 export const homeCta: HomeCta = {
   title: 'Frontend & product UI opportunities',
   description:

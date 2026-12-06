@@ -20,8 +20,12 @@ export type ProcessStep = {
 }
 
 export type ToolGroup = {
+  kind: 'build' | 'data' | 'design'
   title: string
+  description: string
   items: string[]
+  usedInProjectSlugs: string[]
+  layers?: string[]
 }
 
 export type HomeCta = {

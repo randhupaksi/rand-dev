@@ -1,4 +1,4 @@
-import { projects } from '@/data/projects'
+import { isPublicProjectSlug, projects } from '@/data/projects'
 import type { Project, ProjectDetails } from '@/types/project'
 
 const detailsBySlug: Partial<Record<string, ProjectDetails>> = {
@@ -89,7 +89,7 @@ const detailsBySlug: Partial<Record<string, ProjectDetails>> = {
     caseStudy: [
       {
         title: 'Overview & adoption',
-        body: 'Citra Negara Attendance System is a production platform for SMK Citra Negara Depok, used by more than 2,000 people. It supports student, teacher, homeroom, BK, and admin workflows for attendance, follow-up, and reporting.',
+        body: 'Citra Negara Attendance System is a production platform for SMK Citra Negara Depok. It supports student, teacher, homeroom, BK, and admin workflows for attendance, follow-up, and reporting.',
         isPlaceholder: false,
       },
       {
@@ -989,8 +989,9 @@ export function getProjectDetails(slug: string): ProjectDetails | undefined {
 }
 
 export function getProjectBySlug(slug: string): Project | undefined {
+  if (!isPublicProjectSlug(slug)) return undefined
   const summary = projects.find(project => project.slug === slug)
   const details = getProjectDetails(slug)
 
-  return summary && details ? { ...summary, ...details } : undefined
+  return summary?.status === 'verified' && details ? { ...summary, ...details } : undefined
 }

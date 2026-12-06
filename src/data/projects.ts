@@ -10,7 +10,7 @@ export const projects: ProjectSummary[] = [
       isPlaceholder: false,
     },
     summary:
-      'An attendance platform for SMK Citra Negara Depok, used by more than 2,000 people. Students submit attendance with photo and location evidence; teachers and staff review requests and manage school-wide reporting.',
+      'An attendance platform for SMK Citra Negara Depok. Students submit attendance with photo and location evidence; teachers and staff review requests and manage school-wide reporting.',
     thumbnail: {
       src: '/images/project/absensi-cn/hero-overview.png',
       srcSet:
@@ -239,12 +239,16 @@ export const publicProjectSlugs = [
   'ranfession',
 ] as const
 
+export function isPublicProjectSlug(slug: string): slug is (typeof publicProjectSlugs)[number] {
+  return (publicProjectSlugs as readonly string[]).includes(slug)
+}
+
 export function getPublicProjects(): ProjectSummary[] {
   const projectsBySlug = new Map(projects.map(project => [project.slug, project] as const))
 
   return publicProjectSlugs.flatMap(slug => {
     const project = projectsBySlug.get(slug)
-    return project ? [project] : []
+    return project?.status === 'verified' ? [project] : []
   })
 }
 
@@ -252,14 +256,15 @@ export function getAdjacentProjects(slug: string): {
   previous: ProjectSummary | null
   next: ProjectSummary | null
 } {
-  const index = projects.findIndex(project => project.slug === slug)
+  const publicProjects = getPublicProjects()
+  const index = publicProjects.findIndex(project => project.slug === slug)
 
   if (index === -1) {
     return { previous: null, next: null }
   }
 
   return {
-    previous: index > 0 ? projects[index - 1] : null,
-    next: index < projects.length - 1 ? projects[index + 1] : null,
+    previous: index > 0 ? publicProjects[index - 1] : null,
+    next: index < publicProjects.length - 1 ? publicProjects[index + 1] : null,
   }
 }

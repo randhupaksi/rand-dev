@@ -5,33 +5,36 @@ import { SectionHeading } from '@/components/ui/section-heading'
 import { WorkIndex } from '@/components/common/work-index'
 import { aboutFacts, journeyItems, profileHighlights, skillGroups } from '@/data/about'
 import { editorial } from '@/data/editorial'
-import { projects } from '@/data/projects'
+import { getPublicProjects } from '@/data/projects'
 import { usePageMeta } from '@/hooks/use-page-meta'
+import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { useReveal } from '@/hooks/use-reveal'
 import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 export default function AboutPage() {
+  const heroMotionRef = usePageHeroReveal<HTMLElement>()
   const pageMotionRef = useReveal<HTMLDivElement>()
   const { containerRef: journeyRef, activeIndex: activeJourneyIndex } =
     useActiveScrollIndex<HTMLOListElement>(journeyItems.length)
+  const publicProjects = getPublicProjects()
   const primarySkillGroups = skillGroups.filter(group => !group.isAdditional)
   const additionalSkillGroups = skillGroups.filter(group => group.isAdditional)
   const highlightProjects = profileHighlights.flatMap(highlight => {
-    const project = projects.find(({ slug }) => slug === highlight.projectSlug)
+    const project = publicProjects.find(({ slug }) => slug === highlight.projectSlug)
     return project ? [project] : []
   })
 
-  usePageMeta('Randhu Paksi Membumi — Frontend Developer', editorial.aboutIntro)
+  usePageMeta('Randhu Paksi Membumi - Frontend Developer', editorial.aboutIntro)
   return (
     <div ref={pageMotionRef} className="about-page editorial-page">
-      <header className="folio-page-intro">
-        <p className="folio-label" data-reveal>
+      <header ref={heroMotionRef} className="folio-page-intro">
+        <p className="folio-label" data-page-hero-reveal="eyebrow">
           Profile / Randhu Paksi Membumi
         </p>
-        <h1 data-reveal-mask>
+        <h1 data-page-hero-reveal="title">
           Frontend <em>Developer</em>
         </h1>
         <div className="about-profile">
-          <div className="about-profile-portrait" data-reveal>
+          <div className="about-profile-portrait" data-page-hero-reveal="visual">
             <picture>
               <source srcSet="/images/profile/randhu-no-bg-clean.avif" type="image/avif" />
               <img
@@ -44,7 +47,7 @@ export default function AboutPage() {
             </picture>
           </div>
           <div>
-            <p data-reveal>{editorial.aboutIntro}</p>
+            <p data-page-hero-reveal="copy">{editorial.aboutIntro}</p>
             <dl data-reveal>
               {aboutFacts.map(fact => (
                 <div key={fact.label}>
@@ -185,18 +188,38 @@ export default function AboutPage() {
           </ol>
         </div>
       </section>
-      <section className="about-project-cta" aria-labelledby="about-project-cta-title">
+      <section
+        className="about-project-cta"
+        aria-labelledby="about-project-cta-title"
+        data-section-reveal
+      >
         <div className="about-project-cta-copy" data-reveal>
-          <p className="folio-label">
+          <p className="folio-label" data-section-reveal-part="eyebrow">
             <span>04</span>
             Project index
           </p>
-          <h2 id="about-project-cta-title">
+          <h2 id="about-project-cta-title" data-section-reveal-part="title">
             The work beyond the <em>highlights</em>
           </h2>
-          <p>Browse project details, implementation choices, and product context.</p>
+          <p data-section-reveal-part="copy">
+            Read the{' '}
+            <Link className="about-project-inline-link" to="/projects/absensi-cn">
+              Citra Negara Attendance System
+            </Link>{' '}
+            and{' '}
+            <Link className="about-project-inline-link" to="/projects/ranmotion">
+              RanMotion
+            </Link>{' '}
+            case studies, then browse the project index for implementation details and product
+            context.
+          </p>
         </div>
-        <Link to="/projects" className="about-project-cta-link" data-reveal>
+        <Link
+          to="/projects"
+          className="about-project-cta-link"
+          data-reveal
+          data-section-reveal-part="action"
+        >
           View all projects <ArrowUpRight size={18} aria-hidden="true" />
         </Link>
       </section>

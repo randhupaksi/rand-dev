@@ -174,7 +174,7 @@ export const contactFaqGroups: FaqGroup[] = [
       {
         question: 'What does the Citra Negara Attendance System handle?',
         answer:
-          'Students submit attendance with photo and location evidence; teachers and staff review requests and manage school-wide reporting. The production platform is used by more than 2,000 people.',
+          'Students submit attendance with photo and location evidence; teachers and staff review requests and manage school-wide reporting.',
       },
       {
         question: 'Can I try the projects online?',

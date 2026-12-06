@@ -14,12 +14,22 @@ export function SiteNavbar() {
     setHidden(false)
   }, [location.pathname])
   useEffect(() => {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      return
-    }
-
+    const desktopMedia = window.matchMedia('(min-width: 761px)')
     let previousY = window.scrollY
     let framePending = false
+
+    const onBreakpointChange = () => {
+      previousY = Math.max(0, window.scrollY)
+      if (!desktopMedia.matches && (headerRef.current?.contains(document.activeElement) ?? false)) {
+        document.getElementById('main-content')?.focus({ preventScroll: true })
+      }
+      setHidden(false)
+    }
+
+    desktopMedia.addEventListener('change', onBreakpointChange)
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      return () => desktopMedia.removeEventListener('change', onBreakpointChange)
+    }
 
     const updateVisibility = () => {
       const currentY = Math.max(0, window.scrollY)
@@ -29,7 +39,7 @@ export function SiteNavbar() {
         (headerRef.current?.contains(activeElement) ?? false) &&
         (activeElement?.matches(':focus-visible') ?? false)
 
-      if (open || focusInsideNavbar || currentY < 120) {
+      if (!desktopMedia.matches || open || focusInsideNavbar || currentY < 120) {
         setHidden(false)
       } else if (delta > 8 && currentY > 200) {
         setHidden(true)
@@ -51,7 +61,10 @@ export function SiteNavbar() {
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+    return () => {
+      desktopMedia.removeEventListener('change', onBreakpointChange)
+      window.removeEventListener('scroll', onScroll)
+    }
   }, [open])
   useEffect(() => {
     if (!open) return
