@@ -6,17 +6,13 @@ import { SocialLinks } from '@/components/common/social-links'
 import { FeaturedWorkExplorer } from '@/components/sections/featured-work-explorer'
 import { editorial } from '@/data/editorial'
 import { expertiseItems, processSteps, toolGroups } from '@/data/home'
-import { projects } from '@/data/projects'
+import { getPublicProjects } from '@/data/projects'
 import { siteIdentity } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { useReveal } from '@/hooks/use-reveal'
 import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 
-const homeFeaturedSlugs = ['absensi-cn', 'ranbience', 'ranmotion'] as const
-const homeFeaturedProjects = homeFeaturedSlugs.flatMap(slug => {
-  const project = projects.find(item => item.slug === slug)
-  return project ? [project] : []
-})
+const homeFeaturedProjects = getPublicProjects()
 
 export default function HomePage() {
   usePageMeta('Randhu Paksi Membumi — Frontend Developer', editorial.intro)
