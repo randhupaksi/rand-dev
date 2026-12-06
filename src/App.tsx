@@ -2,6 +2,7 @@ import { lazy } from 'react'
 import { Route, Routes } from 'react-router-dom'
 
 import { RootLayout } from '@/components/layout/root-layout'
+import { routePaths } from '@/data/route-paths'
 import HomePage from '@/pages/home-page'
 
 const AboutPage = lazy(() => import('@/pages/about-page'))
@@ -15,10 +16,10 @@ export default function App() {
     <Routes>
       <Route element={<RootLayout />}>
         <Route index element={<HomePage />} />
-        <Route path="about" element={<AboutPage />} />
-        <Route path="projects" element={<ProjectsPage />} />
-        <Route path="projects/:slug" element={<ProjectDetailPage />} />
-        <Route path="contact" element={<ContactPage />} />
+        <Route path={routePaths.about.slice(1)} element={<AboutPage />} />
+        <Route path={routePaths.projects.slice(1)} element={<ProjectsPage />} />
+        <Route path={routePaths.projectDetail.slice(1)} element={<ProjectDetailPage />} />
+        <Route path={routePaths.contact.slice(1)} element={<ContactPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>

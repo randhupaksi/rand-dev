@@ -1,5 +1,5 @@
 import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
+import { createRoot, hydrateRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 
 import './globals.css'
@@ -8,7 +8,7 @@ import App from './App.tsx'
 import { ErrorBoundary } from '@/components/common/error-boundary'
 import { ScrollToTop } from '@/components/common/scroll-to-top'
 
-createRoot(document.getElementById('root')!).render(
+const application = (
   <StrictMode>
     <ErrorBoundary>
       <BrowserRouter>
@@ -16,5 +16,12 @@ createRoot(document.getElementById('root')!).render(
         <App />
       </BrowserRouter>
     </ErrorBoundary>
-  </StrictMode>,
+  </StrictMode>
 )
+const root = document.getElementById('root')!
+
+if (root.hasChildNodes()) {
+  hydrateRoot(root, application)
+} else {
+  createRoot(root).render(application)
+}

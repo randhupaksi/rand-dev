@@ -62,7 +62,7 @@ export function SiteFooter() {
       </div>
       <div className="footer-bottom" data-reveal>
         <span>
-          © {new Date().getFullYear()} {siteIdentity.name}
+          c {__PORTFOLIO_BUILD_YEAR__} {siteIdentity.name}
         </span>
       </div>
     </footer>

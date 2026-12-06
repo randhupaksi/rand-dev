@@ -38,7 +38,7 @@ The application is a multi-page SPA routed with React Router (`src/App.tsx`):
 - `/contact` - direct contact channel, configured social profiles, CV link, and FAQ; this page has no submission form;
 - `*` - 404 page.
 
-Non-home pages are lazy-loaded; `RootLayout` owns navbar, footer, and the Suspense fallback. Home sections still use in-page anchors (`#home`, `#about`, `#skills`, `#portfolio`); keep IDs and links synchronized whenever sections change.
+Non-home pages are lazy-loaded in the browser. The production build also pre-renders each approved public route to route-specific HTML, then the browser hydrates it; `RootLayout` owns navbar, footer, and the Suspense fallback. Home sections still use in-page anchors (`#home`, `#about`, `#skills`, `#portfolio`); keep IDs and links synchronized whenever sections change.
 
 Content is intentionally separated from presentation:
 

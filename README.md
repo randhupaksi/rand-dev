@@ -43,7 +43,7 @@ The Contact page is a directory of direct channels, social profiles, and the CV.
 ## Stack
 
 - Vite 8, React 19, and TypeScript
-- React Router for the SPA routes
+- React Router for client-side route hydration and navigation
 - Tailwind CSS 4 with the semantic theme and utility source in `src/styles/design-system.css`
 - GSAP for reveal and interaction motion, respecting reduced-motion preferences
 - Base UI and Radix Select for accessible primitives; Lucide React for icons

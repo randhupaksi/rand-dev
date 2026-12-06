@@ -13,7 +13,7 @@ npm run build
 npm run preview
 ```
 
-`npm run build` runs the TypeScript project build followed by the production Vite build. `npm run format` writes formatting changes; `npm run format:check` only checks them. `npm run check` combines lint, formatting, and build.
+`npm run build` runs the TypeScript project build, production Vite build, route prerender, and local HTTP SEO smoke checks. `npm run format` writes formatting changes; `npm run format:check` only checks them. `npm run check` combines lint, formatting, and build.
 
 ## Validation guidance
 
@@ -35,7 +35,7 @@ Keep the package lockfile in sync with dependency changes. Do not switch package
 
 ## Static hosting
 
-`npm run build` generates `dist/`. The portfolio uses client-side routing, so a host must serve `index.html` for routes such as `/about` and `/projects/<slug>`. `vercel.json` describes the Vercel build/output configuration and SPA fallback.
+`npm run build` generates `dist/` with route-specific HTML for Home, About, Projects, Contact, and the seven public case studies, plus `404.html`, `robots.txt`, and `sitemap.xml`. Vercel `cleanUrls` maps those HTML files to the existing extensionless URLs. There is no catch-all SPA rewrite, so unknown routes can return the custom 404 page with HTTP 404.
 
 Deployment configuration, Git history, and remote state are separate from ordinary documentation or UI work. Change them only with explicit authorization.
 

@@ -1,6 +1,6 @@
 # Architecture
 
-Rand Dev is a Vite-powered React single-page application. It presents one portfolio with multiple client routes, a shared application shell, static content modules, and public assets. There is no application API, database, form endpoint, or user account.
+Rand Dev is a Vite-powered React portfolio with client-side routing and a build-time prerender for every approved public route. Visitors receive route-specific HTML and metadata, then React Router hydrates the page for client navigation. The site uses static content modules and public assets; there is no application API, database, form endpoint, or user account.
 
 ## Runtime shape
 
@@ -13,7 +13,7 @@ Browser
           static typed data + public media
 ```
 
-`src/App.tsx` registers the route tree. The home page loads directly; non-home pages are lazy loaded and rendered within `RootLayout`. Keep that split when adding a substantial route so the first portfolio view stays lean.
+Production rendering uses the same route paths to prerender each public page, with the shared shell and route component visible in the initial HTML. `src/App.tsx` registers the browser route tree. The home page loads directly; non-home pages are lazy loaded and rendered within `RootLayout`. Keep that split when adding a substantial route so the first portfolio view stays lean.
 
 | Route             | Purpose                                                                                   |
 | ----------------- | ----------------------------------------------------------------------------------------- |
