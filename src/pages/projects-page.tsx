@@ -1,22 +1,10 @@
 import { FaviconMark } from '@/components/common/favicon-mark'
 import { WorkIndex } from '@/components/common/work-index'
-import { projects } from '@/data/projects'
+import { getPublicProjects } from '@/data/projects'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { useReveal } from '@/hooks/use-reveal'
 
-const projectIndexOrder = [
-  'absensi-cn',
-  'ranbience',
-  'ranmotion',
-  'ranledger',
-  'rand-studio',
-  'ranfession',
-] as const
-
-const featuredProjects = projectIndexOrder.flatMap(slug => {
-  const project = projects.find(item => item.slug === slug)
-  return project ? [project] : []
-})
+const publicProjects = getPublicProjects()
 
 export default function ProjectsPage() {
   const pageMotionRef = useReveal<HTMLDivElement>()
@@ -29,7 +17,7 @@ export default function ProjectsPage() {
       <header className="folio-page-intro">
         <FaviconMark className="folio-intro-brand-mark" />
         <p className="folio-label" data-reveal>
-          The work / {String(featuredProjects.length).padStart(2, '0')} projects
+          The work / {String(publicProjects.length).padStart(2, '0')} projects
         </p>
         <h1 data-reveal-mask>
           Selected <em>projects</em>
@@ -41,7 +29,7 @@ export default function ProjectsPage() {
         </p>
       </header>
       <section className="folio-section project-work">
-        <WorkIndex projects={featuredProjects} />
+        <WorkIndex projects={publicProjects} interaction="hover-accordion" />
       </section>
     </div>
   )

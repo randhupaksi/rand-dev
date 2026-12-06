@@ -37,6 +37,13 @@
   box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--background) 34%, transparent);
 }
 
+.work-story-surface {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+
 .work-story-art,
 .work-story-art > picture,
 .work-story-art > picture img {
@@ -1571,6 +1578,18 @@
   }
 }
 
+/* Keep case-study intros close to the floating navbar without changing other pages. */
+.case-study > .folio-page-intro.case-hero {
+  min-height: auto;
+  padding-block-start: clamp(3.5rem, 5vw, 5rem);
+}
+
+@media (max-width: 760px) {
+  .case-study > .folio-page-intro.case-hero {
+    padding-block-start: clamp(1.5rem, 6vw, 2.5rem);
+  }
+}
+
 @media (max-width: 680px) {
   .manifesto-index {
     flex-direction: row;
@@ -2012,5 +2031,228 @@
 
   .work-story-details {
     animation: none;
+  }
+}
+
+/* The project index starts evenly closed and uses a light, input-driven accordion. */
+.work-story-explorer--accordion .work-story-card {
+  flex: 0.92 1 0;
+  min-width: 0;
+  overflow: visible;
+  border: 0;
+  border-radius: var(--radius-lg);
+  background: transparent;
+  box-shadow: none;
+  transition: border-color 150ms ease;
+}
+
+.work-story-explorer--accordion .work-story-card[data-active='true'] {
+  flex-grow: 3.1;
+  box-shadow: none;
+  z-index: 2;
+}
+
+.work-story-explorer--accordion .work-story-surface {
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  border-radius: inherit;
+  background: var(--surface-2);
+  pointer-events: none;
+  transform-origin: top left;
+}
+
+.work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-surface {
+  border-color: color-mix(in srgb, var(--accent) 75%, var(--border-strong));
+  box-shadow: 0 1.5rem 4rem color-mix(in srgb, var(--background) 34%, transparent);
+}
+
+.work-story-explorer--accordion .work-story-art > picture img {
+  filter: none;
+  transition: transform 220ms ease;
+}
+
+.work-story-explorer--accordion .work-story-card:hover .work-story-art > picture img {
+  filter: none;
+  transform: scale(1.025);
+}
+
+.work-story-explorer--accordion .work-story-index,
+.work-story-explorer--accordion .work-story-expand {
+  background: color-mix(in srgb, var(--background) 92%, transparent);
+  backdrop-filter: none;
+}
+
+.work-story-explorer--accordion .work-story-expand {
+  transition:
+    transform 160ms ease,
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.work-story-explorer--accordion .work-story-name {
+  position: absolute;
+  right: clamp(1rem, 2vw, 1.65rem);
+  bottom: clamp(2rem, 4.4vw, 4rem);
+  left: clamp(1rem, 2vw, 1.65rem);
+  display: flex;
+  min-height: 3.24em;
+  align-items: flex-end;
+  overflow-wrap: anywhere;
+  font-size: clamp(0.72rem, 0.92vw, 0.98rem);
+  transition: none;
+}
+
+.work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-name {
+  position: relative;
+  inset: auto;
+  display: block;
+  min-height: 0;
+  font-size: clamp(1.4rem, 2.4vw, 2.7rem);
+}
+
+.work-story-explorer--accordion .work-story-category {
+  visibility: hidden;
+  transform: none;
+  transition: opacity 140ms ease;
+}
+
+.work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-category {
+  visibility: visible;
+}
+
+.work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-toggle {
+  padding-bottom: clamp(11rem, 16vw, 14rem);
+}
+
+.work-story-explorer--accordion .work-story-details {
+  visibility: hidden;
+  clip-path: inset(100% 0 0);
+  opacity: 0;
+  transform: translateY(0.5rem);
+  animation: none;
+  transition:
+    clip-path 560ms cubic-bezier(0.2, 0.78, 0.22, 1),
+    opacity 220ms ease,
+    transform 320ms cubic-bezier(0.2, 0.78, 0.22, 1),
+    visibility 0s linear 560ms;
+}
+
+.work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-details {
+  visibility: visible;
+  clip-path: inset(0);
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: 0s;
+  pointer-events: auto;
+}
+
+.work-story-explorer--accordion .work-story-status-track > span {
+  width: 100% !important;
+  transform-origin: left center;
+  transition: transform 160ms ease;
+}
+
+@media (max-width: 1100px) {
+  .work-story-explorer--accordion .work-story-rail {
+    display: grid;
+    min-height: 0;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    align-items: start;
+    gap: 0.8rem;
+    overflow: visible;
+  }
+
+  .work-story-explorer--accordion .work-story-card,
+  .work-story-explorer--accordion .work-story-card[data-active='true'] {
+    min-width: 0;
+    min-height: 16rem;
+    align-self: start;
+    border-radius: var(--radius-md);
+  }
+
+  .work-story-explorer--accordion .work-story-card[data-active='true'] {
+    min-height: clamp(28rem, 48vw, 34rem);
+  }
+
+  .work-story-explorer--accordion .work-story-toggle {
+    padding: 1.1rem;
+  }
+
+  .work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-toggle {
+    padding-bottom: clamp(11rem, 18vw, 14rem);
+  }
+
+  .work-story-explorer--accordion .work-story-name {
+    max-width: 100%;
+    font-size: clamp(0.85rem, 1.35vw, 1rem);
+  }
+
+  .work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-name {
+    font-size: clamp(1.4rem, 2.8vw, 2.4rem);
+  }
+}
+
+@media (max-width: 760px) {
+  .work-story-explorer--accordion .work-story-rail {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+
+  .work-story-explorer--accordion .work-story-card,
+  .work-story-explorer--accordion .work-story-card[data-active='true'] {
+    min-height: 5.5rem;
+    border-radius: var(--radius-md);
+  }
+
+  .work-story-explorer--accordion .work-story-card[data-active='true'] {
+    min-height: clamp(31rem, 112vw, 36rem);
+  }
+
+  .work-story-explorer--accordion .work-story-card:not([data-active='true']) .work-story-category {
+    display: none;
+  }
+
+  .work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-category {
+    display: block;
+  }
+
+  .work-story-explorer--accordion .work-story-toggle,
+  .work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-toggle {
+    padding: 1rem;
+  }
+
+  .work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-toggle {
+    padding-bottom: 15.5rem;
+  }
+
+  .work-story-explorer--accordion .work-story-name {
+    right: 1rem;
+    bottom: 1rem;
+    left: 4rem;
+    max-width: calc(100% - 3.2rem);
+    margin-left: 0;
+    font-size: 0.9rem;
+    white-space: normal;
+  }
+
+  .work-story-explorer--accordion .work-story-card[data-active='true'] .work-story-name {
+    position: relative;
+    inset: auto;
+    max-width: 100%;
+    margin-left: 0;
+    font-size: clamp(1.65rem, 8vw, 2.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .work-story-explorer--accordion .work-story-card,
+  .work-story-explorer--accordion .work-story-surface,
+  .work-story-explorer--accordion .work-story-art > picture img,
+  .work-story-explorer--accordion .work-story-expand,
+  .work-story-explorer--accordion .work-story-category,
+  .work-story-explorer--accordion .work-story-details,
+  .work-story-explorer--accordion .work-story-status-track > span {
+    animation: none !important;
+    transition: none !important;
   }
 }
