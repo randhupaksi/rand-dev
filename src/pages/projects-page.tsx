@@ -31,7 +31,7 @@ export default function ProjectsPage() {
         </p>
       </header>
       <section className="folio-section project-work">
-        <WorkIndex projects={publicProjects} interaction="hover-accordion" />
+        <WorkIndex projects={publicProjects} interaction="pinned-sequence" />
       </section>
     </div>
   )

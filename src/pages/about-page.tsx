@@ -75,14 +75,18 @@ export default function AboutPage() {
       <section className="folio-section paper-field">
         <SectionHeading
           index="01"
-          label="Selected work"
+          label="Three featured personal projects"
           title={
             <>
               Projects in <em>context</em>
             </>
           }
         />
-        <WorkIndex projects={highlightProjects} highlights={profileHighlights} />
+        <WorkIndex
+          projects={highlightProjects}
+          highlights={profileHighlights}
+          interaction="scroll-reveal"
+        />
       </section>
       <section className="folio-section">
         <SectionHeading
