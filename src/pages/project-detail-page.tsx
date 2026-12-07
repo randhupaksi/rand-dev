@@ -57,7 +57,11 @@ export default function ProjectDetailPage() {
   if (!project) return <NotFoundPage />
   return (
     <div ref={setCaseStudyRef} className="editorial-page case-study">
-      <header ref={heroMotionRef} className="folio-page-intro case-hero">
+      <header
+        ref={heroMotionRef}
+        className="folio-page-intro case-hero"
+        data-page-hero-profile="case-study"
+      >
         <div className="case-hero-copy">
           <Link className="folio-text-link" to="/projects" data-page-hero-reveal="prelude">
             <ArrowLeft size={16} aria-hidden="true" />
@@ -141,7 +145,11 @@ export default function ProjectDetailPage() {
         />
         <div className="case-narrative">
           {project.caseStudy.map((block, index) => (
-            <article key={block.title} data-reveal>
+            <article
+              key={block.title}
+              data-reveal
+              data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
+            >
               <span className="folio-label">/0{index + 1}</span>
               <h2>{block.title}</h2>
               <p>
@@ -169,8 +177,12 @@ export default function ProjectDetailPage() {
             }
           />
           <div className="skill-list">
-            {project.capabilities.map(item => (
-              <article key={item.title} data-reveal>
+            {project.capabilities.map((item, index) => (
+              <article
+                key={item.title}
+                data-reveal
+                data-reveal-motion={index % 2 === 0 ? 'side-right' : 'side-left'}
+              >
                 <h3>{item.title}</h3>
                 <p>{item.description}</p>
               </article>
@@ -195,8 +207,12 @@ export default function ProjectDetailPage() {
             }
           />
           <div className="skill-list technical-stack-list">
-            {project.technicalStack.map(group => (
-              <article key={group.title} data-reveal>
+            {project.technicalStack.map((group, index) => (
+              <article
+                key={group.title}
+                data-reveal
+                data-reveal-motion={index === 0 ? 'panel' : 'side-left'}
+              >
                 <h3>{group.title}</h3>
                 <div>
                   <p>{group.description}</p>
@@ -229,7 +245,7 @@ export default function ProjectDetailPage() {
           />
           <SnapGallery className="case-gallery-snap" label={`${project.name} interface gallery`}>
             {project.gallery.map((item, index) => (
-              <figure key={item.label} data-reveal>
+              <figure key={item.label} data-reveal data-reveal-motion="image">
                 <MediaPlaceholder
                   src={item.src}
                   srcSet={item.srcSet}
@@ -274,6 +290,7 @@ export default function ProjectDetailPage() {
                 to={`/projects/${item.slug}`}
                 aria-label={`View ${item.name} project`}
                 data-reveal
+                data-reveal-motion={index % 2 === 0 ? 'feature-left' : 'feature-right'}
               >
                 <span className="project-recommendation-image">
                   {item.thumbnail?.src && (

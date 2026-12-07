@@ -16,8 +16,8 @@ export default function ProjectsPage() {
   )
   return (
     <div ref={pageMotionRef} className="project-index">
-      <header ref={heroMotionRef} className="folio-page-intro">
-        <FaviconMark className="folio-intro-brand-mark" />
+      <header ref={heroMotionRef} className="folio-page-intro" data-page-hero-profile="projects">
+        <FaviconMark className="folio-intro-brand-mark" data-page-hero-reveal="support" />
         <p className="folio-label" data-page-hero-reveal="eyebrow">
           The work / {String(publicProjects.length).padStart(2, '0')} projects
         </p>

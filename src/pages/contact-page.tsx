@@ -23,8 +23,12 @@ export default function ContactPage() {
   let faqIndex = 0
   return (
     <div ref={pageMotionRef} className="editorial-page">
-      <header ref={heroMotionRef} className="folio-page-intro contact-intro">
-        <FaviconMark className="folio-intro-brand-mark" />
+      <header
+        ref={heroMotionRef}
+        className="folio-page-intro contact-intro"
+        data-page-hero-profile="contact"
+      >
+        <FaviconMark className="folio-intro-brand-mark" data-page-hero-reveal="visual" />
         <p className="folio-label" data-page-hero-reveal="eyebrow">
           Contact / Randhu Paksi Membumi
         </p>
@@ -48,10 +52,17 @@ export default function ContactPage() {
         />
         <div className="contact-profile-layout">
           <section className="contact-profile-panel" aria-labelledby="contact-direct-title">
-            <h3 id="contact-direct-title">Get in touch</h3>
+            <h3 id="contact-direct-title" data-reveal data-reveal-motion="side-left">
+              Get in touch
+            </h3>
             <div className="contact-profile-actions">
               {emailChannel ? (
-                <a className="contact-email-primary" href={emailChannel.href!} data-reveal>
+                <a
+                  className="contact-email-primary"
+                  href={emailChannel.href!}
+                  data-reveal
+                  data-reveal-motion="feature-left"
+                >
                   <span className="contact-email-copy">
                     <span className="folio-label">{emailChannel.label}</span>
                     <span className="contact-profile-value">
@@ -73,6 +84,7 @@ export default function ContactPage() {
                   target="_blank"
                   rel="noreferrer"
                   data-reveal
+                  data-reveal-motion="badge"
                 >
                   <span className="contact-profile-value contact-profile-secondary-value">
                     Read my CV
@@ -84,7 +96,9 @@ export default function ContactPage() {
             </div>
           </section>
           <section className="contact-profile-panel" aria-labelledby="contact-online-title">
-            <h3 id="contact-online-title">Find me online</h3>
+            <h3 id="contact-online-title" data-reveal data-reveal-motion="side-right">
+              Find me online
+            </h3>
             <ul className="contact-social-list">
               {socialLinks
                 .filter(link => link.href)
@@ -96,6 +110,7 @@ export default function ContactPage() {
                       target="_blank"
                       rel="noreferrer"
                       data-reveal
+                      data-reveal-motion="side-right"
                     >
                       <SocialIcon
                         socialKey={link.key}
@@ -126,6 +141,8 @@ export default function ContactPage() {
           </SectionHeading>
           <div
             className="contact-faq-count"
+            data-reveal
+            data-reveal-motion="badge"
             aria-label={`${faqCount} answers across ${contactFaqGroups.length} topics`}
           >
             <strong>{String(faqCount).padStart(2, '0')}</strong>
@@ -143,7 +160,7 @@ export default function ContactPage() {
               className="contact-faq-group"
               aria-labelledby={`contact-faq-group-${groupIndex + 1}`}
             >
-              <header className="contact-faq-group-heading" data-reveal>
+              <header className="contact-faq-group-heading" data-reveal data-reveal-motion="panel">
                 <p className="folio-label">
                   {String(groupIndex + 1).padStart(2, '0')} / {group.eyebrow}
                 </p>
@@ -157,7 +174,13 @@ export default function ContactPage() {
                   const isOpen = openFaq === index
 
                   return (
-                    <div key={faq.question} className="faq-item" data-open={isOpen} data-reveal>
+                    <div
+                      key={faq.question}
+                      className="faq-item"
+                      data-open={isOpen}
+                      data-reveal
+                      data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
+                    >
                       <h4 className="faq-heading">
                         <button
                           id={`contact-faq-trigger-${itemNumber}`}

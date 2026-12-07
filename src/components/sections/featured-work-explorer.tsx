@@ -16,9 +16,14 @@ export function FeaturedWorkExplorer({ projects }: { projects: ProjectSummary[] 
   }
 
   return (
-    <div className="home-featured-grid" data-reveal>
+    <div className="home-featured-grid">
       {projects.map((project, index) => (
-        <article className="home-featured-card" key={project.slug}>
+        <article
+          className="home-featured-card"
+          key={project.slug}
+          data-reveal
+          data-reveal-motion={index % 2 === 0 ? 'feature-left' : 'feature-right'}
+        >
           <Link
             className="home-featured-card-preview-link"
             to={'/projects/' + project.slug}

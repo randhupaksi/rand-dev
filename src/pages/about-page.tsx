@@ -26,7 +26,7 @@ export default function AboutPage() {
   usePageMeta('Randhu Paksi Membumi - Frontend Developer', editorial.aboutIntro)
   return (
     <div ref={pageMotionRef} className="about-page editorial-page">
-      <header ref={heroMotionRef} className="folio-page-intro">
+      <header ref={heroMotionRef} className="folio-page-intro" data-page-hero-profile="about">
         <p className="folio-label" data-page-hero-reveal="eyebrow">
           Profile / Randhu Paksi Membumi
         </p>
@@ -48,7 +48,7 @@ export default function AboutPage() {
           </div>
           <div>
             <p data-page-hero-reveal="copy">{editorial.aboutIntro}</p>
-            <dl data-reveal>
+            <dl data-reveal data-reveal-motion="panel">
               {aboutFacts.map(fact => (
                 <div key={fact.label}>
                   <dt className="folio-label">{fact.label}</dt>
@@ -99,8 +99,12 @@ export default function AboutPage() {
           }
         />
         <div className="skill-list">
-          {primarySkillGroups.map(group => (
-            <article key={group.title} data-reveal>
+          {primarySkillGroups.map((group, index) => (
+            <article
+              key={group.title}
+              data-reveal
+              data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
+            >
               <h3>{group.title}</h3>
               <div>
                 <p>{group.description}</p>
@@ -110,7 +114,12 @@ export default function AboutPage() {
           ))}
         </div>
         {additionalSkillGroups.map(group => (
-          <aside key={group.title} className="additional-skill" data-reveal>
+          <aside
+            key={group.title}
+            className="additional-skill"
+            data-reveal
+            data-reveal-motion="panel"
+          >
             <p className="folio-label">Additional skill</p>
             <div>
               <h3>{group.title}</h3>
@@ -133,6 +142,8 @@ export default function AboutPage() {
         <div className="journey-story-layout">
           <aside
             className="journey-story-aside"
+            data-reveal
+            data-reveal-motion="panel"
             style={
               {
                 '--journey-progress': `${((activeJourneyIndex + 1) / journeyItems.length) * 100}%`,
@@ -152,6 +163,7 @@ export default function AboutPage() {
               <li
                 key={item.title}
                 data-reveal
+                data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
                 data-scroll-item
                 data-scroll-index={index}
                 data-active={index === activeJourneyIndex}

@@ -39,6 +39,7 @@ export function ToolsSection() {
               key={group.kind}
               className={'toolkit-panel toolkit-panel--' + group.kind}
               data-reveal
+              data-reveal-motion="panel"
             >
               <div className="toolkit-panel-heading">
                 <p className="folio-label">
@@ -104,11 +105,7 @@ export function ToolsSection() {
                   <span className="toolkit-motion-rule" aria-hidden="true" />
                 </div>
               )}
-              <nav
-                className="toolkit-used-in"
-                aria-label={'Case studies for ' + group.title}
-                data-reveal
-              >
+              <nav className="toolkit-used-in" aria-label={'Case studies for ' + group.title}>
                 <span className="folio-label">USED IN</span>
                 <ul className="toolkit-project-links">
                   {usedInProjects.map(project => (

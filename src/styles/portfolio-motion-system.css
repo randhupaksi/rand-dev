@@ -2683,3 +2683,56 @@
     top: calc(var(--folio-navbar-height) + var(--folio-navbar-offset) + 0.75rem);
   }
 }
+
+/* Small interaction cues complement the route and section reveal timelines. */
+@media (prefers-reduced-motion: no-preference) {
+  .folio-app :is(a, button) > svg {
+    transition: transform 220ms cubic-bezier(0.2, 0.78, 0.22, 1);
+  }
+
+  .folio-app :is(a, button):is(:hover, :focus-visible) > svg {
+    transform: translate3d(2px, -2px, 0);
+  }
+
+  .folio-app :is(a, button):active {
+    transform: translateY(1px) scale(0.985);
+  }
+
+  .folio-nav .folio-nav-links a {
+    position: relative;
+  }
+
+  .folio-nav .folio-nav-links a::after {
+    position: absolute;
+    right: 0.75rem;
+    bottom: 0.38rem;
+    left: 0.75rem;
+    height: 1px;
+    background: currentColor;
+    content: '';
+    opacity: 0.72;
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms cubic-bezier(0.2, 0.78, 0.22, 1);
+  }
+
+  .folio-nav .folio-nav-links a:is(:hover, :focus-visible)::after,
+  .folio-nav .folio-nav-links a[aria-current='page']::after {
+    transform: scaleX(1);
+  }
+
+  .mobile-bottom-navigation__item:is(:hover, :focus-visible) .mobile-bottom-navigation__item-icon {
+    transform: translate3d(0, -3px, 0);
+  }
+
+  .toolkit-project-link:is(:hover, :focus-visible) svg,
+  .contact-social-link:is(:hover, :focus-visible) svg,
+  .contact-email-primary:is(:hover, :focus-visible) .contact-profile-arrow,
+  .contact-cv-link:is(:hover, :focus-visible) .contact-profile-arrow {
+    transform: translate3d(3px, -2px, 0);
+  }
+
+  .work-story-sequence-controls button:not(:disabled):is(:hover, :focus-visible) {
+    transform: translateY(-2px);
+  }
+}

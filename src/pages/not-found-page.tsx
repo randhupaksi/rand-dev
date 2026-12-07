@@ -17,7 +17,7 @@ export default function NotFoundPage() {
       className="folio-section not-found"
       aria-labelledby="not-found-title"
     >
-      <article ref={heroMotionRef} className="not-found-panel">
+      <article ref={heroMotionRef} className="not-found-panel" data-page-hero-profile="not-found">
         <div className="not-found-mark" aria-hidden="true" data-page-hero-reveal="visual">
           <span className="not-found-mark-label">ROUTE / 404</span>
           <strong className="not-found-mark-code">404</strong>

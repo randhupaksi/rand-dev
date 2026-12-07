@@ -26,8 +26,14 @@ export default function HomePage() {
     useActiveScrollIndex<HTMLDivElement>(expertiseItems.length)
   return (
     <div ref={pageMotionRef} className="creative-home">
-      <section ref={heroMotionRef} id="home" className="home-cover" data-scroll-chapter>
-        <FaviconMark className="home-cover-brand-mark" />
+      <section
+        ref={heroMotionRef}
+        id="home"
+        className="home-cover"
+        data-scroll-chapter
+        data-page-hero-profile="home"
+      >
+        <FaviconMark className="home-cover-brand-mark" data-page-hero-reveal="support" />
         <div className="home-cover-copy">
           <p className="folio-label" data-page-hero-reveal="eyebrow">
             <span>PRODUCT-MINDED FRONTEND</span>
@@ -150,7 +156,7 @@ export default function HomePage() {
           <p data-reveal data-section-reveal-part="copy">
             Frontend development, production school software, and interactive learning products.
           </p>
-          <div className="capability-current">
+          <div className="capability-current" data-reveal data-reveal-motion="badge">
             <span className="folio-label">
               {String(activeCapabilityIndex + 1).padStart(2, '0')} /{' '}
               {String(expertiseItems.length).padStart(2, '0')}
@@ -168,6 +174,7 @@ export default function HomePage() {
             <article
               key={item.title}
               data-reveal
+              data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
               data-scroll-item
               data-scroll-index={index}
               data-active={index === activeCapabilityIndex}
@@ -198,7 +205,7 @@ export default function HomePage() {
               I work frontend-first: clarify the workflow, make states visible, then build a clean
               interface and refine every interaction for real use.
             </p>
-            <div className="process-story-current">
+            <div className="process-story-current" data-reveal data-reveal-motion="badge">
               <span className="folio-label">
                 {String(activeProcessIndex + 1).padStart(2, '0')} /{' '}
                 {String(processSteps.length).padStart(2, '0')}
@@ -216,6 +223,7 @@ export default function HomePage() {
               <li
                 key={step.step}
                 data-reveal
+                data-reveal-motion={index % 2 === 0 ? 'side-right' : 'side-left'}
                 data-scroll-item
                 data-scroll-index={index}
                 data-active={index === activeProcessIndex}
@@ -236,7 +244,7 @@ export default function HomePage() {
 
       <section className="home-contact" data-section-reveal>
         <div className="contact-orbit" aria-hidden="true">
-          <FaviconMark className="contact-orbit-mark" />
+          <FaviconMark className="contact-orbit-mark" data-reveal data-reveal-motion="badge" />
         </div>
         <p className="folio-label" data-reveal data-section-reveal-part="eyebrow">
           06 / AVAILABILITY

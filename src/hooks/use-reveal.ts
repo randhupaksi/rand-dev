@@ -16,6 +16,44 @@ const sectionRevealPartSelector = '[data-section-reveal-part]'
 const getRevealDuration = (element: HTMLElement, defaultDuration: number) =>
   element.hasAttribute('data-reveal-fast') ? defaultDuration * 0.8 : defaultDuration
 
+type RevealPose = { x?: number; y: number; scale?: number; rotation?: number; scaleX?: number }
+
+function getRevealPose(element: HTMLElement, isCompactViewport: boolean): RevealPose {
+  const mobile = isCompactViewport
+  switch (element.dataset.revealMotion) {
+    case 'side-left':
+      return { x: mobile ? -18 : -34, y: mobile ? 10 : 14 }
+    case 'side-right':
+      return { x: mobile ? 18 : 34, y: mobile ? 10 : 14 }
+    case 'feature-left':
+      return { x: mobile ? -14 : -26, y: mobile ? 24 : 34, scale: mobile ? 0.97 : 0.94 }
+    case 'feature-right':
+      return { x: mobile ? 14 : 26, y: mobile ? 24 : 34, scale: mobile ? 0.97 : 0.94 }
+    case 'image':
+      return { y: mobile ? 16 : 24, scale: mobile ? 0.97 : 0.92 }
+    case 'panel':
+      return { y: mobile ? 22 : 34, scale: mobile ? 0.985 : 0.96 }
+    case 'badge':
+      return { y: mobile ? 10 : 14, scale: 0.84, rotation: -3 }
+    case 'line':
+      return { x: 0, y: 0, scaleX: 0.04 }
+    case 'headline':
+      return { x: mobile ? 10 : 18, y: mobile ? 24 : 32, scale: 0.97 }
+    default:
+      return { y: mobile ? 28 : 24 }
+  }
+}
+
+function groupByRevealMotion(elements: HTMLElement[]) {
+  return elements.reduce((groups, element) => {
+    const key = `${element.dataset.revealMotion ?? 'default'}:${element.hasAttribute('data-reveal-mask')}`
+    const group = groups.get(key) ?? []
+    group.push(element)
+    groups.set(key, group)
+    return groups
+  }, new Map<string, HTMLElement[]>())
+}
+
 export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
   const scopeRef = useRef<T>(null)
 
@@ -95,14 +133,28 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
       const maskedElements = elements.filter(element => element.hasAttribute('data-reveal-mask'))
       const standardElements = elements.filter(element => !element.hasAttribute('data-reveal-mask'))
 
-      gsap.set(standardElements, { autoAlpha: 0, y: motion.distance })
-      gsap.set(maskedElements, {
-        autoAlpha: 0,
-        y: isCompactViewport ? motion.headingDistance : motion.distance * 0.45,
-        ...(isCompactViewport ? {} : { clipPath: 'inset(0 0 100% 0)' }),
+      standardElements.forEach(element => {
+        gsap.set(element, { autoAlpha: 0, ...getRevealPose(element, isCompactViewport) })
+      })
+      maskedElements.forEach(element => {
+        gsap.set(element, {
+          autoAlpha: 0,
+          ...getRevealPose(element, isCompactViewport),
+          transformOrigin: 'left bottom',
+          ...(isCompactViewport ? {} : { clipPath: 'inset(0 0 100% 0)' }),
+        })
       })
       if (headingParts.length) {
-        gsap.set(headingParts, { autoAlpha: 0, y: motion.headingDistance })
+        headingParts.forEach(part => {
+          const role = part.dataset.sectionRevealPart
+          gsap.set(part, {
+            autoAlpha: 0,
+            x: role === 'eyebrow' ? -9 : role === 'copy' ? 9 : 0,
+            y: role === 'title' ? motion.headingDistance : 14,
+            scale: role === 'title' ? 0.97 : 1,
+            transformOrigin: 'left bottom',
+          })
+        })
       }
 
       const reveal = (batch: HTMLElement[], delay = 0) => {
@@ -110,41 +162,35 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
           return
         }
 
-        const standardBatch = batch.filter(element => !element.hasAttribute('data-reveal-mask'))
-        const maskedBatch = batch.filter(element => element.hasAttribute('data-reveal-mask'))
-        const duration = getRevealDuration(batch[0], motion.duration)
-
         gsap.set(batch, {
           willChange: isCompactViewport ? 'transform,opacity' : 'transform,opacity,clip-path',
         })
-
-        if (standardBatch.length) {
-          gsap.to(standardBatch, {
+        groupByRevealMotion(batch).forEach(group => {
+          const first = group[0]
+          if (!first) return
+          const isMasked = first.hasAttribute('data-reveal-mask')
+          const isImage = first.dataset.revealMotion === 'image'
+          const isLine = first.dataset.revealMotion === 'line'
+          const duration = getRevealDuration(first, motion.duration) * (isImage ? 1.12 : 1)
+          gsap.to(group, {
             autoAlpha: 1,
+            x: 0,
             y: 0,
+            scale: 1,
+            scaleX: 1,
+            rotation: 0,
+            ...(isMasked && !isCompactViewport ? { clipPath: 'inset(0 0 0% 0)' } : {}),
             delay,
-            duration,
-            ease: 'power3.out',
-            stagger: motion.stagger,
-            overwrite: 'auto',
-            onComplete: () => gsap.set(standardBatch, { clearProps: 'willChange,transform' }),
-          })
-        }
-
-        if (maskedBatch.length) {
-          gsap.to(maskedBatch, {
-            autoAlpha: 1,
-            y: 0,
-            ...(isCompactViewport ? {} : { clipPath: 'inset(0 0 0% 0)' }),
-            delay,
-            duration: duration * 1.08,
-            ease: 'power4.out',
+            duration: isMasked ? duration * 1.08 : isLine ? duration * 0.78 : duration,
+            ease: isMasked || isImage ? 'power4.out' : 'power3.out',
             stagger: motion.stagger,
             overwrite: 'auto',
             onComplete: () =>
-              gsap.set(maskedBatch, { clearProps: 'willChange,transform,clipPath' }),
+              gsap.set(group, {
+                clearProps: 'willChange,transform,transformOrigin,clipPath',
+              }),
           })
-        }
+        })
       }
 
       const reset = (batch: HTMLElement[]) => {
@@ -154,28 +200,33 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
           return
         }
 
-        const maskedBatch = resetBatch.filter(element => element.hasAttribute('data-reveal-mask'))
         gsap.set(resetBatch, {
           willChange: isCompactViewport ? 'transform,opacity' : 'transform,opacity,clip-path',
         })
-        gsap.to(resetBatch, {
-          autoAlpha: 0,
-          y: motion.resetDistance,
-          duration: motion.resetDuration,
-          ease: 'power2.out',
-          stagger: 0.035,
-          overwrite: 'auto',
-          onComplete: () => gsap.set(resetBatch, { clearProps: 'willChange' }),
-        })
-
-        if (maskedBatch.length && !isCompactViewport) {
-          gsap.to(maskedBatch, {
-            clipPath: 'inset(0 0 100% 0)',
+        groupByRevealMotion(resetBatch).forEach(group => {
+          const first = group[0]
+          if (!first) return
+          const pose = getRevealPose(first, isCompactViewport)
+          const reducedPose = {
+            x: (pose.x ?? 0) * 0.5,
+            y: pose.y === 0 ? 0 : motion.resetDistance,
+            scale: pose.scale === undefined ? 1 : 1 + (pose.scale - 1) * 0.5,
+            scaleX: pose.scaleX === undefined ? 1 : Math.max(0.12, pose.scaleX),
+            rotation: (pose.rotation ?? 0) * 0.5,
+          }
+          gsap.to(group, {
+            autoAlpha: 0,
+            ...reducedPose,
+            ...(first.hasAttribute('data-reveal-mask') && !isCompactViewport
+              ? { clipPath: 'inset(0 0 100% 0)' }
+              : {}),
             duration: motion.resetDuration,
             ease: 'power2.out',
+            stagger: 0.035,
             overwrite: 'auto',
+            onComplete: () => gsap.set(group, { clearProps: 'willChange' }),
           })
-        }
+        })
       }
 
       const enteredElements = new WeakSet<HTMLElement>()
@@ -201,7 +252,9 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
             roleParts,
             {
               autoAlpha: 1,
+              x: 0,
               y: 0,
+              scale: 1,
               duration: motion.headingDuration,
               stagger: motion.headingStagger,
               overwrite: 'auto',
@@ -217,7 +270,9 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
             otherParts,
             {
               autoAlpha: 1,
+              x: 0,
               y: 0,
+              scale: 1,
               duration: motion.headingDuration,
               stagger: motion.headingStagger,
               overwrite: 'auto',
@@ -246,7 +301,9 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
         gsap.set(parts, { willChange: 'transform,opacity' })
         gsap.to(parts, {
           autoAlpha: 0,
+          x: -5,
           y: motion.headingDistance,
+          scale: 0.985,
           duration: motion.headingResetDuration,
           ease: 'power2.out',
           stagger: 0.025,
