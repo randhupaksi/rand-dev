@@ -116,7 +116,7 @@ export function SiteNavbar() {
   return (
     <header
       ref={headerRef}
-      className={location.pathname === '/contact' ? 'folio-navbar is-contact' : 'folio-navbar'}
+      className="folio-navbar"
       data-hidden={hidden}
       data-menu-open={open}
       onFocusCapture={() => setHidden(false)}

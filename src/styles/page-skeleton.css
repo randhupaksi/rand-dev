@@ -965,3 +965,426 @@
     background-image: none;
   }
 }
+
+/* Route-shaped placeholders use the same band, grid and media geometry as the loaded pages. */
+.page-skeleton-route-title {
+  margin-block: 2rem;
+}
+
+.page-skeleton-route-title > .page-skeleton-shape {
+  width: clamp(14rem, 38vw, 27rem);
+  max-width: 100%;
+  height: 1em;
+}
+
+.page-skeleton-home-portrait-image {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-skeleton-monogram {
+  z-index: 1;
+}
+
+.page-skeleton-featured-grid {
+  margin-top: 0;
+}
+
+.page-skeleton-featured-preview {
+  width: 100%;
+  flex: 0 0 auto;
+}
+
+.page-skeleton-featured-label {
+  width: 68%;
+  min-height: 1.6em;
+  height: 0.55rem;
+}
+
+.page-skeleton-featured-name {
+  width: 82%;
+  min-height: 2.4rem;
+  margin-top: 0.55rem;
+}
+
+.page-skeleton-featured-action {
+  width: 7rem;
+  min-height: 44px;
+  border: 1px solid color-mix(in srgb, var(--paper-ink) 12%, transparent);
+  background: color-mix(in srgb, var(--paper-ink) 7%, transparent);
+}
+
+.page-skeleton-featured-action--secondary {
+  width: 6.3rem;
+  background: transparent;
+}
+
+.page-skeleton-tool-heading {
+  width: min(15rem, 92%);
+  height: 1.8rem;
+  margin-top: 0.8rem;
+}
+
+.page-skeleton-tool-heading--build {
+  width: min(11rem, 92%);
+  height: 2.2rem;
+}
+
+.page-skeleton-tool-heading--design {
+  width: min(16rem, 92%);
+}
+
+.page-skeleton-tool-intro {
+  width: min(27rem, 92%);
+  height: 0.8rem;
+  margin-top: 0.85rem;
+}
+
+.page-skeleton-tool-index {
+  width: min(4.8rem, 90%);
+  height: 0.5rem;
+}
+
+.page-skeleton-tool-name {
+  width: min(8rem, 95%);
+  height: 0.85rem;
+}
+
+.page-skeleton-tool-name--core {
+  width: min(12rem, 95%);
+  height: 2.35rem;
+}
+
+.page-skeleton-tool-detail {
+  width: min(8rem, 92%);
+  height: 0.62rem;
+}
+
+.page-skeleton-toolkit .toolkit-build-feature .page-skeleton-tool-index {
+  margin-bottom: 0.25rem;
+}
+
+.page-skeleton-toolkit .toolkit-build-support .page-skeleton-tool-name {
+  width: min(7.5rem, 95%);
+}
+
+.page-skeleton-toolkit .toolkit-layer-list .page-skeleton-tool-index {
+  width: min(5rem, 100%);
+}
+
+.page-skeleton-toolkit .toolkit-layer-list .page-skeleton-tool-name {
+  width: min(7rem, 95%);
+}
+
+.page-skeleton-used-label {
+  width: 3rem;
+  height: 0.5rem;
+}
+
+.page-skeleton-used-link {
+  width: clamp(4.8rem, 7vw, 7rem);
+  height: 2rem;
+}
+
+.page-skeleton-about-work .work-story-details {
+  display: none;
+}
+
+.page-skeleton-about-image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-skeleton-story-media {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.page-skeleton-story-index {
+  width: 2rem;
+  height: 0.62rem;
+}
+
+.page-skeleton-story-name {
+  width: min(12rem, 90%);
+  height: 1.25rem;
+}
+
+.page-skeleton-story-category {
+  width: min(9rem, 80%);
+  height: 0.6rem;
+}
+
+.page-skeleton-story-expand {
+  border-radius: 50%;
+}
+
+.page-skeleton-story-status-count {
+  width: 3.8rem;
+  height: 0.6rem;
+}
+
+.page-skeleton-story-status-name {
+  width: min(14rem, 76%);
+  height: 0.65rem;
+}
+
+.page-skeleton-about-work .work-story-status-track > span,
+.page-skeleton-project-sequence .work-story-status-track > span {
+  width: 38%;
+}
+
+.page-skeleton-recommendations-title {
+  display: block;
+  width: min(29rem, 86%);
+  height: clamp(2.25rem, 4vw, 3.2rem);
+  margin-top: 1.2rem;
+}
+
+.page-skeleton-project-sequence .work-story-details .page-skeleton-lines {
+  max-width: 36rem;
+}
+
+.page-skeleton-sequence-controls {
+  pointer-events: none;
+}
+
+.page-skeleton-sequence-control {
+  display: block;
+  width: 6.4rem;
+  height: 2.65rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: transparent;
+}
+
+.page-skeleton-sequence-control--browse {
+  width: 10rem;
+}
+
+.page-skeleton-case-nav-label {
+  width: 5rem;
+  height: 0.5rem;
+}
+
+.page-skeleton-case-nav-link {
+  width: 5.5rem;
+  height: 1rem;
+}
+
+.page-skeleton-case-nav li:first-child .page-skeleton-case-nav-link {
+  width: 4rem;
+}
+
+.page-skeleton-snap-gallery .snap-gallery-track > figure {
+  min-width: 0;
+}
+
+.page-skeleton-snap-gallery .case-gallery-visual {
+  display: block;
+  width: 100%;
+  background-color: color-mix(in srgb, var(--paper-ink) 5%, transparent);
+}
+
+.page-skeleton-gallery-control {
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 1px solid var(--paper-rule);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.page-skeleton-contact-title {
+  width: max-content;
+  max-width: 100%;
+  margin: 2rem 0;
+  font-size: clamp(2.35rem, 4.2vw, 3.8rem);
+  line-height: 1.03;
+  letter-spacing: -0.07em;
+}
+
+.page-skeleton-contact-title > .page-skeleton-shape {
+  width: clamp(16rem, 33vw, 24rem);
+  max-width: 100%;
+  height: 1em;
+}
+
+.page-skeleton-contact .page-skeleton-intro-copy {
+  max-width: 40rem;
+}
+
+.page-skeleton-contact-heading {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.page-skeleton-contact-section-title,
+.page-skeleton-contact-faq-title {
+  display: block;
+  width: min(26rem, 100%);
+  height: clamp(2.25rem, 4.4vw, 3.4rem);
+}
+
+.page-skeleton-contact-faq-title {
+  width: min(31rem, 100%);
+}
+
+.page-skeleton-contact-panel-title {
+  width: min(11rem, 88%);
+  height: 1.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.page-skeleton-contact-email {
+  pointer-events: none;
+}
+
+.page-skeleton-contact-email .contact-email-copy > .page-skeleton-eyebrow {
+  width: 3rem;
+  height: 0.5rem;
+}
+
+.page-skeleton-contact-address {
+  width: min(23rem, 76vw);
+  height: clamp(1.15rem, 1.8vw, 1.45rem);
+}
+
+.page-skeleton-contact-icon {
+  width: 1.05rem;
+  height: 1.05rem;
+}
+
+.page-skeleton-contact-arrow {
+  width: 1.15rem;
+  height: 1.15rem;
+}
+
+.page-skeleton-contact-cv-label {
+  width: 7rem;
+  height: 0.8rem;
+}
+
+.page-skeleton-contact-social {
+  width: min(8rem, 85%);
+  height: 0.85rem;
+}
+
+.page-skeleton-contact-faq-count {
+  align-items: center;
+}
+
+.page-skeleton-contact-faq-number {
+  width: 3.6rem;
+  height: 3.5rem;
+}
+
+.page-skeleton-contact-faq-count-label {
+  width: 3.3rem;
+  height: 0.45rem;
+  margin-block: 0.18rem;
+}
+
+.page-skeleton-contact-faq-count-label--short {
+  width: 2.7rem;
+}
+
+.page-skeleton-faq-row .page-skeleton-subheading {
+  width: min(25rem, 96%);
+}
+
+@media (max-width: 760px) {
+  .page-skeleton-contact-title {
+    width: 100%;
+  }
+
+  .page-skeleton-contact-title > .page-skeleton-shape {
+    width: min(100%, 22rem);
+  }
+
+  .page-skeleton-contact .contact-profile-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-skeleton-contact-address {
+    width: min(100%, 18rem);
+  }
+
+  .page-skeleton-contact-faq-topline {
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .page-skeleton-contact-faq-count {
+    justify-self: start;
+  }
+
+  .page-skeleton-projects
+    .page-skeleton-project-sequence.work-story-explorer--sequence
+    .work-story-rail {
+    height: min(
+      31rem,
+      calc(100svh - var(--folio-bottom-navigation-height) - env(safe-area-inset-bottom) - 14rem)
+    );
+  }
+}
+
+@media (max-height: 759px), (prefers-reduced-motion: reduce) {
+  .page-skeleton-projects
+    .page-skeleton-project-sequence.work-story-explorer--sequence
+    .work-story-rail {
+    display: grid;
+    height: auto !important;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+    gap: 0.8rem;
+  }
+
+  .page-skeleton-projects
+    .page-skeleton-project-sequence.work-story-explorer--sequence
+    .work-story-card,
+  .page-skeleton-projects
+    .page-skeleton-project-sequence.work-story-explorer--sequence
+    .work-story-card[data-active='true'] {
+    position: relative;
+    grid-area: auto;
+    height: 16rem;
+    min-height: 16rem;
+    opacity: 1;
+    transform: none;
+    visibility: visible;
+    pointer-events: none;
+    transition: none;
+  }
+
+  .page-skeleton-projects
+    .page-skeleton-project-sequence.work-story-explorer--sequence
+    .work-story-card
+    .work-story-details,
+  .page-skeleton-projects .page-skeleton-sequence-controls {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) and (max-height: 759px),
+  (max-width: 760px) and (prefers-reduced-motion: reduce) {
+  .page-skeleton-projects
+    .page-skeleton-project-sequence.work-story-explorer--sequence
+    .work-story-rail {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .page-skeleton-projects
+    .page-skeleton-project-sequence.work-story-explorer--sequence
+    .work-story-card,
+  .page-skeleton-projects
+    .page-skeleton-project-sequence.work-story-explorer--sequence
+    .work-story-card[data-active='true'] {
+    height: 5.5rem;
+    min-height: 5.5rem;
+  }
+}

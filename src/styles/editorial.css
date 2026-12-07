@@ -32,13 +32,27 @@ html {
   position: relative;
   isolation: isolate;
 }
+.folio-app main > .page-skeleton,
+.folio-app main > .page-skeleton > .page-skeleton-art > .editorial-page,
+.folio-app main > .page-skeleton > .page-skeleton-art > .project-index {
+  position: relative;
+  isolation: isolate;
+}
 .folio-app main > .creative-home > section,
 .folio-app main > .editorial-page > header,
 .folio-app main > .editorial-page > section,
 .folio-app main > .editorial-page > nav,
 .folio-app main > .project-index > header,
 .folio-app main > .project-index > section,
-.folio-app main > .not-found {
+.folio-app main > .not-found,
+.folio-app main > .page-skeleton > .page-skeleton-art > .creative-home > section,
+.folio-app main > .page-skeleton > .page-skeleton-art > .editorial-page > header,
+.folio-app main > .page-skeleton > .page-skeleton-art > .editorial-page > section,
+.folio-app main > .page-skeleton > .page-skeleton-art > .editorial-page > nav,
+.folio-app main > .page-skeleton > .page-skeleton-art > .project-index > header,
+.folio-app main > .page-skeleton > .page-skeleton-art > .project-index > section,
+.folio-app main > .page-skeleton > .page-skeleton-art > .not-found,
+.folio-app main > .page-skeleton > .page-skeleton-art > .page-skeleton-home > section {
   position: relative;
   isolation: isolate;
 }
@@ -49,7 +63,15 @@ html {
 .folio-app main > .project-index > header::before,
 .folio-app main > .project-index > section::before,
 .folio-app main > .project-index::before,
-.folio-app main > .not-found::before {
+.folio-app main > .not-found::before,
+.folio-app main > .page-skeleton > .page-skeleton-art > .editorial-page > header::before,
+.folio-app main > .page-skeleton > .page-skeleton-art > .editorial-page > section::before,
+.folio-app main > .page-skeleton > .page-skeleton-art > .editorial-page > nav::before,
+.folio-app main > .page-skeleton > .page-skeleton-art > .project-index > header::before,
+.folio-app main > .page-skeleton > .page-skeleton-art > .project-index > section::before,
+.folio-app main > .page-skeleton > .page-skeleton-art > .project-index::before,
+.folio-app main > .page-skeleton > .page-skeleton-art > .not-found::before,
+.folio-app main > .page-skeleton > .page-skeleton-art > .page-skeleton-home > section::before {
   position: absolute;
   z-index: -1;
   inset-block: 0;
@@ -62,7 +84,9 @@ html {
 .folio-app main:focus {
   outline: none;
 }
-.folio-app main > div:not(.editorial-page):not(.project-index):not(.creative-home) {
+.folio-app
+  main
+  > div:not(.editorial-page):not(.project-index):not(.creative-home):not(.page-skeleton) {
   padding-inline: var(--folio-gutter);
 }
 .folio-app main > div > .section-shell-compact:first-child {
@@ -121,29 +145,6 @@ html {
     opacity 240ms var(--ease-standard),
     box-shadow 240ms var(--ease-standard);
   will-change: transform;
-}
-.folio-navbar.is-contact {
-  border-color: var(--paper-rule);
-  background: var(--paper);
-}
-.folio-navbar.is-contact .folio-brand,
-.folio-navbar.is-contact .folio-nav a:not(.nav-conversation),
-.folio-navbar.is-contact .menu-toggle {
-  color: var(--paper-ink);
-}
-.folio-navbar.is-contact .folio-brand:hover,
-.folio-navbar.is-contact .folio-nav a:hover:not(.nav-conversation),
-.folio-navbar.is-contact .folio-nav a[aria-current='page'],
-.folio-navbar.is-contact .menu-toggle:hover,
-.folio-navbar.is-contact .menu-toggle[aria-expanded='true'] {
-  color: var(--editorial-accent);
-}
-.folio-navbar.is-contact .folio-nav a:hover:not(.nav-conversation),
-.folio-navbar.is-contact .folio-nav a[aria-current='page'],
-.folio-navbar.is-contact .menu-toggle:hover,
-.folio-navbar.is-contact .menu-toggle[aria-expanded='true'] {
-  border-color: var(--paper-rule);
-  background: color-mix(in srgb, var(--editorial-accent) 12%, var(--paper));
 }
 .folio-navbar[data-hidden='true'] {
   pointer-events: none;
@@ -444,6 +445,18 @@ html {
   .folio-navbar-spacer {
     display: block;
     flex: 0 0 calc(var(--folio-navbar-height) + var(--folio-navbar-offset));
+  }
+
+  .folio-app:has(.contact-intro) .folio-navbar-spacer::before {
+    position: fixed;
+    z-index: 49;
+    top: 0;
+    right: 0;
+    left: 0;
+    height: calc(var(--folio-navbar-height) + var(--folio-navbar-offset));
+    background: var(--paper);
+    content: '';
+    pointer-events: none;
   }
 
   .folio-app main [id]:not(#main-content) {

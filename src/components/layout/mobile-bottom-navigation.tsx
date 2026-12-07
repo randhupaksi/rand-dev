@@ -7,7 +7,7 @@ const primaryNavigation = [
   { label: 'Home', href: '/', icon: House },
   { label: 'About', href: '/about', icon: CircleUserRound },
   { label: 'Projects', href: '/projects', icon: BriefcaseBusiness },
-  { label: 'Detail', href: '/projects/absensi-cn', icon: FileText },
+  { label: 'Featured', href: '/projects/absensi-cn', icon: FileText },
   { label: 'Contact', href: '/contact', icon: Mail },
 ]
 
