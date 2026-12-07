@@ -122,6 +122,29 @@ html {
     box-shadow 240ms var(--ease-standard);
   will-change: transform;
 }
+.folio-navbar.is-contact {
+  border-color: var(--paper-rule);
+  background: var(--paper);
+}
+.folio-navbar.is-contact .folio-brand,
+.folio-navbar.is-contact .folio-nav a:not(.nav-conversation),
+.folio-navbar.is-contact .menu-toggle {
+  color: var(--paper-ink);
+}
+.folio-navbar.is-contact .folio-brand:hover,
+.folio-navbar.is-contact .folio-nav a:hover:not(.nav-conversation),
+.folio-navbar.is-contact .folio-nav a[aria-current='page'],
+.folio-navbar.is-contact .menu-toggle:hover,
+.folio-navbar.is-contact .menu-toggle[aria-expanded='true'] {
+  color: var(--editorial-accent);
+}
+.folio-navbar.is-contact .folio-nav a:hover:not(.nav-conversation),
+.folio-navbar.is-contact .folio-nav a[aria-current='page'],
+.folio-navbar.is-contact .menu-toggle:hover,
+.folio-navbar.is-contact .menu-toggle[aria-expanded='true'] {
+  border-color: var(--paper-rule);
+  background: color-mix(in srgb, var(--editorial-accent) 12%, var(--paper));
+}
 .folio-navbar[data-hidden='true'] {
   pointer-events: none;
   opacity: 0.92;
@@ -1617,22 +1640,6 @@ html {
   width: clamp(2rem, 5vw, 5rem);
   height: auto;
 }
-.contact-links a {
-  display: grid;
-  grid-template-columns: 0.6fr 1.8fr auto;
-  gap: 2rem;
-  align-items: center;
-  min-height: 100px;
-  border-top: 1px solid var(--paper-rule);
-}
-.contact-links a > span:nth-child(2) {
-  font-size: clamp(1.3rem, 3vw, 2.5rem);
-  letter-spacing: -0.045em;
-  overflow-wrap: anywhere;
-}
-.contact-links a:hover {
-  color: var(--editorial-accent);
-}
 .contact-note {
   margin-top: 2rem;
   font-size: 0.85rem;
@@ -1647,6 +1654,9 @@ html {
 }
 .contact-faq-topline .folio-heading {
   margin-bottom: 0;
+}
+.contact-faq-section .folio-intro {
+  color: var(--muted-foreground);
 }
 .contact-faq-count {
   display: flex;
@@ -2091,18 +2101,6 @@ html {
   .journey-list li {
     grid-template-columns: 1fr;
     gap: 1rem;
-  }
-  .contact-links a {
-    grid-template-columns: 1fr auto;
-    gap: 0.5rem;
-    padding: 1.25rem 0;
-    min-height: 90px;
-  }
-  .contact-links a > span:nth-child(2) {
-    font-size: clamp(1.05rem, 5.4vw, 1.45rem);
-  }
-  .contact-links a > .folio-label {
-    grid-column: 1/-1;
   }
   .contact-faq-topline {
     align-items: start;

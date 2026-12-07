@@ -1,19 +1,21 @@
 import { useState } from 'react'
-import { ArrowUpRight, ChevronDown } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, FileText, Mail } from 'lucide-react'
 
 import { FaviconMark } from '@/components/common/favicon-mark'
+import { SocialIcon } from '@/components/common/social-links'
 import { contactFaqGroups } from '@/data/about'
 import { contactChannels, siteIdentity, socialLinks } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { useReveal } from '@/hooks/use-reveal'
+
 export default function ContactPage() {
   usePageMeta(
     'Contact Randhu Paksi Membumi',
     'Frontend Developer at Matik Creative Technology, open to frontend roles and product UI or web app collaboration.',
   )
-  const channels = contactChannels.filter(channel => channel.href)
+  const emailChannel = contactChannels.find(channel => channel.key === 'email' && channel.href)
   const heroMotionRef = usePageHeroReveal<HTMLElement>()
   const [openFaq, setOpenFaq] = useState<number | null>(null)
   const pageMotionRef = useReveal<HTMLDivElement>()
@@ -34,7 +36,7 @@ export default function ContactPage() {
           and web application collaboration.
         </p>
       </header>
-      <section className="folio-section paper-field">
+      <section className="folio-section paper-field contact-channels-section">
         <SectionHeading
           index="01"
           label="Contact channels"
@@ -44,36 +46,70 @@ export default function ContactPage() {
             </>
           }
         />
-        <div className="contact-links">
-          {channels.map(channel => (
-            <a key={channel.key} href={channel.href!} data-reveal>
-              <span className="folio-label">{channel.label}</span>
-              <span>{channel.value}</span>
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          ))}
-          {socialLinks
-            .filter(link => link.href)
-            .map(link => (
-              <a key={link.key} href={link.href!} target="_blank" rel="noreferrer" data-reveal>
-                <span className="folio-label">Profile</span>
-                <span>{link.label}</span>
-                <ArrowUpRight aria-hidden="true" />
-              </a>
-            ))}
-          {siteIdentity.cvHref && (
-            <a href={siteIdentity.cvHref} target="_blank" rel="noreferrer" data-reveal>
-              <span className="folio-label">Background</span>
-              <span>Read my CV</span>
-              <ArrowUpRight aria-hidden="true" />
-            </a>
-          )}
+        <div className="contact-profile-layout">
+          <section className="contact-profile-panel" aria-labelledby="contact-direct-title">
+            <h3 id="contact-direct-title">Get in touch</h3>
+            <div className="contact-profile-actions">
+              {emailChannel ? (
+                <a className="contact-email-primary" href={emailChannel.href!} data-reveal>
+                  <span className="contact-email-copy">
+                    <span className="folio-label">{emailChannel.label}</span>
+                    <span className="contact-profile-value">
+                      <span className="contact-profile-value-text">{emailChannel.value}</span>
+                      <Mail className="contact-profile-icon" aria-hidden="true" />
+                    </span>
+                  </span>
+                  <ArrowUpRight className="contact-profile-arrow" aria-hidden="true" />
+                </a>
+              ) : (
+                <p className="contact-note">
+                  Email isn't published here yet. Use one of the social profiles to connect.
+                </p>
+              )}
+              {siteIdentity.cvHref && (
+                <a
+                  className="contact-cv-link"
+                  href={siteIdentity.cvHref}
+                  target="_blank"
+                  rel="noreferrer"
+                  data-reveal
+                >
+                  <span className="contact-profile-value contact-profile-secondary-value">
+                    Read my CV
+                    <FileText className="contact-profile-icon" aria-hidden="true" />
+                  </span>
+                  <ArrowUpRight className="contact-profile-arrow" aria-hidden="true" />
+                </a>
+              )}
+            </div>
+          </section>
+          <section className="contact-profile-panel" aria-labelledby="contact-online-title">
+            <h3 id="contact-online-title">Find me online</h3>
+            <ul className="contact-social-list">
+              {socialLinks
+                .filter(link => link.href)
+                .map(link => (
+                  <li key={link.key}>
+                    <a
+                      className="contact-social-link"
+                      href={link.href!}
+                      target="_blank"
+                      rel="noreferrer"
+                      data-reveal
+                    >
+                      <SocialIcon
+                        socialKey={link.key}
+                        className="contact-profile-icon"
+                        aria-hidden="true"
+                      />
+                      <span>{link.label}</span>
+                      <ArrowUpRight className="contact-profile-arrow" aria-hidden="true" />
+                    </a>
+                  </li>
+                ))}
+            </ul>
+          </section>
         </div>
-        {!channels.length && (
-          <p className="contact-note">
-            Email isn’t published here yet. You can reach me through the profiles above.
-          </p>
-        )}
       </section>
       <section className="folio-section contact-faq-section">
         <div className="contact-faq-topline">
@@ -86,7 +122,7 @@ export default function ContactPage() {
               </>
             }
           >
-            Ten useful answers about the work I take on, how I build, and where to explore my work.
+            What I work on, how I build, and where to explore my projects.
           </SectionHeading>
           <div
             className="contact-faq-count"

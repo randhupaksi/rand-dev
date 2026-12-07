@@ -58,6 +58,15 @@ const iconMap: Record<SocialKey, (props: BrandIconProps) => ReactNode> = {
   linkedin: LinkedinIcon,
 }
 
+type SocialIconProps = BrandIconProps & {
+  socialKey: SocialKey
+}
+
+export function SocialIcon({ socialKey, ...props }: SocialIconProps) {
+  const Icon = iconMap[socialKey]
+  return <Icon {...props} />
+}
+
 type SocialLinksProps = {
   className?: string
   include?: readonly SocialKey[]
