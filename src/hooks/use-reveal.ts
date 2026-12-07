@@ -38,15 +38,15 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
             resetDuration: 0.32,
             batchInterval: 0.1,
             batchMax: 4,
-            start: 'top 82%',
-            revealLine: 0.82,
+            start: 'top 70%',
+            revealLine: 0.7,
             headingDistance: 30,
             headingDuration: 0.4,
             headingStagger: 0.045,
             headingOverlap: 0.16,
             headingResetDuration: 0.24,
-            headingStart: 'top 82%',
-            headingRevealLine: 0.82,
+            headingStart: 'top 70%',
+            headingRevealLine: 0.7,
           }
         : {
             distance: 24,
@@ -81,6 +81,12 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
         Array.from(group.querySelectorAll<HTMLElement>(sectionRevealPartSelector)),
       )
       const driftTargets = (self.selector?.('[data-scroll-drift]') ?? []) as HTMLElement[]
+      const initialMobileBounds = new Map<HTMLElement, DOMRect>()
+      if (isCompactViewport) {
+        ;[...elements, ...headingGroups].forEach(element => {
+          initialMobileBounds.set(element, element.getBoundingClientRect())
+        })
+      }
 
       if (!elements.length && !headingGroups.length) {
         return
@@ -251,8 +257,13 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
 
       const revealLine = window.innerHeight * motion.revealLine
       const initiallyVisible = elements.filter(element => {
-        const bounds = element.getBoundingClientRect()
-        return bounds.top <= revealLine && bounds.bottom > 0
+        const bounds = isCompactViewport
+          ? (initialMobileBounds.get(element) ?? element.getBoundingClientRect())
+          : element.getBoundingClientRect()
+        return (
+          (isCompactViewport ? bounds.top < window.innerHeight : bounds.top <= revealLine) &&
+          bounds.bottom > 0
+        )
       })
 
       const revealNewElements = (batch: HTMLElement[]) => {
@@ -294,17 +305,36 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
       }
 
       if (isCompactViewport) {
+        const getMobileStart = (trigger: HTMLElement, revealLineFraction: number) => () => {
+          const currentY = Number.parseFloat(String(gsap.getProperty(trigger, 'y'))) || 0
+          const documentTop = trigger.getBoundingClientRect().top + window.scrollY - currentY
+          const lastReachableTop = documentTop - ScrollTrigger.maxScroll(window)
+          const startLine =
+            lastReachableTop > window.innerHeight * revealLineFraction
+              ? window.innerHeight
+              : window.innerHeight * revealLineFraction
+
+          return documentTop - startLine
+        }
+
         headingGroups.forEach(group => {
-          const bounds = group.getBoundingClientRect()
-          if (bounds.top <= window.innerHeight * motion.headingRevealLine && bounds.bottom > 0) {
+          const bounds = initialMobileBounds.get(group) ?? group.getBoundingClientRect()
+          if (bounds.top < window.innerHeight && bounds.bottom > 0) {
             revealHeading(group)
           }
 
           ScrollTrigger.create({
             trigger: group,
-            start: motion.headingStart,
+            start: getMobileStart(group, motion.headingRevealLine),
             onEnter: () => revealHeading(group),
-            onLeaveBack: () => resetHeading(group),
+            onLeaveBack: () => {
+              if (enteredHeadingGroups.has(group)) {
+                resetHeading(group)
+                return
+              }
+
+              revealHeading(group)
+            },
           })
         })
 
@@ -316,7 +346,7 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
         elements.forEach(element => {
           ScrollTrigger.create({
             trigger: element,
-            start: motion.start,
+            start: getMobileStart(element, motion.revealLine),
             onEnter: () => {
               if (enteredElements.has(element)) {
                 return
@@ -326,6 +356,12 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
               reveal([element])
             },
             onLeaveBack: () => {
+              if (!enteredElements.has(element)) {
+                enteredElements.add(element)
+                reveal([element])
+                return
+              }
+
               if (element.hasAttribute('data-reveal-once')) {
                 return
               }

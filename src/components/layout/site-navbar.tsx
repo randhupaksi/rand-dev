@@ -17,8 +17,33 @@ export function SiteNavbar() {
     const desktopMedia = window.matchMedia('(min-width: 761px)')
     let previousY = window.scrollY
     let framePending = false
+    let frameId: number | undefined
+    let idleTimer: number | undefined
+
+    const clearIdleTimer = () => {
+      if (idleTimer === undefined) return
+      window.clearTimeout(idleTimer)
+      idleTimer = undefined
+    }
+
+    const cancelPendingFrame = () => {
+      if (frameId === undefined) return
+      window.cancelAnimationFrame(frameId)
+      frameId = undefined
+      framePending = false
+    }
+
+    const focusVisibleInsideNavbar = () => {
+      const activeElement = document.activeElement
+      return (
+        (headerRef.current?.contains(activeElement) ?? false) &&
+        (activeElement?.matches(':focus-visible') ?? false)
+      )
+    }
 
     const onBreakpointChange = () => {
+      clearIdleTimer()
+      cancelPendingFrame()
       previousY = Math.max(0, window.scrollY)
       if (!desktopMedia.matches && (headerRef.current?.contains(document.activeElement) ?? false)) {
         document.getElementById('main-content')?.focus({ preventScroll: true })
@@ -34,10 +59,7 @@ export function SiteNavbar() {
     const updateVisibility = () => {
       const currentY = Math.max(0, window.scrollY)
       const delta = currentY - previousY
-      const activeElement = document.activeElement
-      const focusInsideNavbar =
-        (headerRef.current?.contains(activeElement) ?? false) &&
-        (activeElement?.matches(':focus-visible') ?? false)
+      const focusInsideNavbar = focusVisibleInsideNavbar()
 
       if (!desktopMedia.matches || open || focusInsideNavbar || currentY < 120) {
         setHidden(false)
@@ -49,21 +71,35 @@ export function SiteNavbar() {
 
       previousY = currentY
       framePending = false
+      frameId = undefined
+    }
+
+    const showAfterScrollIdle = () => {
+      idleTimer = undefined
+      if (!desktopMedia.matches || open || focusVisibleInsideNavbar()) return
+      setHidden(false)
     }
 
     const onScroll = () => {
+      clearIdleTimer()
+      if (desktopMedia.matches && !open) {
+        idleTimer = window.setTimeout(showAfterScrollIdle, 220)
+      }
+
       if (framePending) {
         return
       }
 
       framePending = true
-      window.requestAnimationFrame(updateVisibility)
+      frameId = window.requestAnimationFrame(updateVisibility)
     }
 
     window.addEventListener('scroll', onScroll, { passive: true })
     return () => {
       desktopMedia.removeEventListener('change', onBreakpointChange)
       window.removeEventListener('scroll', onScroll)
+      clearIdleTimer()
+      cancelPendingFrame()
     }
   }, [open])
   useEffect(() => {
@@ -80,7 +116,7 @@ export function SiteNavbar() {
   return (
     <header
       ref={headerRef}
-      className="folio-navbar"
+      className={location.pathname === '/contact' ? 'folio-navbar is-contact' : 'folio-navbar'}
       data-hidden={hidden}
       data-menu-open={open}
       onFocusCapture={() => setHidden(false)}

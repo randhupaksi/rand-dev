@@ -1054,6 +1054,10 @@
   margin: 0.25rem 0 0.25rem auto;
   background: linear-gradient(90deg, transparent, var(--accent));
 }
+.toolkit-panel--design::before,
+.toolkit-panel--design .toolkit-motion-rule {
+  display: none;
+}
 .toolkit-used-in {
   display: grid;
   grid-template-columns: 4rem minmax(0, 1fr);
@@ -1131,6 +1135,60 @@
   border-radius: 2px;
   outline: 2px solid var(--accent);
   outline-offset: -2px;
+}
+
+@media (min-width: 761px) {
+  .toolkit-panel--design {
+    grid-template-columns: minmax(12rem, 1fr) minmax(12rem, 1fr) minmax(11rem, 0.85fr);
+    align-items: stretch;
+  }
+
+  .toolkit-panel--design .toolkit-panel-heading,
+  .toolkit-panel--design .toolkit-design-content {
+    align-self: center;
+  }
+
+  .toolkit-panel--design .toolkit-used-in {
+    grid-column: 3;
+    grid-row: 1;
+    align-self: stretch;
+    align-content: start;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.65rem;
+    margin-top: 0;
+    border-top: 0;
+    border-left: 1px solid var(--border);
+    padding: 0 0 0 clamp(1rem, 2vw, 1.5rem);
+  }
+
+  .toolkit-panel--design .toolkit-used-in > .folio-label {
+    padding-top: 0;
+  }
+
+  .toolkit-panel--design .toolkit-project-links {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    overflow: visible;
+  }
+
+  .toolkit-panel--design .toolkit-project-links > li {
+    min-width: 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .toolkit-panel--design .toolkit-project-links > li + li {
+    border-inline-start: 0;
+  }
+
+  .toolkit-panel--design .toolkit-project-link {
+    display: flex;
+    width: 100%;
+    min-height: 2.2rem;
+    justify-content: flex-start;
+    gap: 0.28rem;
+    padding-inline: 0;
+  }
 }
 .home-process {
   display: block;
@@ -1659,6 +1717,10 @@
     display: flex;
     grid-template-columns: minmax(0, 1fr);
     align-items: stretch;
+  }
+  .toolkit-panel--design::before,
+  .toolkit-panel--design .toolkit-motion-rule {
+    display: none;
   }
   .toolkit-panel-heading h3,
   .toolkit-panel--build .toolkit-panel-heading h3,

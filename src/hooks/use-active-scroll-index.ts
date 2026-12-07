@@ -15,18 +15,30 @@ export function useActiveScrollIndex<T extends HTMLElement>(
     const items = Array.from(container.querySelectorAll<HTMLElement>('[data-scroll-item]'))
     if (items.length < 2) return
 
+    const intersectingItems = new Set<HTMLElement>()
     const observer = new IntersectionObserver(
       entries => {
-        const visibleItems = entries
-          .filter(entry => entry.isIntersecting)
-          .sort((first, second) => {
-            const viewportCenter = window.innerHeight / 2
-            const firstDistance = Math.abs(first.boundingClientRect.top - viewportCenter)
-            const secondDistance = Math.abs(second.boundingClientRect.top - viewportCenter)
-            return firstDistance - secondDistance
-          })
+        entries.forEach(entry => {
+          const item = entry.target as HTMLElement
+          if (entry.isIntersecting) {
+            intersectingItems.add(item)
+          } else {
+            intersectingItems.delete(item)
+          }
+        })
 
-        const nextIndex = Number(visibleItems[0]?.target.getAttribute('data-scroll-index'))
+        const centerCandidates = Array.from(intersectingItems).sort((first, second) => {
+          const viewportCenter = window.innerHeight / 2
+          const firstBounds = first.getBoundingClientRect()
+          const secondBounds = second.getBoundingClientRect()
+          const firstCenter = firstBounds.top + firstBounds.height / 2
+          const secondCenter = secondBounds.top + secondBounds.height / 2
+          const firstDistance = Math.abs(firstCenter - viewportCenter)
+          const secondDistance = Math.abs(secondCenter - viewportCenter)
+          return firstDistance - secondDistance
+        })
+        const nextItem = centerCandidates[0]
+        const nextIndex = Number(nextItem?.getAttribute('data-scroll-index'))
         if (Number.isInteger(nextIndex)) setActiveIndex(nextIndex)
       },
       { rootMargin: '-38% 0px -42% 0px', threshold: 0 },
