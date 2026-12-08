@@ -169,7 +169,7 @@ export function HeroRoot({ content }: HeroRootProps) {
               description={content.description}
               mobileSocials={<HeroSocials />}
               mobileVisual={<HeroVisual />}
-              mobileBadge={<p className="type-overline">Frontend Developer</p>}
+              mobileBadge={<p className="type-overline">Freelance Frontend Developer</p>}
             />
           </div>
 

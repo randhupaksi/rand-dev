@@ -2,10 +2,10 @@ import type { AboutProfile, ExpertiseItem, HomeCta, ProcessStep, ToolGroup } fro
 
 export const aboutProfile: AboutProfile = {
   name: 'Randhu Paksi Membumi',
-  role: 'Frontend Developer',
+  role: 'Freelance Frontend Developer',
   education: 'Software Engineering (PPLG) · SMK Citra Negara Depok · 2024–2027',
   summary:
-    'I work as a Frontend Developer at Matik Creative Technology, building web interfaces with React, Next.js, TypeScript, and JavaScript.',
+    'I build responsive product and dashboard UI and interactive websites as a Freelance Frontend Developer. My Matik Creative Technology work began as an internship and continued as a freelance collaboration.',
   statement:
     'My selected work includes Citra Negara Attendance System for SMK Citra Negara Depok, two browser-based programming learning tools, and a local-first finance app.',
   tags: ['React & Next.js', 'Product UI', 'Go & REST APIs'],
@@ -15,7 +15,7 @@ export const expertiseItems: ExpertiseItem[] = [
   {
     title: 'Frontend development',
     description:
-      'At Matik Creative Technology, I build responsive web and application interfaces with React, Next.js, TypeScript, and JavaScript.',
+      'My work with Matik Creative Technology began as an internship and continued as a freelance collaboration. I contributed to responsive interfaces with React, Next.js, TypeScript, and JavaScript.',
     bullets: ['React', 'Next.js', 'TypeScript & JavaScript'],
   },
   {
@@ -83,9 +83,9 @@ export const toolGroups: ToolGroup[] = [
   },
 ]
 export const homeCta: HomeCta = {
-  title: 'Frontend & product UI opportunities',
+  title: 'Freelance frontend projects',
   description:
-    'I’m open to frontend roles and product UI or web application collaboration. Contact me through LinkedIn or the profile links below.',
+    'I’m open to freelance frontend projects focused on responsive product UI, dashboards, and interactive websites. Contact me through the profile links below.',
   primaryLabel: 'Let’s talk',
   secondaryLabel: 'See all projects',
 }

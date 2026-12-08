@@ -17,7 +17,7 @@ import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 const homeFeaturedProjects = getPublicProjects().filter(project => project.slug !== 'ranfession')
 
 export default function HomePage() {
-  usePageMeta('Randhu Paksi Membumi - Frontend Developer', editorial.intro)
+  usePageMeta('Randhu Paksi Membumi | Freelance Frontend Developer - Rand Dev', editorial.intro)
   const heroMotionRef = usePageHeroReveal<HTMLElement>()
   const pageMotionRef = useReveal<HTMLDivElement>()
   const { containerRef: processRef, activeIndex: activeProcessIndex } =
@@ -43,7 +43,7 @@ export default function HomePage() {
           </p>
           <h1>
             <span className="home-cover-heading" data-page-hero-reveal="title">
-              Creative <em>Frontend Developer</em>
+              Freelance <em>Frontend Developer</em>
             </span>
           </h1>
           <div className="home-cover-bottom">
@@ -127,16 +127,15 @@ export default function HomePage() {
         </div>
         <div className="manifesto-content">
           <h2 data-reveal-mask data-section-reveal-part="title">
-            Frontend <em>Developer</em>
+            Freelance Frontend <em>Developer</em>
           </h2>
           <div className="manifesto-details" data-reveal>
             <div className="manifesto-position">
               <p>Matik Creative Technology</p>
-              <span>Since January 2026</span>
+              <span>Internship to freelance / Jan 2026-Present</span>
             </div>
             <p>
-              I build web and application interfaces with React, Next.js, TypeScript, and
-              JavaScript.
+              My work with Matik began as an internship and continued as a freelance collaboration.
             </p>
             <Link className="manifesto-link" to="/about">
               Experience & education <ArrowUpRight size={18} aria-hidden="true" />
@@ -253,7 +252,7 @@ export default function HomePage() {
           Contact <em>Randhu</em>
         </h2>
         <div className="home-contact-bottom" data-reveal data-section-reveal-part="action">
-          <p>Frontend roles, product UI work, and web application collaboration.</p>
+          <p>Freelance frontend projects in product UI, dashboards, and interactive websites.</p>
           <div>
             <Link className="contact-primary" to="/contact">
               Let’s talk <ArrowUpRight aria-hidden="true" />

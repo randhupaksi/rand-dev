@@ -401,7 +401,7 @@
 
   ::selection {
     background: rgb(155 140 255 / 0.28);
-    color: var(--foreground);
+    color: inherit;
   }
 }
 

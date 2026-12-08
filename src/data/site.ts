@@ -17,11 +17,12 @@ export const siteIdentity: SiteIdentity = {
   name: 'Randhu Paksi Membumi',
   brandFirst: 'Randhu',
   brandSecond: 'Paksi',
-  role: 'Frontend Developer',
+  role: 'Freelance Frontend Developer',
   tagline:
-    'Frontend Developer at Matik Creative Technology, building web interfaces with React, Next.js, and TypeScript.',
+    'Freelance Frontend Developer building responsive product and dashboard UI and interactive websites.',
   availability: {
-    value: 'Open to frontend roles and product UI or web-app collaboration',
+    value:
+      'Open to freelance frontend projects in product UI, dashboards, and interactive websites',
     isPlaceholder: false,
   },
   cvHref: cvUrl || null,

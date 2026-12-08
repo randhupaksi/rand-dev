@@ -1,8 +1,8 @@
 export const editorial = {
-  eyebrow: 'Randhu Paksi Membumi / Frontend Developer',
+  eyebrow: 'Randhu Paksi Membumi / Freelance Frontend Developer',
   intro:
-    'I build responsive web and application interfaces at Matik Creative Technology with React, Next.js, TypeScript, and JavaScript.',
+    'I build responsive product and dashboard UI, plus interactive websites. My work with Matik Creative Technology began as an internship and continued as a freelance collaboration.',
   aboutIntro:
-    'I’m a Frontend Developer at Matik Creative Technology and a Software Engineering (PPLG) student at SMK Citra Negara Depok. My work includes production school software, browser-based learning tools, and personal web applications.',
-  closing: 'Contact Randhu about frontend and product UI work.',
+    'I’m a Freelance Frontend Developer focused on responsive product and dashboard UI and interactive websites. At Matik Creative Technology, I started as an intern and continued as a freelance collaborator. I also build independent software and learning projects.',
+  closing: 'Contact Randhu about freelance frontend, product UI, and interactive website projects.',
 }

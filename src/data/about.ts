@@ -55,8 +55,8 @@ export const skillGroups: SkillGroup[] = [
 export const aboutFacts: { label: string; value: string; detail: string; href?: string }[] = [
   {
     label: 'Current role',
-    value: 'Frontend Developer',
-    detail: 'Matik Creative Technology · Jan 2026–Present',
+    value: 'Freelance Frontend Developer',
+    detail: 'Matik Creative Technology · Internship to freelance · Jan 2026-Present',
   },
   {
     label: 'Education',
@@ -77,7 +77,7 @@ export const journeyItems: JourneyItem[] = [
     organization: 'Matik Creative Technology',
     organizationHref: 'https://www.matik.id/',
     description:
-      'Developing web and application interfaces with Next.js, React, TypeScript, and JavaScript, applying responsive design and UI/UX principles.',
+      'My work with Matik began as an internship and continued as a freelance collaboration. I contributed to responsive product interfaces, API refactoring, QA and review, and coordination with PPLG interns.',
     kind: 'work',
   },
   {
@@ -119,13 +119,14 @@ export const contactFaqGroups: FaqGroup[] = [
     description: 'Role fit, current product work, and the teaching I do on the side.',
     items: [
       {
-        question: 'What kind of work am I open to?',
-        answer: 'Frontend roles, product UI implementation, and web application collaboration.',
+        question: 'What kind of freelance work do I take on?',
+        answer:
+          'Responsive product and dashboard UI, frontend implementation, and interactive websites.',
       },
       {
-        question: 'What do I build at Matik Creative Technology?',
+        question: 'How has my work with Matik Creative Technology evolved?',
         answer:
-          'I build responsive web and application interfaces with React, Next.js, TypeScript, and JavaScript.',
+          'It began as an internship and continued as a freelance collaboration. I contributed to frontend features, API refactoring, QA and review, and coordination with PPLG interns.',
       },
       {
         question: 'Do I also mentor other developers?',

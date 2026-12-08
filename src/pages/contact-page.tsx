@@ -13,7 +13,7 @@ import { useReveal } from '@/hooks/use-reveal'
 export default function ContactPage() {
   usePageMeta(
     'Contact Randhu Paksi Membumi',
-    'Frontend Developer at Matik Creative Technology, open to frontend roles and product UI or web app collaboration.',
+    'Freelance Frontend Developer building responsive product and dashboard UI and interactive websites. My experience includes an internship-to-freelance collaboration with Matik Creative Technology.',
   )
   const emailChannel = contactChannels.find(channel => channel.key === 'email' && channel.href)
   const heroMotionRef = usePageHeroReveal<HTMLElement>()
@@ -36,8 +36,9 @@ export default function ContactPage() {
           Contact <em>Randhu</em>
         </h1>
         <p data-page-hero-reveal="copy">
-          Frontend Developer at Matik Creative Technology. Open to frontend roles, product UI work,
-          and web application collaboration.
+          Freelance Frontend Developer for responsive product and dashboard UI and interactive
+          websites. My Matik Creative Technology work began as an internship and continued as a
+          freelance collaboration.
         </p>
       </header>
       <section className="folio-section paper-field contact-channels-section">

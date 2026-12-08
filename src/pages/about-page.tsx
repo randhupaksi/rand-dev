@@ -21,7 +21,10 @@ export default function AboutPage() {
     return project ? [project] : []
   })
 
-  usePageMeta('Randhu Paksi Membumi - Frontend Developer', editorial.aboutIntro)
+  usePageMeta(
+    'About Randhu Paksi Membumi | Freelance Frontend Developer - Rand Dev',
+    editorial.aboutIntro,
+  )
   return (
     <div ref={pageMotionRef} className="about-page editorial-page">
       <header ref={heroMotionRef} className="folio-page-intro" data-page-hero-profile="about">
@@ -29,7 +32,7 @@ export default function AboutPage() {
           Profile / Randhu Paksi Membumi
         </p>
         <h1 data-page-hero-reveal="title">
-          Frontend <em>Developer</em>
+          Freelance Frontend <em>Developer</em>
         </h1>
         <div className="about-profile">
           <div className="about-profile-portrait" data-page-hero-reveal="visual">
