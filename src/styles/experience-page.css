@@ -1,0 +1,1144 @@
+.experience-page .experience-intro {
+  padding-block: clamp(3.25rem, 5vw, 4.5rem) clamp(2.5rem, 3.4vw, 3.25rem);
+  border-bottom-color: var(--paper-rule);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.experience-intro-frame {
+  width: min(100%, var(--folio-width));
+  margin-inline: auto;
+}
+
+.experience-intro-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(17rem, 0.88fr);
+  align-items: center;
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.experience-intro-main {
+  min-width: 0;
+}
+
+.experience-intro-main > .folio-label {
+  margin: 0 0 clamp(0.75rem, 1.4vw, 1.1rem);
+  color: var(--paper-muted);
+}
+
+.experience-intro-copy {
+  width: min(100%, 42rem);
+  margin-top: clamp(0.95rem, 1.5vw, 1.25rem);
+}
+
+.experience-intro h1 {
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  font-size: clamp(3rem, 5vw, 5rem);
+  line-height: 1.02;
+  letter-spacing: -0.07em;
+  text-wrap: balance;
+  white-space: normal;
+  text-align: left;
+}
+
+.experience-intro h1 em {
+  color: var(--editorial-accent);
+  font-family: var(--editorial-serif);
+  font-weight: 400;
+}
+
+.experience-page .experience-intro .experience-intro-lead {
+  max-width: 40rem;
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: clamp(1rem, 1.45vw, 1.2rem);
+  line-height: 1.8;
+}
+
+.experience-intro-link {
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-top: 0.7rem;
+  padding-block: 0.55rem;
+  color: var(--paper-ink);
+}
+
+.experience-skeleton-intro-copy {
+  width: min(100%, 42rem);
+  margin-top: 1rem;
+  text-align: left;
+}
+
+.experience-skeleton-intro-copy .experience-skeleton-copy {
+  margin-top: 0;
+  justify-items: stretch;
+}
+
+.experience-skeleton-intro-copy .experience-skeleton-action {
+  margin: 0.95rem 0 0;
+}
+
+.experience-page--skeleton .experience-intro-main > .experience-skeleton-eyebrow {
+  margin: 0 0 0.8rem;
+}
+
+.experience-skeleton-hero-title {
+  display: grid;
+  width: min(100%, 42rem);
+  gap: 0.2rem;
+  justify-items: start;
+}
+
+.experience-skeleton-hero-line {
+  height: clamp(3rem, 5vw, 5rem);
+}
+
+.experience-skeleton-hero-line:first-child {
+  width: 88%;
+}
+
+.experience-skeleton-hero-line:nth-child(2) {
+  width: 54%;
+}
+
+.experience-skeleton-hero-line--mobile {
+  display: none;
+}
+
+.experience-glance--skeleton .experience-glance-title {
+  display: block;
+  width: min(100%, 12rem);
+  height: 0.65rem;
+  margin: 0 0 0.55rem;
+}
+
+.experience-glance--skeleton .experience-glance-index {
+  width: 1rem;
+  height: 0.6rem;
+  margin-top: 0.12rem;
+}
+
+.experience-skeleton-glance-copy {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.experience-skeleton-glance-heading {
+  width: min(100%, 14rem);
+  height: 0.72rem;
+}
+
+.experience-skeleton-glance-detail {
+  width: min(100%, 18rem);
+  height: 0.58rem;
+}
+
+.experience-glance--skeleton .experience-glance-row {
+  align-items: center;
+}
+
+.experience-page--skeleton .experience-intro-main {
+  min-width: 0;
+}
+
+.experience-page--skeleton .experience-skeleton-hero-title {
+  margin: 0;
+}
+
+.experience-intro-link:hover {
+  color: var(--editorial-accent);
+}
+
+.experience-intro-link:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 4px;
+}
+
+.experience-glance {
+  min-width: 0;
+  padding-left: clamp(1.35rem, 3vw, 2.5rem);
+  border-left: 1px solid var(--paper-rule);
+}
+
+.experience-glance-title {
+  display: block;
+  margin: 0 0 0.35rem;
+  color: var(--paper-muted);
+}
+
+.experience-glance-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.experience-glance-row {
+  display: grid;
+  grid-template-columns: 1.5rem minmax(0, 1fr);
+  align-items: start;
+  gap: 0.9rem;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--paper-rule);
+}
+
+.experience-glance-row:last-child {
+  border-bottom: 1px solid var(--paper-rule);
+}
+
+.experience-glance-index {
+  padding-top: 0.18rem;
+  color: var(--editorial-accent);
+  font: 500 0.62rem/1.5 var(--font-geist-mono);
+}
+
+.experience-glance-row h3 {
+  margin: 0 0 0.28rem;
+  color: var(--paper-ink);
+  font-size: 0.98rem;
+  font-weight: 500;
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.experience-glance-row p {
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: 0.72rem;
+  line-height: 1.6;
+}
+
+.experience-primary-section {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.experience-feature-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(2rem, 5vw, 5.5rem);
+  padding: clamp(1.35rem, 3.7vw, 3.2rem);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface-1);
+}
+
+.experience-feature-overview {
+  min-width: 0;
+}
+
+.experience-feature-meta,
+.experience-secondary-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.experience-feature-meta .folio-label {
+  color: var(--brand-muted);
+}
+
+.experience-stage {
+  padding: 0.42rem 0.66rem;
+  border: 1px solid var(--border-default);
+  border-radius: 999px;
+  color: var(--brand-soft);
+  font: 500 0.58rem/1.4 var(--font-geist-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.experience-feature-overview h3 {
+  max-width: 16ch;
+  margin: clamp(2rem, 4vw, 3.25rem) 0 1rem;
+  font-size: clamp(1.85rem, 3.4vw, 3.15rem);
+  line-height: 1.08;
+  letter-spacing: -0.06em;
+  font-weight: 500;
+  text-wrap: balance;
+}
+
+.experience-feature-overview > p,
+.experience-contributions p,
+.experience-impact-featured p,
+.experience-secondary-card > p {
+  color: var(--muted-foreground);
+  font-size: var(--type-body-sm-size);
+  line-height: 1.75;
+}
+
+.experience-feature-overview > p {
+  max-width: 30rem;
+}
+
+.experience-contributions {
+  display: flex;
+  flex-direction: column;
+  align-self: stretch;
+  margin: 0;
+  padding: 0 0 0 clamp(1.25rem, 3vw, 2.5rem);
+  border-left: 1px solid var(--border-strong);
+  list-style: none;
+}
+
+.experience-contributions li {
+  display: grid;
+  grid-template-columns: minmax(7.75rem, 0.43fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  padding-block: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.experience-contributions li:first-child {
+  padding-top: 0.2rem;
+}
+
+.experience-contributions li:last-child {
+  padding-bottom: 0.2rem;
+  border-bottom: 0;
+}
+
+.experience-contributions .folio-label {
+  padding-top: 0.22rem;
+  color: var(--accent);
+}
+
+.experience-contributions p,
+.experience-impact-featured p,
+.experience-secondary-card > p {
+  margin: 0;
+}
+
+.experience-impact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: clamp(0.85rem, 2vw, 1.4rem);
+}
+
+.experience-impact-featured {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: minmax(0, 1.3fr) minmax(15rem, 0.7fr);
+  align-items: stretch;
+  gap: clamp(1.5rem, 4vw, 4rem);
+  padding: clamp(1.2rem, 2.8vw, 2.35rem);
+  border: 1px solid var(--paper-rule);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--paper) 76%, white);
+}
+
+@media (min-width: 761px) {
+  .experience-impact-featured--compact {
+    grid-column: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: clamp(1rem, 2vw, 1.5rem);
+    padding: clamp(1.2rem, 2.4vw, 1.8rem);
+  }
+
+  .experience-impact-featured--compact h3 {
+    font-size: clamp(1.55rem, 2.1vw, 2rem);
+  }
+}
+
+.experience-impact-overview {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.experience-impact-context,
+.experience-recognition-date,
+.experience-instructor-role {
+  color: var(--paper-muted);
+  font: 500 0.62rem/1.5 var(--font-geist-mono);
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.experience-impact-context,
+.experience-recognition-date {
+  white-space: nowrap;
+}
+
+.experience-impact-featured h3,
+.experience-secondary-card h3 {
+  max-width: 20ch;
+  margin: 0 0 1rem;
+  color: var(--paper-ink);
+  font-size: clamp(1.55rem, 2.6vw, 2.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: -0.055em;
+  text-wrap: balance;
+}
+
+.experience-impact-featured h3 {
+  max-width: 23ch;
+  margin-top: clamp(0.65rem, 1.2vw, 1rem);
+  font-size: clamp(1.75rem, 3vw, 2.8rem);
+}
+
+.experience-impact-featured .experience-secondary-meta {
+  margin-bottom: 0.3rem;
+}
+
+.experience-impact-overview > p,
+.experience-secondary-card > p {
+  color: var(--paper-muted);
+  font-size: var(--type-body-sm-size);
+  line-height: 1.75;
+}
+
+.experience-impact-actions {
+  display: flex;
+  align-self: stretch;
+  min-width: 0;
+  align-items: center;
+  justify-content: space-between;
+  gap: clamp(0.65rem, 1.4vw, 1.1rem);
+  margin-top: clamp(1rem, 2vw, 1.4rem);
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--paper-rule);
+}
+
+.experience-impact-actions .experience-case-link {
+  margin-top: 0;
+  padding-top: 0;
+}
+
+.experience-impact-milestone {
+  display: grid;
+  min-width: 0;
+  flex: 0 0 auto;
+  justify-items: end;
+  gap: 0.1rem;
+  text-align: right;
+}
+
+.experience-impact-milestone .folio-label {
+  color: var(--paper-muted);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.experience-milestone-line {
+  display: flex;
+  align-items: baseline;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  white-space: nowrap;
+}
+
+.experience-milestone-value {
+  margin: 0;
+  color: var(--editorial-accent);
+  font: 400 clamp(1.8rem, 3.1vw, 2.35rem) / 0.95 var(--editorial-serif);
+  letter-spacing: -0.065em;
+}
+
+.experience-milestone-unit {
+  margin: 0;
+  color: var(--paper-ink);
+  font-size: 0.78rem;
+  font-weight: 500;
+}
+
+.experience-secondary-card {
+  display: flex;
+  min-width: 0;
+  min-height: 20rem;
+  flex-direction: column;
+  padding: clamp(1.2rem, 2.8vw, 2.35rem);
+  border: 1px solid var(--paper-rule);
+  border-radius: var(--radius-lg);
+  background: color-mix(in srgb, var(--paper) 76%, white);
+}
+
+.experience-recognition-card {
+  min-height: 0;
+  grid-column: 1 / -1;
+}
+
+.experience-mentorship-card {
+  min-height: 0;
+}
+.experience-mentorship-photo-frame {
+  margin-top: clamp(1rem, 2vw, 1.4rem);
+}
+
+.experience-mentorship-photo-frame .experience-recognition-preview-image {
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.experience-recognition-card .experience-secondary-meta {
+  margin-bottom: 1rem;
+}
+
+.experience-recognition-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: stretch;
+  gap: clamp(1rem, 2.2vw, 1.75rem);
+}
+
+.experience-recognition-entry {
+  min-width: 0;
+}
+
+.experience-recognition-entry-inner {
+  width: 100%;
+  margin-inline: auto;
+}
+
+.experience-recognition-entry-inner--student {
+  max-width: 23rem;
+}
+
+.experience-recognition-entry-inner--innovator {
+  max-width: 23rem;
+}
+
+.experience-recognition-entry--innovator .experience-recognition-link {
+  gap: 0.55rem;
+}
+
+.experience-recognition-entry + .experience-recognition-entry {
+  padding-left: clamp(1rem, 2.2vw, 1.75rem);
+  border-left: 1px solid var(--paper-rule);
+}
+
+.experience-recognition-entry-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: flex-start;
+  gap: 0.2rem 0.75rem;
+  margin-bottom: 0.5rem;
+}
+
+.experience-recognition-link {
+  display: grid;
+  min-width: 0;
+  justify-items: start;
+  gap: 0.55rem;
+  color: var(--paper-ink);
+  text-decoration: none;
+}
+
+.experience-recognition-link h3 {
+  margin: 0;
+}
+
+.experience-recognition-link > p {
+  margin: 0;
+  color: var(--paper-muted);
+  font-size: var(--type-body-sm-size);
+  line-height: 1.7;
+}
+
+.experience-recognition-preview-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 0;
+  border-radius: var(--radius-md);
+}
+
+.experience-recognition-preview-frame {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 23rem;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+}
+.experience-recognition-entry--innovator .experience-recognition-preview-image {
+  clip-path: inset(5px 0 4px);
+}
+
+.experience-recognition-preview-frame--innovator .experience-recognition-preview-overlay {
+  inset: 5px 0 4px;
+}
+
+.experience-recognition-preview-overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  padding: 0.7rem;
+  background: linear-gradient(to top, rgb(0 0 0 / 72%) 0%, rgb(0 0 0 / 40%) 30%, transparent 65%);
+
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(3px);
+  transition:
+    opacity 180ms ease,
+    transform 180ms ease;
+}
+
+.experience-recognition-preview-overlay > .experience-recognition-preview-overlay-content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+  color: var(--paper);
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.2;
+  pointer-events: auto;
+  transform: translateY(3px);
+  transition:
+    transform 180ms ease,
+    color 180ms ease;
+}
+
+.experience-recognition-preview-overlay-content::after {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--editorial-accent) 82%, var(--paper));
+  content: '';
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 180ms ease;
+}
+
+.experience-recognition-preview-overlay-arrow {
+  display: block;
+  width: 0.9rem;
+  height: 0.9rem;
+  flex: 0 0 auto;
+  transition: transform 180ms ease;
+}
+
+.experience-recognition-preview-overlay svg {
+  flex: 0 0 auto;
+}
+
+@media (min-width: 1100px) {
+  .experience-recognition-entry-inner--innovator {
+    max-width: 32rem;
+  }
+
+  .experience-recognition-entry--innovator .experience-recognition-link h3 {
+    max-width: none;
+    white-space: nowrap;
+  }
+}
+@media (hover: hover) and (pointer: fine) {
+  .experience-recognition-preview-overlay-content:hover {
+    color: var(--accent);
+  }
+
+  .experience-recognition-preview-frame:hover .experience-recognition-preview-overlay {
+    opacity: 1;
+  }
+
+  .experience-recognition-preview-frame:hover .experience-recognition-preview-overlay-content {
+    transform: translateY(0);
+  }
+
+  .experience-recognition-preview-overlay-content:hover::after {
+    transform: scaleX(1);
+    transform-origin: left;
+  }
+
+  .experience-recognition-preview-overlay-content:hover
+    .experience-recognition-preview-overlay-arrow {
+    transform: translate(2px, -2px);
+  }
+}
+
+.experience-recognition-link:focus-visible .experience-recognition-preview-overlay {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.experience-recognition-link:focus-visible .experience-recognition-preview-overlay-content {
+  transform: translateY(0);
+}
+
+.experience-recognition-link:focus-visible .experience-recognition-preview-overlay-content::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.experience-recognition-cta {
+  display: inline-flex;
+  min-height: 1.8rem;
+  align-items: center;
+  justify-self: start;
+  gap: 0.45rem;
+  color: var(--paper-ink);
+  font-size: 0.78rem;
+  font-weight: 500;
+  line-height: 1.4;
+  transition: color 180ms ease;
+}
+
+.experience-recognition-platform-icon {
+  width: 1.5rem;
+  height: 1.5rem;
+}
+
+.experience-recognition-cta svg {
+  flex: 0 0 auto;
+  color: var(--editorial-accent);
+}
+
+.experience-recognition-link:hover .experience-recognition-cta {
+  color: var(--editorial-accent);
+}
+
+.experience-recognition-link:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 4px;
+}
+
+.experience-secondary-meta {
+  flex-wrap: wrap;
+  margin-bottom: clamp(1.5rem, 3vw, 2.2rem);
+}
+
+.experience-secondary-meta .folio-label {
+  color: var(--paper-muted);
+}
+
+.experience-secondary-index {
+  color: var(--editorial-accent);
+  font: 400 clamp(2rem, 4vw, 3.5rem)/0.95 var(--editorial-serif);
+}
+
+.experience-recognition-event {
+  margin: 0 !important;
+  color: var(--editorial-accent) !important;
+  font: 500 0.66rem/1.5 var(--font-geist-mono) !important;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+.experience-case-link {
+  width: fit-content;
+  min-height: 2.75rem;
+  margin-top: auto;
+  padding-top: 1.2rem;
+}
+
+.experience-case-link:focus-visible {
+  outline: 2px solid var(--editorial-accent);
+  outline-offset: 4px;
+}
+
+.experience-page--skeleton .experience-skeleton-shape {
+  display: block;
+  overflow: hidden;
+  border-radius: 0.32rem;
+  background: linear-gradient(
+    100deg,
+    color-mix(in srgb, currentColor 5%, transparent) 12%,
+    color-mix(in srgb, currentColor 10%, transparent) 42%,
+    color-mix(in srgb, currentColor 5%, transparent) 72%
+  );
+  background-size: 220% 100%;
+  animation: experience-skeleton-shimmer 1.8s ease-in-out infinite;
+}
+
+.experience-skeleton-eyebrow {
+  width: 10rem;
+  height: 0.58rem;
+}
+
+.experience-skeleton-title {
+  width: min(33rem, 88%);
+  height: clamp(3.1rem, 8vw, 6rem);
+}
+
+.experience-skeleton-hero-title {
+  margin-inline: 0;
+}
+
+.experience-skeleton-action {
+  width: 13rem;
+  height: 2.6rem;
+  border-radius: 999px !important;
+}
+
+.experience-skeleton-impact-action {
+  width: 7.25rem;
+  height: 2.6rem;
+  border-radius: 999px !important;
+}
+
+.experience-skeleton-milestone {
+  width: 5rem;
+  height: 1.7rem;
+}
+
+.experience-skeleton-milestone-unit {
+  width: 1.8rem;
+  height: 0.75rem;
+}
+
+.experience-skeleton-lead {
+  width: min(100%, 34rem);
+  height: 4.8rem;
+}
+
+.experience-skeleton-line {
+  width: 100%;
+  height: 0.64rem;
+}
+
+.experience-skeleton-line--medium {
+  width: 83%;
+}
+
+.experience-skeleton-line--short {
+  width: 62%;
+}
+
+.experience-skeleton-feature-title {
+  width: min(100%, 22rem);
+  height: clamp(2rem, 3.4vw, 3.15rem);
+  margin-block: 2.5rem 1rem;
+}
+
+.experience-impact-featured .experience-skeleton-feature-title {
+  margin-top: clamp(0.65rem, 1.2vw, 1rem);
+}
+
+.experience-skeleton-detail-title {
+  width: min(100%, 18rem);
+  height: clamp(1.6rem, 2.6vw, 2.35rem);
+}
+
+.experience-skeleton-row {
+  width: min(100%, 13rem);
+  height: 0.7rem;
+}
+
+.experience-skeleton-recognition-event {
+  width: min(100%, 12rem);
+  height: 0.58rem;
+}
+
+.experience-skeleton-recognition-date {
+  width: 4.5rem;
+  height: 0.58rem;
+}
+
+.experience-skeleton-recognition-preview-image {
+  width: 100%;
+  min-height: 7rem;
+  aspect-ratio: 3 / 2;
+}
+
+.experience-skeleton-recognition-preview-image--student {
+  max-width: 23rem;
+}
+
+.experience-skeleton-recognition-preview-image--innovator {
+  max-width: 23rem;
+}
+
+.experience-skeleton-recognition-preview-action {
+  width: min(100%, 15rem);
+  height: 0.6rem;
+}
+.experience-skeleton-mentorship-photo {
+  width: min(100%, 23rem);
+  margin-top: clamp(1rem, 2vw, 1.4rem);
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius-md);
+}
+
+.experience-skeleton-copy {
+  display: grid;
+  gap: 0.6rem;
+  margin-top: 1rem;
+}
+
+.experience-page--skeleton .experience-feature-card,
+.experience-page--skeleton .experience-impact-featured,
+.experience-page--skeleton .experience-secondary-card {
+  pointer-events: none;
+}
+
+.experience-page--skeleton .experience-recognition-entry-inner {
+  display: grid;
+  justify-items: start;
+  gap: 0.55rem;
+}
+
+.experience-page--skeleton .experience-recognition-entry-inner--innovator {
+  gap: 0.55rem;
+}
+
+.experience-page--skeleton
+  .experience-recognition-entry-inner--student
+  .experience-recognition-entry-meta {
+  margin-bottom: 0;
+}
+
+.experience-page--skeleton .experience-recognition-entry-inner .experience-skeleton-copy {
+  margin-top: 0;
+}
+
+.experience-page--skeleton .experience-feature-overview h3,
+.experience-page--skeleton .experience-secondary-card h3 {
+  color: transparent;
+}
+
+@keyframes experience-skeleton-shimmer {
+  to {
+    background-position-x: -220%;
+  }
+}
+
+@media (max-width: 760px) {
+  .experience-page .experience-intro {
+    padding-block: 6rem 3.5rem;
+  }
+
+  .experience-intro-grid {
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: stretch;
+    gap: 1.6rem;
+  }
+
+  .experience-intro h1 {
+    max-width: 100%;
+    font-size: clamp(2.65rem, 11.5vw, 4rem);
+    line-height: 1.04;
+  }
+
+  .experience-skeleton-hero-line {
+    height: clamp(2.65rem, 11.5vw, 4rem);
+  }
+
+  .experience-skeleton-hero-line:first-child {
+    width: 70%;
+  }
+
+  .experience-skeleton-hero-line:nth-child(2) {
+    width: 62%;
+  }
+
+  .experience-skeleton-hero-line--mobile {
+    display: block;
+    width: 76%;
+  }
+
+  .experience-intro-lead {
+    max-width: 40rem;
+    font-size: 0.98rem;
+    line-height: 1.72;
+  }
+
+  .experience-glance {
+    padding: 1rem 0 0;
+    border-top: 1px solid var(--paper-rule);
+    border-left: 0;
+  }
+
+  .experience-glance-row {
+    padding-block: 0.75rem;
+  }
+
+  .experience-glance-row > div {
+    min-width: 0;
+  }
+
+  .experience-feature-card {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .experience-feature-overview h3 {
+    max-width: 20ch;
+    margin-block: 1.4rem 0.75rem;
+    font-size: clamp(1.6rem, 8vw, 2.35rem);
+  }
+
+  .experience-contributions {
+    padding: 0;
+    border-top: 1px solid var(--border-strong);
+    border-left: 0;
+  }
+
+  .experience-contributions li {
+    grid-template-columns: minmax(6.6rem, 0.42fr) minmax(0, 1fr);
+    gap: 0.8rem;
+    padding-block: 0.95rem;
+  }
+
+  .experience-contributions p,
+  .experience-impact-overview > p,
+  .experience-secondary-card > p {
+    font-size: 0.84rem;
+  }
+
+  .experience-impact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.7rem;
+  }
+
+  .experience-impact-featured {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.2rem;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .experience-impact-featured h3 {
+    margin-top: 0.65rem;
+    font-size: clamp(1.6rem, 8vw, 2.35rem);
+  }
+
+  .experience-impact-actions {
+    gap: 0.45rem;
+    margin-top: 0.9rem;
+    padding-top: 0.75rem;
+  }
+
+  .experience-impact-milestone {
+    gap: 0.05rem;
+  }
+
+  .experience-impact-milestone .folio-label {
+    font-size: 0.48rem;
+    letter-spacing: 0.04em;
+  }
+
+  .experience-milestone-line {
+    gap: 0.3rem;
+  }
+
+  .experience-milestone-value {
+    font-size: clamp(1.55rem, 6vw, 1.9rem);
+  }
+
+  .experience-milestone-unit {
+    font-size: 0.72rem;
+  }
+
+  .experience-secondary-card {
+    min-height: 0;
+    padding: 1rem;
+    border-radius: var(--radius-md);
+  }
+
+  .experience-recognition-card {
+    grid-column: auto;
+  }
+
+  .experience-recognition-card .experience-secondary-meta {
+    margin-bottom: 0.9rem;
+  }
+
+  .experience-recognition-list {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.85rem;
+  }
+
+  .experience-recognition-entry-inner--student,
+  .experience-recognition-entry-inner--innovator {
+    max-width: 23rem;
+  }
+
+  .experience-recognition-entry + .experience-recognition-entry {
+    padding-top: 0.85rem;
+    padding-left: 0;
+    border-top: 1px solid var(--paper-rule);
+    border-left: 0;
+  }
+
+  .experience-recognition-cta {
+    gap: 0.45rem;
+    font-size: 0.74rem;
+  }
+
+  .experience-secondary-meta {
+    margin-bottom: 2rem;
+  }
+
+  .experience-secondary-card h3 {
+    max-width: 22ch;
+    font-size: clamp(1.45rem, 7vw, 2rem);
+  }
+
+  .experience-case-link {
+    min-height: 2.75rem;
+  }
+
+  .experience-skeleton-title {
+    height: 3.8rem;
+  }
+
+  .experience-page--skeleton .experience-skeleton-intro-copy {
+    margin-top: 0.9rem;
+  }
+
+  .experience-glance--skeleton {
+    padding-top: 1rem;
+  }
+
+  .experience-glance--skeleton .experience-glance-title {
+    margin-bottom: 0.35rem;
+  }
+
+  .experience-skeleton-lead {
+    height: 4.4rem;
+  }
+
+  .experience-skeleton-feature-title {
+    margin-top: 1.5rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .experience-contributions li {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.42rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .experience-recognition-preview-overlay,
+  .experience-recognition-preview-overlay-content,
+  .experience-recognition-preview-overlay-content::after,
+  .experience-recognition-preview-overlay-arrow {
+    transition: none;
+  }
+
+  .experience-recognition-preview-frame:hover .experience-recognition-preview-overlay,
+  .experience-recognition-link:focus-visible .experience-recognition-preview-overlay {
+    transform: none;
+  }
+
+  .experience-recognition-preview-frame:hover .experience-recognition-preview-overlay-content,
+  .experience-recognition-link:focus-visible .experience-recognition-preview-overlay-content {
+    transform: none;
+  }
+
+  .experience-recognition-preview-frame:hover .experience-recognition-preview-overlay-arrow {
+    transform: none;
+  }
+
+  .experience-page--skeleton .experience-skeleton-shape {
+    animation: none;
+  }
+}

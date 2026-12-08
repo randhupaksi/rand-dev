@@ -6,8 +6,8 @@ import { Link, useLocation } from 'react-router-dom'
 const primaryNavigation = [
   { label: 'Home', href: '/', icon: House },
   { label: 'About', href: '/about', icon: CircleUserRound },
-  { label: 'Projects', href: '/projects', icon: BriefcaseBusiness },
-  { label: 'Featured', href: '/projects/absensi-cn', icon: FileText },
+  { label: 'Projects', href: '/projects', icon: FileText },
+  { label: 'Experience', href: '/experience', icon: BriefcaseBusiness },
   { label: 'Contact', href: '/contact', icon: Mail },
 ]
 
@@ -74,8 +74,8 @@ function getActiveNavigationIndex(pathname: string) {
 
   if (activePath === '/') return 0
   if (activePath === '/about') return 1
-  if (activePath === '/projects') return 2
-  if (/^\/projects\/[^/]+$/.test(activePath)) return 3
+  if (activePath === '/projects' || /^\/projects\/[^/]+$/.test(activePath)) return 2
+  if (activePath === '/experience') return 3
   if (activePath === '/contact') return 4
 
   return -1
@@ -191,13 +191,11 @@ export function MobileBottomNavigation() {
         <div className="mobile-bottom-navigation__items">
           {primaryNavigation.map(({ label, href, icon: Icon }, index) => {
             const isActive = index === activeIndex
-            const target = index === 3 && activeIndex === 3 ? pathname : href
-
             return (
               <Link
                 key={index}
                 aria-current={isActive ? 'page' : undefined}
-                to={target}
+                to={href}
                 className={'mobile-bottom-navigation__item' + (isActive ? ' is-active' : '')}
               >
                 <Icon

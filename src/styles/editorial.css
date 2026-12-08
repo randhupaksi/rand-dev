@@ -15,8 +15,30 @@ html {
 html:has(.contact-intro),
 body:has(.contact-intro),
 html:has(.page-skeleton-contact),
-body:has(.page-skeleton-contact) {
+body:has(.page-skeleton-contact),
+html:has(.experience-intro),
+body:has(.experience-intro) {
   background-color: var(--paper);
+}
+
+.folio-app:has(.contact-intro) > .folio-footer,
+.folio-app:has(.experience-intro) > .folio-footer {
+  position: relative;
+  isolation: isolate;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+.folio-app:has(.contact-intro) > .folio-footer::before,
+.folio-app:has(.experience-intro) > .folio-footer::before {
+  position: absolute;
+  z-index: -1;
+  inset-block: 0;
+  left: calc(50% - 50vw + 5px);
+  right: calc(50% - 50vw + 5px);
+  background: var(--background);
+  content: '';
+  pointer-events: none;
 }
 
 .folio-app {

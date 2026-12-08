@@ -3,6 +3,7 @@ export const routePaths = {
   about: '/about',
   projects: '/projects',
   projectDetail: '/projects/:slug',
+  experience: '/experience',
   contact: '/contact',
 } as const
 

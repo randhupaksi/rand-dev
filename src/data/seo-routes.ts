@@ -16,7 +16,9 @@ const portraitImage = '/images/profile/randhu-no-bg-clean.png'
 const projectsDescription =
   'Selected case studies by Randhu Paksi Membumi, spanning production school software, interactive learning products, frontend interfaces, and product UI.'
 const contactDescription =
-  'Contact Randhu Paksi Membumi, a Frontend Developer at Matik Creative Technology, about frontend roles, product UI work, and web application collaboration.'
+  'Contact Randhu Paksi Membumi, a Freelance Frontend Developer building responsive product and dashboard UI and interactive websites. His Matik Creative Technology work began as an internship and continued as a freelance collaboration.'
+const experienceDescription =
+  'Freelance Frontend Developer Randhu Paksi Membumi builds responsive product and dashboard UI and interactive websites. Explore Matik collaboration, a solo school system, an award, and IT Club PPLG mentoring.'
 
 const homeStructuredData = {
   '@context': 'https://schema.org',
@@ -45,18 +47,18 @@ const aboutStructuredData = {
 export const publicSeoRoutes: SeoRoute[] = [
   {
     path: routePaths.home,
-    title: 'Randhu Paksi Membumi | Frontend Developer - Rand Dev',
+    title: 'Randhu Paksi Membumi | Freelance Frontend Developer - Rand Dev',
     description: editorial.intro,
     image: portraitImage,
-    imageAlt: 'Randhu Paksi Membumi, Frontend Developer',
+    imageAlt: 'Randhu Paksi Membumi, Freelance Frontend Developer',
     structuredData: homeStructuredData,
   },
   {
     path: routePaths.about,
-    title: 'About Randhu Paksi Membumi | Frontend Developer - Rand Dev',
+    title: 'About Randhu Paksi Membumi | Freelance Frontend Developer - Rand Dev',
     description: editorial.aboutIntro,
     image: portraitImage,
-    imageAlt: 'Randhu Paksi Membumi, Frontend Developer',
+    imageAlt: 'Randhu Paksi Membumi, Freelance Frontend Developer',
     structuredData: aboutStructuredData,
   },
   {
@@ -67,11 +69,18 @@ export const publicSeoRoutes: SeoRoute[] = [
     imageAlt: 'Citra Negara Attendance System project overview',
   },
   {
+    path: routePaths.experience,
+    title: 'Freelance Frontend Developer | Experience - Randhu Paksi Membumi',
+    description: experienceDescription,
+    image: portraitImage,
+    imageAlt: 'Randhu Paksi Membumi, Freelance Frontend Developer',
+  },
+  {
     path: routePaths.contact,
     title: 'Contact Randhu Paksi Membumi | Rand Dev',
     description: contactDescription,
     image: portraitImage,
-    imageAlt: 'Randhu Paksi Membumi, Frontend Developer',
+    imageAlt: 'Randhu Paksi Membumi, Freelance Frontend Developer',
   },
   ...getPublicProjects().map(project => ({
     path: projectDetailPath(project.slug),

@@ -1,9 +1,14 @@
 import { useLocation } from 'react-router-dom'
+import { ExperiencePageSkeleton } from '@/components/common/experience-page-skeleton'
 import { profileHighlights, skillGroups } from '@/data/about'
-import { getPublicProjects, isPublicProjectSlug } from '@/data/projects'
+import { getPublicProjects, isPublicProjectSlug, projectExplorerSlugs } from '@/data/projects'
 
 const publicProjects = getPublicProjects()
 const homeProjects = publicProjects.filter(project => project.slug !== 'ranfession')
+const projectExplorerProjects = projectExplorerSlugs.flatMap(slug => {
+  const project = publicProjects.find(item => item.slug === slug)
+  return project ? [project] : []
+})
 const highlightProjects = profileHighlights.flatMap(highlight => {
   const project = publicProjects.find(({ slug }) => slug === highlight.projectSlug)
   return project ? [project] : []
@@ -286,7 +291,15 @@ function UsedInSkeleton({ count }: { count: number }) {
   )
 }
 
-function StoryCardSkeleton({ index, active = false }: { index: number; active?: boolean }) {
+function StoryCardSkeleton({
+  index,
+  active = false,
+  showProjectMark = false,
+}: {
+  index: number
+  active?: boolean
+  showProjectMark?: boolean
+}) {
   return (
     <article
       className="work-story-card page-skeleton-story-card"
@@ -301,15 +314,27 @@ function StoryCardSkeleton({ index, active = false }: { index: number; active?: 
         </div>
         <span className="work-story-shade" />
       </div>
-      <div className="work-story-toggle">
+      <div className={showProjectMark ? 'work-story-heading' : 'work-story-toggle'}>
         <Shape className="work-story-index page-skeleton-story-index" />
         <Shape className="work-story-name page-skeleton-story-name" />
         <Shape className="work-story-category page-skeleton-story-category" />
-        <Shape className="work-story-expand page-skeleton-story-expand" />
+        {showProjectMark ? (
+          <Shape className="work-story-project-mark page-skeleton-story-mark" />
+        ) : (
+          <Shape className="work-story-expand page-skeleton-story-expand" />
+        )}
       </div>
       {active && (
         <div className="work-story-details page-skeleton-story-details">
           <Lines count={2} />
+          <ul className="work-story-details-focus-areas">
+            <li>
+              <Shape className="page-skeleton-story-focus" />
+            </li>
+            <li>
+              <Shape className="page-skeleton-story-focus" />
+            </li>
+          </ul>
           <div className="work-story-actions">
             <Shape className="page-skeleton-action" />
             <Shape className="page-skeleton-action page-skeleton-action--short" />
@@ -357,30 +382,17 @@ function ProjectsSkeleton() {
         <Lines count={3} className="page-skeleton-intro-copy" />
       </header>
       <section className="folio-section project-work">
-        <div
-          className="work-story-explorer work-story-explorer--sequence page-skeleton-project-sequence"
-          data-sequence-active="true"
-        >
+        <div className="work-story-explorer work-story-explorer--expanded-list page-skeleton-project-list">
           <div className="work-story-rail" role="group">
-            {publicProjects.map((project, index) => (
-              <StoryCardSkeleton key={project.slug} index={index} active={index === 0} />
+            {projectExplorerProjects.map((project, index) => (
+              <StoryCardSkeleton key={project.slug} index={index} active showProjectMark />
             ))}
-          </div>
-          <StoryStatusSkeleton />
-          <div
-            className="work-story-sequence-controls page-skeleton-sequence-controls"
-            aria-hidden="true"
-          >
-            <Shape className="page-skeleton-sequence-control" />
-            <Shape className="page-skeleton-sequence-control" />
-            <Shape className="page-skeleton-sequence-control page-skeleton-sequence-control--browse" />
           </div>
         </div>
       </section>
     </div>
   )
 }
-
 function AboutSkeleton() {
   return (
     <div className="editorial-page about-page page-skeleton-about">
@@ -726,9 +738,11 @@ export function PageSkeleton() {
           ? 'projects'
           : isPublicProjectDetail
             ? 'project-detail'
-            : normalizedPath === '/contact'
-              ? 'contact'
-              : 'not-found'
+            : normalizedPath === '/experience'
+              ? 'experience'
+              : normalizedPath === '/contact'
+                ? 'contact'
+                : 'not-found'
   const label = page === 'project-detail' ? 'project details' : page.replace('-', ' ')
 
   return (
@@ -748,6 +762,8 @@ export function PageSkeleton() {
           <ProjectsSkeleton />
         ) : page === 'project-detail' ? (
           <ProjectDetailSkeleton />
+        ) : page === 'experience' ? (
+          <ExperiencePageSkeleton />
         ) : page === 'contact' ? (
           <ContactSkeleton />
         ) : (

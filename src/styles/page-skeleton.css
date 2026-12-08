@@ -1123,6 +1123,10 @@
   height: 0.6rem;
 }
 
+.page-skeleton-story-mark {
+  background-color: color-mix(in srgb, var(--foreground) 11%, transparent);
+}
+
 .page-skeleton-story-expand {
   border-radius: 50%;
 }
@@ -1137,8 +1141,7 @@
   height: 0.65rem;
 }
 
-.page-skeleton-about-work .work-story-status-track > span,
-.page-skeleton-project-sequence .work-story-status-track > span {
+.page-skeleton-about-work .work-story-status-track > span {
   width: 38%;
 }
 
@@ -1149,7 +1152,7 @@
   margin-top: 1.2rem;
 }
 
-.page-skeleton-project-sequence .work-story-details .page-skeleton-lines {
+.page-skeleton-project-list .work-story-details .page-skeleton-lines {
   max-width: 36rem;
 }
 
@@ -1325,67 +1328,16 @@
     justify-self: start;
   }
 
-  .page-skeleton-projects
-    .page-skeleton-project-sequence.work-story-explorer--sequence
-    .work-story-rail {
-    height: min(
-      31rem,
-      calc(100svh - var(--folio-bottom-navigation-height) - env(safe-area-inset-bottom) - 14rem)
-    );
+  .page-skeleton-project-list .work-story-rail {
+    gap: 0.5rem;
   }
 }
 
-@media (max-height: 759px), (prefers-reduced-motion: reduce) {
-  .page-skeleton-projects
-    .page-skeleton-project-sequence.work-story-explorer--sequence
-    .work-story-rail {
-    display: grid;
-    height: auto !important;
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
-    gap: 0.8rem;
-  }
-
-  .page-skeleton-projects
-    .page-skeleton-project-sequence.work-story-explorer--sequence
-    .work-story-card,
-  .page-skeleton-projects
-    .page-skeleton-project-sequence.work-story-explorer--sequence
-    .work-story-card[data-active='true'] {
-    position: relative;
-    grid-area: auto;
-    height: 16rem;
-    min-height: 16rem;
-    opacity: 1;
-    transform: none;
-    visibility: visible;
-    pointer-events: none;
-    transition: none;
-  }
-
-  .page-skeleton-projects
-    .page-skeleton-project-sequence.work-story-explorer--sequence
-    .work-story-card
-    .work-story-details,
-  .page-skeleton-projects .page-skeleton-sequence-controls {
-    display: none;
-  }
+.page-skeleton-project-list .work-story-details-focus-areas {
+  margin-top: 0.85rem;
 }
 
-@media (max-width: 760px) and (max-height: 759px),
-  (max-width: 760px) and (prefers-reduced-motion: reduce) {
-  .page-skeleton-projects
-    .page-skeleton-project-sequence.work-story-explorer--sequence
-    .work-story-rail {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .page-skeleton-projects
-    .page-skeleton-project-sequence.work-story-explorer--sequence
-    .work-story-card,
-  .page-skeleton-projects
-    .page-skeleton-project-sequence.work-story-explorer--sequence
-    .work-story-card[data-active='true'] {
-    height: 5.5rem;
-    min-height: 5.5rem;
-  }
+.page-skeleton-project-list .page-skeleton-story-focus {
+  width: clamp(4.5rem, 8vw, 7rem);
+  height: 0.55rem;
 }

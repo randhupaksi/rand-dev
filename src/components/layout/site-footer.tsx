@@ -9,6 +9,7 @@ const navigationIcons = {
   '/': House,
   '/about': UserRound,
   '/projects': BriefcaseBusiness,
+  '/experience': BriefcaseBusiness,
   '/contact': Mail,
 } as const
 

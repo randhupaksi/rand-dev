@@ -90,7 +90,7 @@ try {
       baseTemplate.includes('<!-- ROUTE_SEO_END -->'),
     'Vite HTML shell is missing the route metadata markers.',
   )
-  assert(publicSeoRoutes.length === 11, 'Expected four public pages and seven public case studies.')
+  assert(publicSeoRoutes.length === 12, 'Expected five public pages and seven public case studies.')
   assert(
     new Set(publicSeoRoutes.map(route => route.path)).size === publicSeoRoutes.length,
     'Public route paths must be unique.',
