@@ -1,25 +1,15 @@
 import { FaviconMark } from '@/components/common/favicon-mark'
 import { WorkIndex } from '@/components/common/work-index'
-import { getPublicProjects } from '@/data/projects'
+import { getPublicProjects, projectExplorerSlugs } from '@/data/projects'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { useReveal } from '@/hooks/use-reveal'
 
 const publicProjects = getPublicProjects()
-const projectExplorerOrder = [
-  'ranbience',
-  'ranmotion',
-  'rancode-lab',
-  'ranledger',
-  'rand-studio',
-  'ranfession',
-  'absensi-cn',
-] as const
-const explorerProjects = projectExplorerOrder.flatMap(slug => {
+const explorerProjects = projectExplorerSlugs.flatMap(slug => {
   const project = publicProjects.find(item => item.slug === slug)
   return project ? [project] : []
 })
-
 export default function ProjectsPage() {
   const heroMotionRef = usePageHeroReveal<HTMLElement>()
   const pageMotionRef = useReveal<HTMLDivElement>()
@@ -44,7 +34,7 @@ export default function ProjectsPage() {
         </p>
       </header>
       <section className="folio-section project-work">
-        <WorkIndex projects={explorerProjects} interaction="pinned-list" />
+        <WorkIndex projects={explorerProjects} interaction="expanded-list" />
       </section>
     </div>
   )

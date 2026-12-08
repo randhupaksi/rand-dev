@@ -229,6 +229,15 @@ export const projects: ProjectSummary[] = [
   },
 ]
 
+export const projectExplorerSlugs = [
+  'ranbience',
+  'ranmotion',
+  'rancode-lab',
+  'ranledger',
+  'rand-studio',
+  'ranfession',
+  'absensi-cn',
+] as const
 export const publicProjectSlugs = [
   'absensi-cn',
   'ranbience',

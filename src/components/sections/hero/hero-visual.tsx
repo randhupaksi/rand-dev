@@ -41,13 +41,14 @@ export function HeroVisual() {
         >
           <p className="type-overline">Currently exploring</p>
           <p className="mt-2 text-sm font-medium leading-6 text-foreground">
-            Citra Negara Attendance System - a live attendance platform used by 2,000+ users.
+            Citra Negara Attendance System supports school attendance operations. Randhu publicly
+            shared a 2,000+ user milestone; it is not a live user count.
           </p>
           <Link
             to="/projects/absensi-cn"
             className="ds-text-link group mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent hover:text-highlight"
           >
-            Read the case study
+            Project details
             <ArrowUpRight
               className="size-3.5 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
               aria-hidden="true"

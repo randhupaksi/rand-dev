@@ -27,7 +27,7 @@ export function FeaturedWorkExplorer({ projects }: { projects: ProjectSummary[] 
           <Link
             className="home-featured-card-preview-link"
             to={'/projects/' + project.slug}
-            aria-label={'Open ' + project.name + ' case study'}
+            aria-label={'Open ' + project.name + ' project details'}
           >
             <div
               className={
@@ -62,7 +62,7 @@ export function FeaturedWorkExplorer({ projects }: { projects: ProjectSummary[] 
             <h3>{project.name}</h3>
             <div className="home-featured-card-actions">
               <Link to={'/projects/' + project.slug}>
-                Read case study <ArrowUpRight aria-hidden="true" />
+                Project details <ArrowUpRight aria-hidden="true" />
               </Link>
               {project.links.demo && (
                 <a href={project.links.demo} target="_blank" rel="noreferrer">
