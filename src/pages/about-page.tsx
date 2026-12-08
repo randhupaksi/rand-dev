@@ -16,8 +16,6 @@ export default function AboutPage() {
   const { containerRef: journeyRef, activeIndex: activeJourneyIndex } =
     useActiveScrollIndex<HTMLOListElement>(journeyItems.length)
   const publicProjects = getPublicProjects()
-  const primarySkillGroups = skillGroups.filter(group => !group.isAdditional)
-  const additionalSkillGroups = skillGroups.filter(group => group.isAdditional)
   const highlightProjects = profileHighlights.flatMap(highlight => {
     const project = publicProjects.find(({ slug }) => slug === highlight.projectSlug)
     return project ? [project] : []
@@ -47,7 +45,9 @@ export default function AboutPage() {
             </picture>
           </div>
           <div>
-            <p data-page-hero-reveal="copy">{editorial.aboutIntro}</p>
+            <p className="type-body" data-page-hero-reveal="copy">
+              {editorial.aboutIntro}
+            </p>
             <dl data-reveal data-reveal-motion="panel">
               {aboutFacts.map(fact => (
                 <div key={fact.label}>
@@ -72,7 +72,7 @@ export default function AboutPage() {
           </div>
         </div>
       </header>
-      <section className="folio-section paper-field">
+      <section className="folio-section paper-field about-featured-projects">
         <SectionHeading
           index="01"
           label="Three featured personal projects"
@@ -99,13 +99,18 @@ export default function AboutPage() {
           }
         />
         <div className="skill-list">
-          {primarySkillGroups.map((group, index) => (
+          {skillGroups.map((group, index) => (
             <article
               key={group.title}
               data-reveal
               data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
             >
-              <h3>{group.title}</h3>
+              <div className="skill-card-heading">
+                {group.isAdditional ? (
+                  <p className="folio-label skill-card-eyebrow">Additional skill</p>
+                ) : null}
+                <h3>{group.title}</h3>
+              </div>
               <div>
                 <p>{group.description}</p>
                 <p className="skill-items">{group.items.join(' / ')}</p>
@@ -113,21 +118,6 @@ export default function AboutPage() {
             </article>
           ))}
         </div>
-        {additionalSkillGroups.map(group => (
-          <aside
-            key={group.title}
-            className="additional-skill"
-            data-reveal
-            data-reveal-motion="panel"
-          >
-            <p className="folio-label">Additional skill</p>
-            <div>
-              <h3>{group.title}</h3>
-              <p>{group.description}</p>
-              <p className="skill-items">{group.items.join(' / ')}</p>
-            </div>
-          </aside>
-        ))}
       </section>
       <section className="folio-section paper-field">
         <SectionHeading

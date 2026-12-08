@@ -65,7 +65,7 @@ export function MediaPlaceholder({
             className="absolute inset-0 size-full"
             imageClassName={cn(
               'absolute inset-0 size-full object-cover',
-              cropBottom && 'scale-[1.02]',
+              cropBottom && 'media-image--trim-bottom',
             )}
           />
 
@@ -88,7 +88,10 @@ export function MediaPlaceholder({
                   loading="eager"
                   decoding="async"
                   className="w-full"
-                  imageClassName="max-h-[82vh] w-full object-contain"
+                  imageClassName={cn(
+                    'max-h-[82vh] w-full object-contain',
+                    cropBottom && 'media-image--trim-bottom',
+                  )}
                 />
               </ModalContent>
             </Modal>

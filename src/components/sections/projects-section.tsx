@@ -74,7 +74,7 @@ export function ProjectsSection() {
                     featured.thumbnail?.hint ?? 'Add the real screenshots in src/data/projects.ts'
                   }
                   aspect="wide"
-                  cropBottom
+                  cropBottom={featured.slug === 'absensi-cn'}
                   className="lg:hidden"
                   data-reveal
                 />
@@ -134,7 +134,7 @@ export function ProjectsSection() {
                   featured.thumbnail?.hint ?? 'Add the real screenshots in src/data/projects.ts'
                 }
                 aspect="wide"
-                cropBottom
+                cropBottom={featured.slug === 'absensi-cn'}
                 className="hidden lg:flex"
                 data-reveal
               />

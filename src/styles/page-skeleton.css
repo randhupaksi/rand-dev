@@ -540,13 +540,15 @@
   margin-top: 1rem;
 }
 
-.page-skeleton-additional-skill {
+.page-skeleton-about .skill-card-heading {
   display: grid;
-  grid-template-columns: 1fr 1.5fr;
-  gap: 3rem;
-  margin-top: 1rem;
-  padding: 1.5rem 0;
-  border-top: 1px solid var(--border-subtle);
+  align-content: start;
+  gap: 0.55rem;
+}
+
+.page-skeleton-skill-eyebrow {
+  width: 6rem;
+  height: 0.55rem;
 }
 
 .page-skeleton-about .journey-list li > .page-skeleton-eyebrow {
@@ -898,10 +900,9 @@
     aspect-ratio: 0.92;
   }
 
-  .page-skeleton-about .skill-list article,
-  .page-skeleton-additional-skill {
+  .page-skeleton-about .skill-list article {
     grid-template-columns: minmax(0, 1fr);
-    gap: 1rem;
+    gap: 1.5rem;
   }
 
   .page-skeleton-about .journey-list li {

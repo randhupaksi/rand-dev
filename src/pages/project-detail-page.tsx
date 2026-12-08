@@ -105,6 +105,7 @@ export default function ProjectDetailPage() {
             label={project.thumbnail?.label ?? project.name}
             hint={project.thumbnail?.src ? undefined : 'Project screenshot coming soon'}
             aspect="wide"
+            cropBottom={project.slug === 'absensi-cn'}
             preview
             loading="eager"
             fetchPriority="high"
@@ -253,6 +254,7 @@ export default function ProjectDetailPage() {
                   alt={item.alt}
                   label={item.label}
                   hint={item.hint ?? (item.src ? undefined : 'Screenshot coming soon')}
+                  cropBottom={project.slug === 'absensi-cn' && index === 0}
                   preview
                   className="case-gallery-visual"
                 />
@@ -302,7 +304,7 @@ export default function ProjectDetailPage() {
                       loading="lazy"
                       decoding="async"
                       className="size-full"
-                      imageClassName="size-full object-cover"
+                      imageClassName={`size-full object-cover${item.slug === 'absensi-cn' ? ' media-image--trim-bottom' : ''}`}
                     />
                   )}
                   <span className="project-recommendation-index">

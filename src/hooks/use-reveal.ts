@@ -61,6 +61,7 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
     if (typeof window === 'undefined') return
     configureScrollTrigger()
 
+    let cleanupRevealSafety = () => {}
     const ctx = gsap.context(self => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return
@@ -323,6 +324,73 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
         )
       })
 
+      let recoveryFrame = 0
+      const revealMissedEntries = () => {
+        if (recoveryFrame) return
+
+        recoveryFrame = window.requestAnimationFrame(() => {
+          recoveryFrame = 0
+          const recover = (
+            target: HTMLElement,
+            entered: WeakSet<HTMLElement>,
+            revealTarget: () => void,
+            revealLineFraction: number,
+          ) => {
+            if (entered.has(target)) return
+
+            const bounds = target.getBoundingClientRect()
+            const currentY = Number.parseFloat(String(gsap.getProperty(target, 'y'))) || 0
+            const documentTop = bounds.top + window.scrollY - currentY
+            let revealLine = window.innerHeight * revealLineFraction
+
+            if (isCompactViewport) {
+              const lastReachableTop = documentTop - ScrollTrigger.maxScroll(window)
+              if (lastReachableTop > revealLine) revealLine = window.innerHeight
+            }
+
+            if (bounds.bottom <= 0 || bounds.top - currentY > revealLine) return
+
+            revealTarget()
+          }
+
+          if (isCompactViewport) {
+            headingGroups.forEach(group =>
+              recover(
+                group,
+                enteredHeadingGroups,
+                () => revealHeading(group),
+                motion.headingRevealLine,
+              ),
+            )
+          }
+
+          elements.forEach(element =>
+            recover(
+              element,
+              enteredElements,
+              () => {
+                enteredElements.add(element)
+                reveal([element])
+              },
+              motion.revealLine,
+            ),
+          )
+        })
+      }
+
+      window.addEventListener('scroll', revealMissedEntries, { passive: true })
+      window.addEventListener('resize', revealMissedEntries, { passive: true })
+      window.addEventListener('load', revealMissedEntries, { once: true })
+      window.visualViewport?.addEventListener('resize', revealMissedEntries, { passive: true })
+      revealMissedEntries()
+      cleanupRevealSafety = () => {
+        window.removeEventListener('scroll', revealMissedEntries)
+        window.removeEventListener('resize', revealMissedEntries)
+        window.removeEventListener('load', revealMissedEntries)
+        window.visualViewport?.removeEventListener('resize', revealMissedEntries)
+        if (recoveryFrame) window.cancelAnimationFrame(recoveryFrame)
+      }
+
       const revealNewElements = (batch: HTMLElement[]) => {
         const newBatch = batch.filter(element => !enteredElements.has(element))
         newBatch.forEach(element => enteredElements.add(element))
@@ -445,10 +513,35 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
       })
     }, scopeRef)
 
-    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+    let disposed = false
+    let refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+    const scheduleRefresh = () => {
+      window.cancelAnimationFrame(refreshFrame)
+      refreshFrame = window.requestAnimationFrame(() => {
+        if (!disposed) ScrollTrigger.refresh()
+      })
+    }
+    const resizeObserver =
+      typeof ResizeObserver !== 'undefined' && scopeRef.current
+        ? new ResizeObserver(scheduleRefresh)
+        : null
+
+    if (scopeRef.current) resizeObserver?.observe(scopeRef.current)
+    window.addEventListener('resize', scheduleRefresh, { passive: true })
+    window.addEventListener('load', scheduleRefresh, { once: true })
+    window.visualViewport?.addEventListener('resize', scheduleRefresh, { passive: true })
+    void document.fonts?.ready.then(() => {
+      if (!disposed) scheduleRefresh()
+    })
 
     return () => {
+      disposed = true
       window.cancelAnimationFrame(refreshFrame)
+      window.removeEventListener('resize', scheduleRefresh)
+      window.removeEventListener('load', scheduleRefresh)
+      window.visualViewport?.removeEventListener('resize', scheduleRefresh)
+      resizeObserver?.disconnect()
+      cleanupRevealSafety()
       ctx.revert()
     }
   }, [dependencyKey])

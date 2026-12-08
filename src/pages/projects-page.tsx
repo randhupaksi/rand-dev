@@ -6,6 +6,19 @@ import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { useReveal } from '@/hooks/use-reveal'
 
 const publicProjects = getPublicProjects()
+const projectExplorerOrder = [
+  'ranbience',
+  'ranmotion',
+  'rancode-lab',
+  'ranledger',
+  'rand-studio',
+  'ranfession',
+  'absensi-cn',
+] as const
+const explorerProjects = projectExplorerOrder.flatMap(slug => {
+  const project = publicProjects.find(item => item.slug === slug)
+  return project ? [project] : []
+})
 
 export default function ProjectsPage() {
   const heroMotionRef = usePageHeroReveal<HTMLElement>()
@@ -31,7 +44,7 @@ export default function ProjectsPage() {
         </p>
       </header>
       <section className="folio-section project-work">
-        <WorkIndex projects={publicProjects} interaction="pinned-sequence" />
+        <WorkIndex projects={explorerProjects} interaction="pinned-list" />
       </section>
     </div>
   )

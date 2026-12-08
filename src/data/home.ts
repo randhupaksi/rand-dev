@@ -55,12 +55,6 @@ export const processSteps: ProcessStep[] = [
     description:
       'I connect forms and interface states to REST APIs, and work with Go services and MySQL when the project includes backend scope.',
   },
-  {
-    step: '04',
-    title: 'Review interaction states',
-    description:
-      'I check responsive layouts, validation, loading and error feedback, permissions, and keyboard interaction.',
-  },
 ]
 
 export const toolGroups: ToolGroup[] = [

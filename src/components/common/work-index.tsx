@@ -9,10 +9,11 @@ import {
   type KeyboardEvent as ReactKeyboardEvent,
   type MouseEvent as ReactMouseEvent,
   type PointerEvent,
+  type TransitionEvent as ReactTransitionEvent,
 } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowUpRight, ChevronDown, Plus } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, ChevronLeft, ChevronRight, Plus } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { ResponsiveImage } from '@/components/common/responsive-image'
@@ -22,7 +23,13 @@ import type { ProjectSummary } from '@/types/project'
 type WorkIndexProps = {
   projects: ProjectSummary[]
   highlights?: ProfileHighlight[]
-  interaction?: 'selected' | 'hover-accordion' | 'scroll-reveal' | 'pinned-sequence'
+  interaction?:
+    | 'selected'
+    | 'hover-accordion'
+    | 'scroll-reveal'
+    | 'scroll-list'
+    | 'pinned-list'
+    | 'pinned-sequence'
 }
 
 type WorkStoryBounds = {
@@ -36,15 +43,22 @@ type WorkStoryBounds = {
 
 export function WorkIndex({ projects, highlights, interaction = 'selected' }: WorkIndexProps) {
   const isPinnedSequence = interaction === 'pinned-sequence'
+  const isPinnedList = interaction === 'pinned-list'
   const [sequenceAvailable, setSequenceAvailable] = useState(false)
   const [sequenceBypassed, setSequenceBypassed] = useState(false)
   const sequenceMode = isPinnedSequence && sequenceAvailable && !sequenceBypassed
+  const [pinnedListAvailable, setPinnedListAvailable] = useState(false)
+  const [pinnedListAvailabilityChecked, setPinnedListAvailabilityChecked] = useState(false)
+  const pinnedListMode = isPinnedList && pinnedListAvailabilityChecked && pinnedListAvailable
   const isHoverAccordion = interaction === 'hover-accordion' || (isPinnedSequence && !sequenceMode)
   const isScrollReveal = interaction === 'scroll-reveal'
+  const isPinnedListFallback = isPinnedList && pinnedListAvailabilityChecked && !pinnedListAvailable
+  const isScrollList = interaction === 'scroll-list' || isPinnedListFallback
+  const isProjectList = isScrollList || isPinnedList
   const [isMobileViewport, setIsMobileViewport] = useState(false)
   const isMobileViewportRef = useRef(false)
-  const [mobileOpenIndices, setMobileOpenIndices] = useState<Set<number>>(() => new Set())
-  const mobileOpenIndicesRef = useRef(mobileOpenIndices)
+  const [autoOpenIndices, setAutoOpenIndices] = useState<Set<number>>(() => new Set())
+  const autoOpenIndicesRef = useRef(autoOpenIndices)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [manualOpenIndices, setManualOpenIndices] = useState<Set<number>>(() => new Set())
   const manualOpenIndicesRef = useRef(manualOpenIndices)
@@ -52,12 +66,12 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
   const manualClosedIndicesRef = useRef(manualClosedIndices)
   const manualIndicesRef = useRef(new Set<number>())
   const autoOpenedIndicesRef = useRef(new Set<number>())
-  const autoRevealTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
-  const autoRevealInFlightRef = useRef<number | null>(null)
   const [activeIndex, setActiveIndex] = useState<number | null>(() =>
-    isHoverAccordion || isScrollReveal ? null : 0,
+    isHoverAccordion || isScrollReveal || isScrollList || isPinnedList ? null : 0,
   )
   const activeIndexRef = useRef<number | null>(activeIndex)
+  const [manuallyClosedPinnedIndex, setManuallyClosedPinnedIndex] = useState<number | null>(null)
+  const manuallyClosedPinnedIndexRef = useRef<number | null>(null)
   const pointerIndexRef = useRef<number | null>(null)
   const focusIndexRef = useRef<number | null>(null)
   const lastInputRef = useRef<'keyboard' | 'pointer'>('keyboard')
@@ -68,6 +82,12 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
   const railRef = useRef<HTMLDivElement>(null)
   const firstBoundsRef = useRef<Map<string, WorkStoryBounds> | null>(null)
   const flipAnimationsRef = useRef<Animation[]>([])
+  const pinRefreshFrameRef = useRef<number | null>(null)
+  const pinnedListTriggerRef = useRef<ReturnType<typeof ScrollTrigger.create> | null>(null)
+  const pinnedListProgressRef = useRef(0)
+  const pinnedListTargetIndexRef = useRef(0)
+  const pinnedListTargetPendingRef = useRef(false)
+  const previousPinnedListProgressRef = useRef<number | null>(null)
   const sequenceProgressRef = useRef(0)
   const previousSequenceProgressRef = useRef<number | null>(null)
   const manualSequenceProgressRef = useRef(0)
@@ -95,6 +115,34 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
       motionQuery.removeEventListener('change', syncSequenceAvailability)
     }
   }, [isPinnedSequence])
+
+  useLayoutEffect(() => {
+    if (!isPinnedList) return
+
+    const motionQuery = window.matchMedia('(prefers-reduced-motion: no-preference)')
+    let lastWidth = window.innerWidth
+    const syncPinAvailability = () => {
+      const isMobile = window.matchMedia('(max-width: 760px)').matches
+      const minimumHeight = isMobile ? 820 : 760
+      setPinnedListAvailable(motionQuery.matches && window.innerHeight >= minimumHeight)
+      setPinnedListAvailabilityChecked(true)
+    }
+    const handleResize = () => {
+      const isMobile = window.matchMedia('(max-width: 760px)').matches
+      if (!isMobile || window.innerWidth !== lastWidth) {
+        lastWidth = window.innerWidth
+        syncPinAvailability()
+      }
+    }
+
+    syncPinAvailability()
+    motionQuery.addEventListener('change', syncPinAvailability)
+    window.addEventListener('resize', handleResize, { passive: true })
+    return () => {
+      motionQuery.removeEventListener('change', syncPinAvailability)
+      window.removeEventListener('resize', handleResize)
+    }
+  }, [isPinnedList])
 
   useLayoutEffect(() => {
     if (!isScrollReveal) return
@@ -260,6 +308,387 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
   }, [projects.length, selectSequenceIndex, sequenceMode])
 
   useLayoutEffect(() => {
+    if (!pinnedListMode || projects.length < 2) return
+
+    const root = railRef.current?.closest<HTMLElement>('.work-story-explorer')
+    if (!root) return
+
+    gsap.registerPlugin(ScrollTrigger)
+    const lastIndex = projects.length - 1
+    pinnedListProgressRef.current = 0
+    pinnedListTargetIndexRef.current = 0
+    pinnedListTargetPendingRef.current = false
+    previousPinnedListProgressRef.current = null
+    manualSequenceOverrideRef.current = false
+
+    const anchor = root.closest<HTMLElement>('.project-work') ?? root
+    const rootTranslateY = Number.parseFloat(String(gsap.getProperty(root, 'y'))) || 0
+    const anchorTranslateY = Number.parseFloat(String(gsap.getProperty(anchor, 'y'))) || 0
+    const rootOffsetFromAnchor =
+      root.getBoundingClientRect().top -
+      rootTranslateY -
+      (anchor.getBoundingClientRect().top - anchorTranslateY)
+    const isMobile = window.matchMedia('(max-width: 760px)').matches
+    const dockHeight = isMobile
+      ? (document.querySelector<HTMLElement>('.mobile-bottom-navigation')?.offsetHeight ?? 0)
+      : 0
+    const largestDetailsHeight = Math.max(
+      0,
+      ...Array.from(
+        root.querySelectorAll<HTMLElement>('.work-story-details'),
+        details => details.scrollHeight,
+      ),
+    )
+    const maximumContentHeight = root.offsetHeight + largestDetailsHeight + 28
+    const availableHeight = window.innerHeight - dockHeight - (isMobile ? 16 : 56)
+    if (maximumContentHeight > availableHeight) {
+      setPinnedListAvailable(false)
+      return
+    }
+    const pinnedTop = Math.max(
+      isMobile ? 8 : 24,
+      (window.innerHeight - dockHeight - maximumContentHeight) / 2,
+    )
+
+    const indexForProgress = (progress: number) =>
+      Math.max(0, Math.min(lastIndex, Math.round(progress * lastIndex)))
+    const selectProgressIndex = (progress: number) => {
+      const index = indexForProgress(progress)
+      if (manuallyClosedPinnedIndexRef.current !== null) {
+        manuallyClosedPinnedIndexRef.current = null
+        setManuallyClosedPinnedIndex(null)
+      }
+      activate(index)
+    }
+
+    const trigger = ScrollTrigger.create({
+      trigger: root,
+      pin: root,
+      pinSpacing: true,
+      anticipatePin: 1,
+      start: () => {
+        const anchorTop =
+          anchor.getBoundingClientRect().top +
+          window.scrollY -
+          (Number.parseFloat(String(gsap.getProperty(anchor, 'y'))) || 0)
+        return anchorTop + rootOffsetFromAnchor - pinnedTop
+      },
+      end: () => {
+        const stepDistance = Math.min(176, Math.max(128, window.innerHeight * 0.18))
+        return `+=${Math.round(stepDistance * lastIndex)}`
+      },
+      invalidateOnRefresh: true,
+      snap: {
+        snapTo: 1 / lastIndex,
+        directional: true,
+        delay: 0.12,
+        duration: { min: 0.18, max: 0.32 },
+        ease: 'power1.out',
+        inertia: false,
+      },
+      onRefresh: self => {
+        pinnedListProgressRef.current = self.progress
+        previousPinnedListProgressRef.current = self.progress
+        if (!pinnedListTargetPendingRef.current) {
+          pinnedListTargetIndexRef.current = indexForProgress(self.progress)
+        }
+        if (!manualSequenceOverrideRef.current && self.isActive) {
+          selectProgressIndex(self.progress)
+        }
+      },
+      onEnter: self => {
+        manualSequenceOverrideRef.current = false
+        if (!pinnedListTargetPendingRef.current) {
+          pinnedListTargetIndexRef.current = indexForProgress(self.progress)
+        }
+        selectProgressIndex(self.progress)
+      },
+      onEnterBack: self => {
+        manualSequenceOverrideRef.current = false
+        if (!pinnedListTargetPendingRef.current) {
+          pinnedListTargetIndexRef.current = indexForProgress(self.progress)
+        }
+        selectProgressIndex(self.progress)
+      },
+      onUpdate: self => {
+        const progress = self.progress
+        const previousProgress = previousPinnedListProgressRef.current
+        pinnedListProgressRef.current = progress
+        previousPinnedListProgressRef.current = progress
+        if (previousProgress === null || Math.abs(progress - previousProgress) <= 0.001) return
+
+        if (
+          manualSequenceOverrideRef.current &&
+          Math.abs(progress - manualSequenceProgressRef.current) > 0.001
+        ) {
+          manualSequenceOverrideRef.current = false
+        }
+        if (manualSequenceOverrideRef.current) return
+        if (!pinnedListTargetPendingRef.current) {
+          pinnedListTargetIndexRef.current = indexForProgress(progress)
+        }
+        selectProgressIndex(progress)
+      },
+      onSnapComplete: self => {
+        const snappedIndex = indexForProgress(self.progress)
+        if (
+          !pinnedListTargetPendingRef.current ||
+          pinnedListTargetIndexRef.current === snappedIndex
+        ) {
+          pinnedListTargetIndexRef.current = snappedIndex
+          pinnedListTargetPendingRef.current = false
+        }
+        if (!manualSequenceOverrideRef.current) selectProgressIndex(self.progress)
+      },
+      onLeave: self => {
+        pinnedListProgressRef.current = self.progress
+        previousPinnedListProgressRef.current = self.progress
+        manualSequenceOverrideRef.current = false
+        pinnedListTargetIndexRef.current = indexForProgress(self.progress)
+        pinnedListTargetPendingRef.current = false
+        selectProgressIndex(self.progress)
+      },
+      onLeaveBack: () => {
+        pinnedListProgressRef.current = 0
+        previousPinnedListProgressRef.current = 0
+        manualSequenceOverrideRef.current = false
+        pinnedListTargetIndexRef.current = 0
+        pinnedListTargetPendingRef.current = false
+        if (manuallyClosedPinnedIndexRef.current !== null) {
+          manuallyClosedPinnedIndexRef.current = null
+          setManuallyClosedPinnedIndex(null)
+        }
+        activate(null)
+      },
+    })
+
+    let wheelBurstTimer: number | null = null
+    let wheelBurstActive = false
+    let wheelBurstExitDirection: number | null = null
+    let touchGesture: {
+      startX: number
+      startY: number
+      startScrollY: number
+      lastY: number
+      direction: number | null
+      exitDirection: number | null
+      claimed: boolean
+      completed: boolean
+      ignored: boolean
+    } | null = null
+
+    const armWheelBurstRelease = () => {
+      if (wheelBurstTimer !== null) window.clearTimeout(wheelBurstTimer)
+      wheelBurstTimer = window.setTimeout(() => {
+        wheelBurstTimer = null
+        wheelBurstActive = false
+        wheelBurstExitDirection = null
+      }, 250)
+    }
+
+    const scrollToPinnedPosition = (position: number, behavior: ScrollBehavior) => {
+      trigger.getTween(true)?.kill()
+      window.scrollTo({ top: position, behavior })
+    }
+
+    const movePinnedStep = (direction: number) => {
+      if (!trigger.isActive || trigger.end <= trigger.start) return false
+
+      const nextIndex = pinnedListTargetIndexRef.current + direction
+      if (nextIndex < 0 || nextIndex > lastIndex) return false
+
+      const targetIndex = Math.max(0, Math.min(lastIndex, nextIndex))
+      pinnedListTargetIndexRef.current = targetIndex
+      pinnedListTargetPendingRef.current = true
+      manualSequenceOverrideRef.current = false
+      const progress = targetIndex / lastIndex
+      const position = trigger.start + (trigger.end - trigger.start) * progress
+      scrollToPinnedPosition(
+        position,
+        window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      )
+      return true
+    }
+
+    const handleWheel = (event: WheelEvent) => {
+      if (event.ctrlKey || event.defaultPrevented || event.deltaY === 0) return
+
+      const delta =
+        event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? window.innerHeight : 1)
+      const direction = Math.sign(delta)
+
+      if (wheelBurstActive) {
+        armWheelBurstRelease()
+        if (wheelBurstExitDirection === null || direction !== wheelBurstExitDirection) {
+          event.preventDefault()
+        }
+        return
+      }
+
+      if (!trigger.isActive) {
+        const scrollY = window.scrollY
+        const entersFromTop =
+          direction > 0 && scrollY <= trigger.start && scrollY + delta >= trigger.start
+        const entersFromBottom =
+          direction < 0 && scrollY >= trigger.end && scrollY + delta <= trigger.end
+
+        if (entersFromTop || entersFromBottom) {
+          event.preventDefault()
+          wheelBurstActive = true
+          wheelBurstExitDirection = null
+          armWheelBurstRelease()
+          const boundary = entersFromTop ? trigger.start : trigger.end
+          scrollToPinnedPosition(boundary, 'auto')
+        }
+        return
+      }
+
+      if (movePinnedStep(direction)) {
+        event.preventDefault()
+        wheelBurstActive = true
+        wheelBurstExitDirection = null
+        armWheelBurstRelease()
+        return
+      }
+
+      // At step 01 / 07, let this burst leave the pin in its outward direction.
+      wheelBurstActive = true
+      wheelBurstExitDirection = direction
+      armWheelBurstRelease()
+    }
+
+    const handleTouchStart = (event: TouchEvent) => {
+      if (event.touches.length !== 1) {
+        touchGesture = null
+        return
+      }
+
+      const touch = event.touches[0]
+      touchGesture = {
+        startX: touch.clientX,
+        startY: touch.clientY,
+        startScrollY: window.scrollY,
+        lastY: touch.clientY,
+        direction: null,
+        exitDirection: null,
+        claimed: false,
+        completed: false,
+        ignored: false,
+      }
+    }
+
+    const handleTouchMove = (event: TouchEvent) => {
+      const gesture = touchGesture
+      if (!gesture || event.touches.length !== 1) return
+
+      const touch = event.touches[0]
+      const deltaX = touch.clientX - gesture.startX
+      const deltaY = touch.clientY - gesture.startY
+      const verticalMotionDirection = deltaY < 0 ? 1 : -1
+
+      if (gesture.ignored) {
+        const segmentY = touch.clientY - gesture.lastY
+        const segmentScrollDirection = segmentY < 0 ? 1 : -1
+        if (
+          gesture.exitDirection !== null &&
+          segmentY !== 0 &&
+          segmentScrollDirection !== gesture.exitDirection &&
+          event.cancelable
+        ) {
+          event.preventDefault()
+        }
+        gesture.lastY = touch.clientY
+        return
+      }
+
+      if (Math.abs(deltaX) > Math.abs(deltaY) * 1.15 && Math.abs(deltaX) > 10) {
+        gesture.ignored = true
+        gesture.lastY = touch.clientY
+        return
+      }
+
+      if (gesture.claimed) {
+        if (event.cancelable) event.preventDefault()
+        if (!gesture.completed && Math.abs(deltaY) >= 24 && gesture.direction !== null) {
+          gesture.completed = movePinnedStep(gesture.direction)
+        }
+        gesture.lastY = touch.clientY
+        return
+      }
+
+      if (Math.abs(deltaY) < 8) return
+
+      if (!trigger.isActive) {
+        const predictedScrollY = gesture.startScrollY - deltaY
+        const entersFromTop =
+          verticalMotionDirection > 0 &&
+          gesture.startScrollY <= trigger.start &&
+          predictedScrollY >= trigger.start
+        const entersFromBottom =
+          verticalMotionDirection < 0 &&
+          gesture.startScrollY >= trigger.end &&
+          predictedScrollY <= trigger.end
+
+        if (entersFromTop || entersFromBottom) {
+          if (event.cancelable) event.preventDefault()
+          gesture.claimed = true
+          gesture.completed = true
+          pinnedListTargetIndexRef.current = entersFromTop ? 0 : lastIndex
+          pinnedListTargetPendingRef.current = false
+          manualSequenceOverrideRef.current = false
+          scrollToPinnedPosition(entersFromTop ? trigger.start : trigger.end, 'auto')
+        }
+        gesture.lastY = touch.clientY
+        return
+      }
+
+      const nextIndex = pinnedListTargetIndexRef.current + verticalMotionDirection
+      if (nextIndex < 0 || nextIndex > lastIndex) {
+        gesture.ignored = true
+        gesture.exitDirection = verticalMotionDirection
+        gesture.lastY = touch.clientY
+        return
+      }
+
+      gesture.direction = verticalMotionDirection
+      gesture.claimed = true
+      if (event.cancelable) event.preventDefault()
+      if (Math.abs(deltaY) >= 24) {
+        gesture.completed = movePinnedStep(verticalMotionDirection)
+      }
+      gesture.lastY = touch.clientY
+    }
+
+    const clearTouchGesture = () => {
+      touchGesture = null
+    }
+
+    window.addEventListener('wheel', handleWheel, { capture: true, passive: false })
+    window.addEventListener('touchstart', handleTouchStart, { capture: true, passive: true })
+    window.addEventListener('touchmove', handleTouchMove, { capture: true, passive: false })
+    window.addEventListener('touchend', clearTouchGesture, true)
+    window.addEventListener('touchcancel', clearTouchGesture, true)
+
+    pinnedListTriggerRef.current = trigger
+    ScrollTrigger.refresh()
+    return () => {
+      if (pinRefreshFrameRef.current !== null) {
+        window.cancelAnimationFrame(pinRefreshFrameRef.current)
+        pinRefreshFrameRef.current = null
+      }
+      if (wheelBurstTimer !== null) window.clearTimeout(wheelBurstTimer)
+      window.removeEventListener('wheel', handleWheel, true)
+      window.removeEventListener('touchstart', handleTouchStart, true)
+      window.removeEventListener('touchmove', handleTouchMove, true)
+      window.removeEventListener('touchend', clearTouchGesture, true)
+      window.removeEventListener('touchcancel', clearTouchGesture, true)
+      trigger.kill()
+      pinnedListTriggerRef.current = null
+      ScrollTrigger.refresh()
+    }
+  }, [activate, pinnedListMode, projects.length])
+
+  useLayoutEffect(() => {
     if (!isPinnedSequence || !sequenceBypassed || sequenceMode) return
     toggleRefs.current[0]?.focus({ preventScroll: true })
   }, [isPinnedSequence, sequenceBypassed, sequenceMode])
@@ -332,6 +761,7 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
       return
     }
     if (isScrollReveal) return
+    if (pinnedListMode) return
     if (!isHoverAccordion) {
       activate(index)
       return
@@ -358,26 +788,77 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
       return
     }
 
+    if (pinnedListMode) {
+      manualIndicesRef.current.add(index)
+      manualSequenceOverrideRef.current = true
+      manualSequenceProgressRef.current = pinnedListProgressRef.current
+      pinnedListTargetPendingRef.current = false
+      pinnedListTargetIndexRef.current = Math.round(
+        pinnedListProgressRef.current * Math.max(0, projects.length - 1),
+      )
+
+      if (activeIndexRef.current === index && manuallyClosedPinnedIndexRef.current !== index) {
+        manuallyClosedPinnedIndexRef.current = index
+        setManuallyClosedPinnedIndex(index)
+      } else {
+        manuallyClosedPinnedIndexRef.current = null
+        setManuallyClosedPinnedIndex(null)
+        activate(index)
+      }
+      return
+    }
+
+    if (isScrollList) {
+      manualIndicesRef.current.add(index)
+      const nextOpenIndices = new Set(autoOpenIndicesRef.current)
+
+      if (isPinnedListFallback) {
+        if (nextOpenIndices.has(index)) {
+          nextOpenIndices.delete(index)
+          activate(null)
+        } else {
+          nextOpenIndices.clear()
+          nextOpenIndices.add(index)
+          activate(index)
+        }
+        autoOpenIndicesRef.current = nextOpenIndices
+        setAutoOpenIndices(nextOpenIndices)
+        return
+      }
+
+      if (nextOpenIndices.has(index)) {
+        nextOpenIndices.delete(index)
+        activate(Array.from(nextOpenIndices).pop() ?? null)
+      } else {
+        nextOpenIndices.add(index)
+        activate(index)
+      }
+
+      autoOpenIndicesRef.current = nextOpenIndices
+      setAutoOpenIndices(nextOpenIndices)
+      return
+    }
+
     if (isScrollReveal) {
       const nextManualOpenIndices = new Set(manualOpenIndicesRef.current)
       const nextManualClosedIndices = new Set(manualClosedIndicesRef.current)
 
       if (isMobileViewport) {
         manualIndicesRef.current.add(index)
-        const nextMobileOpenIndices = new Set(mobileOpenIndicesRef.current)
-        if (nextMobileOpenIndices.has(index)) {
-          nextMobileOpenIndices.delete(index)
+        const nextAutoOpenIndices = new Set(autoOpenIndicesRef.current)
+        if (nextAutoOpenIndices.has(index)) {
+          nextAutoOpenIndices.delete(index)
           nextManualOpenIndices.delete(index)
           nextManualClosedIndices.delete(index)
-          activate(Array.from(nextMobileOpenIndices).pop() ?? null)
+          activate(Array.from(nextAutoOpenIndices).pop() ?? null)
         } else {
-          nextMobileOpenIndices.add(index)
+          nextAutoOpenIndices.add(index)
           nextManualOpenIndices.add(index)
           nextManualClosedIndices.delete(index)
           activate(index)
         }
-        mobileOpenIndicesRef.current = nextMobileOpenIndices
-        setMobileOpenIndices(nextMobileOpenIndices)
+        autoOpenIndicesRef.current = nextAutoOpenIndices
+        setAutoOpenIndices(nextAutoOpenIndices)
       } else {
         const isHoveredOpen = hoveredIndex === index && !manualClosedIndicesRef.current.has(index)
         const isCurrentlyOpen = nextManualOpenIndices.has(index) || isHoveredOpen
@@ -439,6 +920,52 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
     }
   }
 
+  function scrollToProject(index: number) {
+    const card = railRef.current?.querySelector<HTMLElement>(`[data-work-story-index="${index}"]`)
+    if (!card) return
+
+    card.scrollIntoView({
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+      block: 'center',
+    })
+  }
+
+  function navigateProject(index: number) {
+    const trigger = pinnedListTriggerRef.current
+    if (!pinnedListMode || !trigger || projects.length < 2) {
+      scrollToProject(index)
+      return
+    }
+
+    const lastIndex = projects.length - 1
+    const boundedIndex = Math.max(0, Math.min(lastIndex, index))
+    pinnedListTargetIndexRef.current = boundedIndex
+    pinnedListTargetPendingRef.current = true
+    const target = trigger.start + ((trigger.end - trigger.start) * boundedIndex) / lastIndex
+    window.scrollTo({
+      top: target,
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+    })
+  }
+
+  function handlePinnedDetailsTransitionEnd(event: ReactTransitionEvent<HTMLDivElement>) {
+    if (
+      !pinnedListMode ||
+      event.target !== event.currentTarget ||
+      event.propertyName !== 'max-height'
+    ) {
+      return
+    }
+
+    if (pinRefreshFrameRef.current !== null) {
+      window.cancelAnimationFrame(pinRefreshFrameRef.current)
+    }
+    pinRefreshFrameRef.current = window.requestAnimationFrame(() => {
+      pinRefreshFrameRef.current = null
+      if (pinnedListTriggerRef.current) ScrollTrigger.refresh()
+    })
+  }
+
   useEffect(() => {
     if (!isHoverAccordion) return
     const markKeyboardInput = (event: KeyboardEvent) => {
@@ -468,121 +995,77 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
     }
   }, [isHoverAccordion, stopFlipAnimations])
 
-  useEffect(() => {
-    if (!isScrollReveal || !isMobileViewport || typeof IntersectionObserver === 'undefined') return
+  useLayoutEffect(() => {
+    const autoRevealEnabled = isScrollList || (isScrollReveal && isMobileViewport)
+    if (!autoRevealEnabled || projects.length === 0) return
 
     const rail = railRef.current
     if (!rail) return
 
+    gsap.registerPlugin(ScrollTrigger)
     const cards = Array.from(rail.querySelectorAll<HTMLElement>('[data-work-story-card]'))
-    const visibleIndices = new Set<number>()
-    const eligibleIndices = new Set<number>()
-    let scrollDirection: 'down' | 'up' | 'idle' = 'idle'
-    let previousScrollY = window.scrollY
-    let cleanedUp = false
+    const triggers = cards.map(card => {
+      const index = Number(card.dataset.workStoryIndex)
 
-    const isWithinRevealArea = (index: number) => {
-      const card = cards[index]
-      if (!card) return false
-      const rect = card.getBoundingClientRect()
-      return rect.bottom > 0 && rect.top < window.innerHeight * 0.88
-    }
+      return ScrollTrigger.create({
+        trigger: card,
+        start: 'top 50%',
+        onEnter: () => {
+          if (!Number.isInteger(index)) return
 
-    const scheduleNextAutoReveal = () => {
-      if (cleanedUp || autoRevealInFlightRef.current !== null) return
-
-      const nextIndex = Array.from(eligibleIndices)
-        .filter(index => {
-          return (
-            visibleIndices.has(index) &&
-            !manualIndicesRef.current.has(index) &&
-            !autoOpenedIndicesRef.current.has(index) &&
-            !mobileOpenIndicesRef.current.has(index) &&
-            isWithinRevealArea(index)
-          )
-        })
-        .sort((first, second) => {
-          const firstTop = cards[first]?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
-          const secondTop = cards[second]?.getBoundingClientRect().top ?? Number.POSITIVE_INFINITY
-          return firstTop - secondTop
-        })[0]
-
-      if (nextIndex === undefined) {
-        for (const index of eligibleIndices) {
-          if (!visibleIndices.has(index) || !isWithinRevealArea(index))
-            eligibleIndices.delete(index)
-        }
-        return
-      }
-
-      eligibleIndices.delete(nextIndex)
-      autoOpenedIndicesRef.current.add(nextIndex)
-      autoRevealInFlightRef.current = nextIndex
-      const nextOpenIndices = new Set(mobileOpenIndicesRef.current)
-      nextOpenIndices.add(nextIndex)
-      mobileOpenIndicesRef.current = nextOpenIndices
-      setMobileOpenIndices(nextOpenIndices)
-      activate(nextIndex)
-
-      const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      autoRevealTimerRef.current = setTimeout(
-        () => {
-          autoRevealTimerRef.current = null
-          autoRevealInFlightRef.current = null
-          scheduleNextAutoReveal()
-        },
-        reducedMotion ? 30 : 650,
-      )
-    }
-
-    const observer = new IntersectionObserver(
-      entries => {
-        for (const entry of entries) {
-          const index = Number((entry.target as HTMLElement).dataset.workStoryIndex)
-          if (!Number.isInteger(index)) continue
-
-          if (entry.isIntersecting) {
-            visibleIndices.add(index)
-            if (scrollDirection === 'down') eligibleIndices.add(index)
-          } else {
-            visibleIndices.delete(index)
-            eligibleIndices.delete(index)
+          activate(index)
+          if (isPinnedListFallback) {
+            const nextOpenIndices = new Set<number>()
+            if (!manualIndicesRef.current.has(index)) nextOpenIndices.add(index)
+            autoOpenIndicesRef.current = nextOpenIndices
+            setAutoOpenIndices(nextOpenIndices)
+            return
           }
-        }
-        scheduleNextAutoReveal()
-      },
-      { rootMargin: '0px 0px -12% 0px', threshold: 0 },
-    )
+          if (manualIndicesRef.current.has(index) || autoOpenedIndicesRef.current.has(index)) {
+            return
+          }
 
-    cards.forEach(card => observer.observe(card))
+          autoOpenedIndicesRef.current.add(index)
+          const nextOpenIndices = new Set(autoOpenIndicesRef.current)
+          nextOpenIndices.add(index)
+          autoOpenIndicesRef.current = nextOpenIndices
+          setAutoOpenIndices(nextOpenIndices)
+        },
+        onEnterBack: () => {
+          if (!Number.isInteger(index)) return
+          if (isPinnedListFallback) {
+            activate(index)
+            const nextOpenIndices = new Set<number>()
+            if (!manualIndicesRef.current.has(index)) nextOpenIndices.add(index)
+            autoOpenIndicesRef.current = nextOpenIndices
+            setAutoOpenIndices(nextOpenIndices)
+            return
+          }
+          activate(index)
+        },
+      })
+    })
+    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
 
-    const handleScroll = () => {
-      const currentScrollY = window.scrollY
-      const delta = currentScrollY - previousScrollY
-      previousScrollY = currentScrollY
-
-      if (delta > 2) {
-        scrollDirection = 'down'
-        for (const index of visibleIndices) eligibleIndices.add(index)
-      } else if (delta < -2) {
-        scrollDirection = 'up'
-        eligibleIndices.clear()
-      }
-      scheduleNextAutoReveal()
-    }
-
-    window.addEventListener('scroll', handleScroll, { passive: true })
     return () => {
-      cleanedUp = true
-      observer.disconnect()
-      window.removeEventListener('scroll', handleScroll)
-      if (autoRevealTimerRef.current !== null) {
-        clearTimeout(autoRevealTimerRef.current)
-        autoRevealTimerRef.current = null
-      }
-      autoRevealInFlightRef.current = null
+      window.cancelAnimationFrame(refreshFrame)
+      triggers.forEach(trigger => trigger.kill())
     }
-  }, [isScrollReveal, isMobileViewport, activate])
+  }, [
+    activate,
+    isMobileViewport,
+    isPinnedListFallback,
+    isScrollList,
+    isScrollReveal,
+    projects.length,
+  ])
+
+  useLayoutEffect(() => {
+    if (!(isScrollList || (isScrollReveal && isMobileViewport))) return
+
+    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+    return () => window.cancelAnimationFrame(refreshFrame)
+  }, [autoOpenIndices, isMobileViewport, isScrollList, isScrollReveal, manualOpenIndices])
 
   useLayoutEffect(() => {
     if (!isHoverAccordion) return
@@ -678,9 +1161,15 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
     }
   }, [activeIndex, isHoverAccordion, stopFlipAnimations])
 
+  const listControlIndex =
+    activeIndex ??
+    (pinnedListMode
+      ? Math.round(pinnedListProgressRef.current * Math.max(0, projects.length - 1))
+      : null)
+
   return (
     <div
-      className={`work-story-explorer${isHoverAccordion ? ' work-story-explorer--accordion' : ''}${isPinnedSequence ? ' work-story-explorer--sequence' : ''}`}
+      className={`work-story-explorer${isHoverAccordion ? ' work-story-explorer--accordion' : ''}${isPinnedSequence ? ' work-story-explorer--sequence' : ''}${isProjectList ? ' work-story-explorer--scroll-list' : ''}${pinnedListMode ? ' work-story-explorer--pinned-list' : ''}`}
       data-sequence-active={sequenceMode ? 'true' : 'false'}
       data-reveal
     >
@@ -688,18 +1177,22 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
         ref={railRef}
         className="work-story-rail"
         role="group"
-        aria-label="Select a project to explore"
+        aria-label={isProjectList ? 'Project list' : 'Select a project to explore'}
         onPointerLeave={event => {
           if (isFineHoverPointer(event)) schedulePointerClose()
         }}
       >
         {projects.map((project, index) => {
-          const isActive = isScrollReveal
-            ? isMobileViewport
-              ? mobileOpenIndices.has(index)
-              : manualOpenIndices.has(index) ||
-                (hoveredIndex === index && !manualClosedIndices.has(index))
-            : index === activeIndex
+          const isActive = pinnedListMode
+            ? index === activeIndex && manuallyClosedPinnedIndex !== index
+            : isScrollList
+              ? autoOpenIndices.has(index)
+              : isScrollReveal
+                ? isMobileViewport
+                  ? autoOpenIndices.has(index)
+                  : manualOpenIndices.has(index) ||
+                    (hoveredIndex === index && !manualClosedIndices.has(index))
+                : index === activeIndex
           const detailsId = `work-story-details-${project.slug}`
           const highlight = highlights?.find(item => item.projectSlug === project.slug)
 
@@ -737,7 +1230,7 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
                       fetchPriority={index === 0 ? 'high' : 'auto'}
                       decoding="async"
                       className="size-full"
-                      imageClassName="size-full object-cover"
+                      imageClassName={`size-full object-cover${project.slug === 'absensi-cn' ? ' media-image--trim-bottom' : ''}`}
                     />
                   ) : (
                     <span className="work-story-fallback" aria-hidden="true">
@@ -762,15 +1255,16 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
                 <span className="work-story-name">{project.name}</span>
                 <span className="work-story-category">{project.category}</span>
                 <span className="work-story-expand" aria-hidden="true">
-                  {isScrollReveal ? <ChevronDown /> : <Plus />}
+                  {isScrollReveal || isProjectList ? <ChevronDown /> : <Plus />}
                 </span>
               </button>
               <div
                 id={detailsId}
                 className="work-story-details"
-                hidden={!isHoverAccordion && !isActive}
+                hidden={!isHoverAccordion && !isActive && !pinnedListMode}
                 aria-hidden={!isActive}
-                inert={isHoverAccordion || isScrollReveal ? !isActive : undefined}
+                inert={isHoverAccordion || isScrollReveal || isProjectList ? !isActive : undefined}
+                onTransitionEnd={handlePinnedDetailsTransitionEnd}
               >
                 {highlight ? <p className="work-story-fact">{highlight.fact}</p> : null}
                 <p>{highlight?.description ?? project.summary}</p>
@@ -803,7 +1297,11 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
             : `${String(activeIndex + 1).padStart(2, '0')} / ${String(projects.length).padStart(2, '0')}`}
         </span>
         <span>
-          {activeIndex === null ? 'Select a project to explore' : projects[activeIndex]?.name}
+          {activeIndex === null
+            ? isProjectList
+              ? 'Scroll the list to explore'
+              : 'Select a project to explore'
+            : projects[activeIndex]?.name}
         </span>
         <span className="work-story-status-track" aria-hidden="true">
           <span
@@ -820,7 +1318,26 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
           />
         </span>
       </div>
-      {sequenceMode ? (
+      {isProjectList ? (
+        <div className="work-story-sequence-controls" aria-label="Project list navigation">
+          <button
+            type="button"
+            aria-label="Scroll to previous project"
+            disabled={listControlIndex === null || listControlIndex <= 0}
+            onClick={() => navigateProject(Math.max(0, (listControlIndex ?? 1) - 1))}
+          >
+            <ChevronLeft aria-hidden="true" />
+          </button>
+          <button
+            type="button"
+            aria-label="Scroll to next project"
+            disabled={listControlIndex !== null && listControlIndex >= projects.length - 1}
+            onClick={() => navigateProject(listControlIndex === null ? 0 : listControlIndex + 1)}
+          >
+            <ChevronRight aria-hidden="true" />
+          </button>
+        </div>
+      ) : sequenceMode ? (
         <div className="work-story-sequence-controls" aria-label="Project sequence controls">
           <button
             type="button"

@@ -46,7 +46,7 @@ export function FeaturedWorkExplorer({ projects }: { projects: ProjectSummary[] 
                   fetchPriority={index === 0 ? 'high' : 'auto'}
                   decoding="async"
                   className="size-full"
-                  imageClassName="size-full object-contain"
+                  imageClassName={`size-full object-contain${project.slug === 'absensi-cn' ? ' media-image--trim-bottom' : ''}`}
                 />
               ) : (
                 <span className="home-featured-card-preview-fallback" aria-hidden="true">

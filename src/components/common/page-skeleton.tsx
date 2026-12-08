@@ -1,5 +1,5 @@
 import { useLocation } from 'react-router-dom'
-import { profileHighlights } from '@/data/about'
+import { profileHighlights, skillGroups } from '@/data/about'
 import { getPublicProjects, isPublicProjectSlug } from '@/data/projects'
 
 const publicProjects = getPublicProjects()
@@ -416,9 +416,14 @@ function AboutSkeleton() {
       <section className="folio-section">
         <SectionHeading />
         <div className="skill-list">
-          {Array.from({ length: 3 }, (_, index) => (
-            <article key={index}>
-              <Shape className="page-skeleton-subheading" />
+          {skillGroups.map(group => (
+            <article key={group.title}>
+              <div className="skill-card-heading">
+                {group.isAdditional ? (
+                  <Shape className="page-skeleton-eyebrow page-skeleton-skill-eyebrow" />
+                ) : null}
+                <Shape className="page-skeleton-subheading" />
+              </div>
               <div>
                 <Lines count={2} />
                 <Shape className="page-skeleton-tagline" />
@@ -426,14 +431,6 @@ function AboutSkeleton() {
             </article>
           ))}
         </div>
-        <aside className="additional-skill page-skeleton-additional-skill">
-          <Shape className="page-skeleton-eyebrow" />
-          <div>
-            <Shape className="page-skeleton-subheading" />
-            <Lines count={2} />
-            <Shape className="page-skeleton-tagline" />
-          </div>
-        </aside>
       </section>
 
       <section className="folio-section paper-field">
