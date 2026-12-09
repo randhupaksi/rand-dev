@@ -1,6 +1,7 @@
 import { ArrowUpRight } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+import { ResponsiveImage } from '@/components/common/responsive-image'
 import { SocialIcon } from '@/components/common/social-links'
 import { SectionHeading } from '@/components/ui/section-heading'
 import {
@@ -63,7 +64,7 @@ export default function ExperiencePage() {
                 <li className="experience-glance-row" data-page-hero-reveal="support">
                   <span className="experience-glance-index">01</span>
                   <div>
-                    <h3>Product &amp; dashboard UI</h3>
+                    <h3>Enterprise UI &amp; dashboards</h3>
                     <p>Matik Creative Technology / Internship to freelance</p>
                   </div>
                 </li>
@@ -78,7 +79,7 @@ export default function ExperiencePage() {
                   <span className="experience-glance-index">03</span>
                   <div>
                     <h3>Mentorship &amp; recognition</h3>
-                    <p>IT Club PPLG / Student of the Year, Citra Negara Awards 2026</p>
+                    <p>IT Club PPLG / Best Student of the Year, Citra Negara Awards 2026</p>
                   </div>
                 </li>
               </ol>
@@ -118,7 +119,7 @@ export default function ExperiencePage() {
                     href={recognitionExperience.postHref}
                     target="_blank"
                     rel="noreferrer"
-                    aria-label="View the Student of the Year award post on LinkedIn"
+                    aria-label="View the Best Student of the Year award post on LinkedIn"
                   >
                     <h3 data-reveal-step="title" data-reveal-motion="headline">
                       {recognitionExperience.title}
@@ -257,11 +258,11 @@ export default function ExperiencePage() {
                 </Link>
                 <aside
                   className="experience-impact-milestone"
-                  aria-label="Current user count"
+                  aria-label="Shared user milestone"
                   data-reveal-step="stat"
                   data-reveal-motion="badge"
                 >
-                  <span className="folio-label">Current user count</span>
+                  <span className="folio-label">User milestone</span>
                   <span className="experience-milestone-line">
                     <span className="experience-milestone-value">
                       {attendanceExperience.milestone}
@@ -273,6 +274,26 @@ export default function ExperiencePage() {
                 </aside>
               </div>
             </div>
+            <figure
+              className="experience-impact-media"
+              data-reveal-step="media"
+              data-reveal-motion="image"
+            >
+              <ResponsiveImage
+                className="experience-recognition-preview-frame experience-impact-photo-frame"
+                src={attendanceExperience.previewImage}
+                srcSet="/images/project/absensi-cn/hero-overview-960.webp 960w, /images/project/absensi-cn/hero-overview-1600.webp 1600w"
+                sizes="(max-width: 760px) calc(100vw - 2rem), min(34rem, 44vw)"
+                alt={attendanceExperience.previewAlt}
+                imageClassName="experience-recognition-preview-image"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption className="experience-impact-media-caption">
+                <span>Attendance platform</span>
+                <span>Project preview</span>
+              </figcaption>
+            </figure>
           </article>
 
           <article
@@ -292,7 +313,7 @@ export default function ExperiencePage() {
               {mentoringExperience.description}
             </p>
             <span
-              className="experience-recognition-preview-frame experience-mentorship-photo-frame"
+              className="experience-recognition-preview-frame experience-impact-photo-frame"
               data-reveal-step="media"
               data-reveal-motion="image"
             >
@@ -341,6 +362,16 @@ export default function ExperiencePage() {
             <p data-reveal-step="copy" data-reveal-motion="side-left">
               {matikExperience.introduction}
             </p>
+            <a
+              className="folio-text-link experience-company-link"
+              href={matikExperience.websiteHref}
+              target="_blank"
+              rel="noreferrer"
+              data-reveal-step="action"
+              data-reveal-motion="side-left"
+            >
+              Visit company <ArrowUpRight size={16} aria-hidden="true" />
+            </a>
           </div>
           <ul
             className="experience-contributions"

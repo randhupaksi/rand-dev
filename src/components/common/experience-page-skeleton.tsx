@@ -23,7 +23,13 @@ function SecondaryCardSkeleton() {
       </div>
       <Shape className="experience-skeleton-detail-title" />
       <Lines />
-      <Shape className="experience-skeleton-mentorship-photo" />
+      <div className="experience-impact-media experience-skeleton-impact-media">
+        <Shape className="experience-skeleton-mentorship-photo" />
+        <div className="experience-impact-media-caption">
+          <Shape className="experience-skeleton-media-caption-line" />
+          <Shape className="experience-skeleton-media-caption-line experience-skeleton-media-caption-line--short" />
+        </div>
+      </div>
     </article>
   )
 }
@@ -66,17 +72,18 @@ function ImpactCardSkeleton() {
         </div>
         <Shape className="experience-skeleton-feature-title" />
         <Lines />
-      </div>
-      <div className="experience-impact-actions">
-        <Shape className="experience-skeleton-impact-action" />
-        <div className="experience-impact-milestone">
-          <Shape className="experience-skeleton-eyebrow" />
-          <span className="experience-milestone-line">
-            <Shape className="experience-skeleton-milestone" />
-            <Shape className="experience-skeleton-milestone-unit" />
-          </span>
+        <div className="experience-impact-actions">
+          <Shape className="experience-skeleton-impact-action" />
+          <div className="experience-impact-milestone">
+            <Shape className="experience-skeleton-eyebrow" />
+            <span className="experience-milestone-line">
+              <Shape className="experience-skeleton-milestone" />
+              <Shape className="experience-skeleton-milestone-unit" />
+            </span>
+          </div>
         </div>
       </div>
+      <Shape className="experience-skeleton-mentorship-photo" />
     </article>
   )
 }

@@ -1,5 +1,6 @@
 export const matikExperience = {
   organization: 'Matik Creative Technology',
+  websiteHref: 'https://www.matik.id/',
   stage: 'Internship to freelance',
   introduction:
     'The work began as an internship and continued into freelance collaboration across frontend features and product delivery.',
@@ -28,13 +29,16 @@ export const attendanceExperience = {
   milestone: '2,000+',
   milestoneUnit: 'users',
   caseStudyHref: '/projects/absensi-cn',
+  previewImage: '/images/project/absensi-cn/hero-overview.png',
+  previewAlt: 'Citra Negara Attendance System website and attendance dashboard preview.',
 } as const
 
 export const recognitionExperience = {
-  title: 'Student of the Year',
+  title: 'Best Student of the Year',
   description: 'Awarded by SMK Citra Negara Depok at the Citra Negara Awards in May 2026.',
   previewImage: '/images/experience/school-recognition/student-of-the-year.png',
-  previewAlt: 'Randhu holding the Student of the Year award beside close-up certificate images.',
+  previewAlt:
+    'Randhu holding the Best Student of the Year award beside close-up certificate images.',
   postHref:
     'https://www.linkedin.com/posts/randhu-paksi-membumi_still-cant-believe-this-really-grateful-ugcPost-7459593871862259712-aieL/',
 } as const

@@ -362,6 +362,12 @@
   max-width: 30rem;
 }
 
+.experience-company-link {
+  width: fit-content;
+  margin-top: 0.45rem;
+  color: var(--brand-soft);
+}
+
 .experience-contributions {
   display: flex;
   flex-direction: column;
@@ -557,13 +563,51 @@
 .experience-mentorship-card {
   min-height: 0;
 }
-.experience-mentorship-photo-frame {
+.experience-impact-media {
+  width: min(100%, 34rem);
+  margin: clamp(1rem, 2vw, 1.4rem) auto 0;
+  overflow: hidden;
+  border: 1px solid var(--paper-rule);
+  border-radius: var(--radius-md);
+  background: color-mix(in srgb, var(--paper-ink) 94%, white);
+}
+
+.experience-impact-photo-frame {
   margin-top: clamp(1rem, 2vw, 1.4rem);
 }
 
-.experience-mentorship-photo-frame .experience-recognition-preview-image {
+.experience-impact-media .experience-impact-photo-frame {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  border-radius: 0;
+}
+
+.experience-impact-photo-frame .experience-recognition-preview-image {
   aspect-ratio: 4 / 3;
   object-fit: cover;
+}
+
+.experience-impact-media .experience-recognition-preview-image {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.experience-impact-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.7rem 0.85rem;
+  border-top: 1px solid var(--paper-rule);
+  color: var(--paper-muted);
+  font: 500 0.58rem/1.4 var(--font-geist-mono);
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
+.experience-impact-media-caption span:last-child {
+  text-align: right;
 }
 
 .experience-recognition-card .experience-secondary-meta {
@@ -947,10 +991,19 @@
   height: 0.6rem;
 }
 .experience-skeleton-mentorship-photo {
-  width: min(100%, 23rem);
-  margin-top: clamp(1rem, 2vw, 1.4rem);
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius-md);
+  width: 100%;
+  margin: 0;
+  aspect-ratio: 16 / 9;
+  border-radius: 0;
+}
+
+.experience-skeleton-media-caption-line {
+  width: min(38%, 8rem);
+  height: 0.48rem;
+}
+
+.experience-skeleton-media-caption-line--short {
+  width: min(30%, 6rem);
 }
 
 .experience-skeleton-copy {
@@ -968,10 +1021,6 @@
 .experience-page--skeleton .experience-recognition-entry-inner {
   display: grid;
   justify-items: start;
-  gap: 0.55rem;
-}
-
-.experience-page--skeleton .experience-recognition-entry-inner--innovator {
   gap: 0.55rem;
 }
 
