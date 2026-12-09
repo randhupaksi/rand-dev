@@ -528,6 +528,13 @@
   gap: 0.65rem;
 }
 
+.page-skeleton-about-badge {
+  display: block;
+  width: 4.2rem;
+  height: 0.55rem;
+  margin-bottom: 0.8rem;
+}
+
 .page-skeleton-highlight-grid article {
   min-width: 0;
 }
@@ -561,6 +568,13 @@
 
 .page-skeleton-about .journey-list li > div:last-child .page-skeleton-action {
   margin-top: 1rem;
+}
+
+.page-skeleton-about-milestone {
+  display: block;
+  width: 8.5rem;
+  height: 2rem;
+  margin-top: 0.85rem;
 }
 
 .page-skeleton-about-cta {

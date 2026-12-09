@@ -1,11 +1,16 @@
 import { useLocation } from 'react-router-dom'
 import { ExperiencePageSkeleton } from '@/components/common/experience-page-skeleton'
 import { profileHighlights, skillGroups } from '@/data/about'
-import { getPublicProjects, isPublicProjectSlug, projectExplorerSlugs } from '@/data/projects'
+import {
+  getHomeFeaturedProjects,
+  getPublicProjects,
+  isPublicProjectSlug,
+  projectExplorerSlugs,
+} from '@/data/projects'
 import type { ProjectSummary } from '@/types/project'
 
 const publicProjects = getPublicProjects()
-const homeProjects = publicProjects.filter(project => project.slug !== 'ranfession')
+const homeProjects = getHomeFeaturedProjects()
 const projectExplorerProjects = projectExplorerSlugs.flatMap(slug => {
   const project = publicProjects.find(item => item.slug === slug)
   return project ? [project] : []
@@ -460,6 +465,7 @@ function AboutSkeleton() {
             <Shape className="page-skeleton-about-image" />
           </div>
           <div>
+            <Shape className="page-skeleton-about-badge" />
             <Lines count={4} />
             <dl>
               {Array.from({ length: 3 }, (_, index) => (
@@ -486,7 +492,9 @@ function AboutSkeleton() {
               </div>
               <div>
                 <Lines count={2} />
+                {index === 2 && <Shape className="page-skeleton-about-milestone" />}
                 <Shape className="page-skeleton-action" />
+                {index === 2 && <Shape className="page-skeleton-action" />}
               </div>
             </li>
           ))}

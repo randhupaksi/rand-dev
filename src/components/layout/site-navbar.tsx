@@ -81,19 +81,19 @@ export function SiteNavbar() {
       } else if (delta > 8 && currentY > 200) {
         scrollDirection = 'down'
         setNavbarHidden(true)
-        scheduleIdleReveal(2000, 'down')
+        scheduleIdleReveal(1500, 'down')
       } else if (delta < -5) {
         scrollDirection = 'up'
         clearIdleTimer()
         setNavbarHidden(false)
       } else if (delta > 0) {
         scrollDirection = 'down'
-        if (hiddenRef.current) scheduleIdleReveal(2000, 'down')
+        if (hiddenRef.current) scheduleIdleReveal(1500, 'down')
       } else if (delta < 0) {
         scrollDirection = 'up'
         if (hiddenRef.current) scheduleIdleReveal(220, 'up')
       } else if (hiddenRef.current && scrollDirection) {
-        scheduleIdleReveal(scrollDirection === 'down' ? 2000 : 220, scrollDirection)
+        scheduleIdleReveal(scrollDirection === 'down' ? 1500 : 220, scrollDirection)
       }
 
       previousY = currentY

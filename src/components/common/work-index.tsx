@@ -63,15 +63,11 @@ export function WorkIndex({
   const isExpandedList = interaction === 'expanded-list'
   const [isMobileViewport, setIsMobileViewport] = useState(false)
   const isMobileViewportRef = useRef(false)
-  const [autoOpenIndices, setAutoOpenIndices] = useState<Set<number>>(() => new Set())
-  const autoOpenIndicesRef = useRef(autoOpenIndices)
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null)
   const [manualOpenIndices, setManualOpenIndices] = useState<Set<number>>(() => new Set())
   const manualOpenIndicesRef = useRef(manualOpenIndices)
   const [manualClosedIndices, setManualClosedIndices] = useState<Set<number>>(() => new Set())
   const manualClosedIndicesRef = useRef(manualClosedIndices)
-  const manualIndicesRef = useRef(new Set<number>())
-  const autoOpenedIndicesRef = useRef(new Set<number>())
   const [activeIndex, setActiveIndex] = useState<number | null>(() =>
     isHoverAccordion || isScrollReveal || isExpandedList ? null : 0,
   )
@@ -381,21 +377,15 @@ export function WorkIndex({
       const nextManualClosedIndices = new Set(manualClosedIndicesRef.current)
 
       if (isMobileViewport) {
-        manualIndicesRef.current.add(index)
-        const nextAutoOpenIndices = new Set(autoOpenIndicesRef.current)
-        if (nextAutoOpenIndices.has(index)) {
-          nextAutoOpenIndices.delete(index)
+        if (nextManualOpenIndices.has(index)) {
           nextManualOpenIndices.delete(index)
           nextManualClosedIndices.delete(index)
-          activate(Array.from(nextAutoOpenIndices).pop() ?? null)
+          activate(Array.from(nextManualOpenIndices).pop() ?? null)
         } else {
-          nextAutoOpenIndices.add(index)
           nextManualOpenIndices.add(index)
           nextManualClosedIndices.delete(index)
           activate(index)
         }
-        autoOpenIndicesRef.current = nextAutoOpenIndices
-        setAutoOpenIndices(nextAutoOpenIndices)
       } else {
         const isHoveredOpen = hoveredIndex === index && !manualClosedIndicesRef.current.has(index)
         const isCurrentlyOpen = nextManualOpenIndices.has(index) || isHoveredOpen
@@ -503,13 +493,6 @@ export function WorkIndex({
         onEnter: () => {
           if (!Number.isInteger(index)) return
           activate(index)
-          if (manualIndicesRef.current.has(index) || autoOpenedIndicesRef.current.has(index)) return
-
-          autoOpenedIndicesRef.current.add(index)
-          const nextOpenIndices = new Set(autoOpenIndicesRef.current)
-          nextOpenIndices.add(index)
-          autoOpenIndicesRef.current = nextOpenIndices
-          setAutoOpenIndices(nextOpenIndices)
         },
         onEnterBack: () => {
           if (Number.isInteger(index)) activate(index)
@@ -529,7 +512,7 @@ export function WorkIndex({
 
     const cancelScheduledRefresh = scheduleScrollTriggerRefresh()
     return cancelScheduledRefresh
-  }, [autoOpenIndices, isMobileViewport, isScrollReveal, manualOpenIndices])
+  }, [isMobileViewport, isScrollReveal, manualOpenIndices])
   useLayoutEffect(() => {
     if (!isHoverAccordion) return
 
@@ -629,7 +612,7 @@ export function WorkIndex({
       ? true
       : isScrollReveal
         ? isMobileViewport
-          ? autoOpenIndices.has(index)
+          ? manualOpenIndices.has(index)
           : manualOpenIndices.has(index) ||
             (hoveredIndex === index && !manualClosedIndices.has(index))
         : index === activeIndex
@@ -650,9 +633,13 @@ export function WorkIndex({
         data-work-story-card
         data-work-story-index={index}
         data-active={isActive}
-        data-reveal={isExpandedList ? true : undefined}
+        data-reveal={isExpandedList || isScrollReveal ? true : undefined}
         data-reveal-motion={
-          isExpandedList ? (index % 2 === 0 ? 'feature-left' : 'feature-right') : undefined
+          isExpandedList || isScrollReveal
+            ? index % 2 === 0
+              ? 'feature-left'
+              : 'feature-right'
+            : undefined
         }
         data-reveal-cascade={isExpandedList ? true : undefined}
         aria-hidden={sequenceMode ? !isActive : undefined}
@@ -842,7 +829,7 @@ export function WorkIndex({
         (isExpandedList ? ' work-story-explorer--expanded-list' : '')
       }
       data-sequence-active={sequenceMode ? 'true' : 'false'}
-      data-reveal={isExpandedList ? undefined : true}
+      data-reveal={!isExpandedList && !isScrollReveal ? true : undefined}
     >
       <div
         ref={railRef}

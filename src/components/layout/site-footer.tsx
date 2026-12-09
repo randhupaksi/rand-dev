@@ -27,8 +27,8 @@ export function SiteFooter() {
           <p>{siteIdentity.tagline}</p>
           {email?.href ? (
             <a className="footer-email" href={email.href}>
-              {email.value}
-              <ArrowUpRight size={18} aria-hidden="true" />
+              <span className="footer-email-address">{email.value}</span>
+              <ArrowUpRight className="footer-email-arrow" size={18} aria-hidden="true" />
             </a>
           ) : null}
           <SocialLinks className="footer-socials" />

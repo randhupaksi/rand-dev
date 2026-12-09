@@ -183,8 +183,8 @@
   bottom: 1rem;
   z-index: 2;
   writing-mode: vertical-rl;
-  font: 600 0.55rem var(--font-geist-mono);
-  letter-spacing: 0.15em;
+  font: 600 clamp(0.4rem, 0.55vw, 0.55rem) var(--font-geist-mono);
+  letter-spacing: 0.08em;
   color: var(--paper);
 }
 .home-cover-portrait figcaption {
@@ -1531,6 +1531,11 @@
   .cover-portrait-marker {
     font-size: clamp(4.5rem, 18vw, 6rem);
   }
+  .cover-portrait-side {
+    bottom: 0.35rem;
+    font-size: 0.4rem;
+    letter-spacing: 0.02em;
+  }
   .home-cover-portrait figcaption {
     flex-wrap: wrap;
     font-size: 0.54rem;
@@ -1641,9 +1646,6 @@
   .manifesto-content h2 {
     width: 100%;
     min-width: 0;
-    font-size: clamp(2.5rem, 10vw, 3.8rem);
-    white-space: normal;
-    text-wrap: balance;
   }
   .manifesto-content > div {
     grid-template-columns: 1fr;

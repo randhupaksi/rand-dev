@@ -7,14 +7,14 @@ import { WorkIndex } from '@/components/common/work-index'
 import { ToolsSection } from '@/components/sections/tools-section'
 import { editorial } from '@/data/editorial'
 import { expertiseItems, processSteps } from '@/data/home'
-import { getPublicProjects } from '@/data/projects'
+import { getHomeFeaturedProjects } from '@/data/projects'
 import { siteIdentity } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { useReveal } from '@/hooks/use-reveal'
 import { useActiveScrollIndex } from '@/hooks/use-active-scroll-index'
 
-const homeFeaturedProjects = getPublicProjects().filter(project => project.slug !== 'ranfession')
+const homeFeaturedProjects = getHomeFeaturedProjects()
 
 export default function HomePage() {
   usePageMeta('Randhu Paksi Membumi | Freelance Frontend Developer - Rand Dev', editorial.intro)
@@ -36,9 +36,9 @@ export default function HomePage() {
         <FaviconMark className="home-cover-brand-mark" data-page-hero-reveal="support" />
         <div className="home-cover-copy">
           <p className="folio-label" data-page-hero-reveal="eyebrow">
-            <span>PRODUCT-MINDED FRONTEND</span>
+            <span>OPEN TO COLLABORATION</span>
           </p>
-          <p className="home-cover-greeting" data-page-hero-reveal="eyebrow">
+          <p className="home-cover-greeting" data-page-hero-reveal="greeting">
             Hi, I’m Randhu Paksi Membumi
           </p>
           <h1>
@@ -47,7 +47,11 @@ export default function HomePage() {
             </span>
           </h1>
           <div className="home-cover-bottom">
-            <p data-page-hero-reveal="copy">{editorial.intro}</p>
+            <p data-page-hero-reveal="copy">
+              I build enterprise dashboards and business apps that help teams make sense of data and
+              manage their day-to-day work. I also build creative websites where motion guides
+              people through the content.
+            </p>
             <a
               href="#portfolio"
               className="cover-scroll"
@@ -76,11 +80,13 @@ export default function HomePage() {
                   decoding="async"
                 />
               </picture>
-              <span className="cover-portrait-side">FRONTEND · PRODUCT UI · SYSTEMS</span>
+              <span className="cover-portrait-side">
+                ENTERPRISE UI · CREATIVE UI · INTERACTIVE UX
+              </span>
             </div>
             <figcaption>
-              <span>School software</span>
-              <span>Learning tools</span>
+              <span>Business apps</span>
+              <span>Interactive sites</span>
             </figcaption>
           </figure>
           <div data-page-hero-reveal="support">

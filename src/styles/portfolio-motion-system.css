@@ -860,7 +860,16 @@
   transform-origin: center top;
 }
 
-.about-page .about-profile > div:last-child > p:first-child {
+.about-page .about-profile-badge {
+  display: block;
+  width: fit-content;
+  margin-bottom: clamp(0.8rem, 1.1vw, 1rem);
+  color: var(--accent);
+  font: 600 0.62rem / 1.5 var(--font-geist-mono);
+  letter-spacing: 0.12em;
+}
+
+.about-page .about-profile-copy {
   max-width: 45rem;
   font-size: var(--type-body-size);
   font-weight: 400;
@@ -1117,6 +1126,23 @@
 
 .journey-list li > div .folio-text-link {
   margin-top: 0.75rem;
+}
+.journey-milestone {
+  display: flex;
+  align-items: baseline;
+  gap: 0.55rem;
+  margin-top: 0.85rem;
+}
+.journey-milestone strong {
+  color: var(--editorial-accent);
+  font: 400 clamp(1.65rem, 2.6vw, 2.15rem) / 1 var(--editorial-serif);
+  letter-spacing: -0.075em;
+}
+.journey-milestone span {
+  color: var(--paper-muted);
+  font: 500 0.62rem / 1.4 var(--font-geist-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* Contact channels group direct actions apart from social destinations. */
@@ -3213,6 +3239,12 @@
   }
 
   .work-story-explorer--project-highlights
+    .work-story-row--project-highlights
+    > .work-story-card:only-child:not([data-active='true']) {
+    flex: 0 0 calc((100% - 2 * var(--story-gap)) / 3);
+  }
+
+  .work-story-explorer--project-highlights
     .work-story-card[data-project-slug='absensi-cn'][data-active='true']
     .project-highlight-copy
     .work-story-name {
@@ -3241,13 +3273,29 @@
     transition: none;
   }
 
+  .work-story-explorer--project-highlights
+    .work-story-card--project-highlight:not([data-active='true'])
+    .work-story-shade {
+    background: linear-gradient(
+      0deg,
+      color-mix(in srgb, var(--background) 96%, transparent) 0%,
+      color-mix(in srgb, var(--background) 94%, transparent) 22%,
+      color-mix(in srgb, var(--background) 88%, transparent) 40%,
+      color-mix(in srgb, var(--background) 72%, transparent) 58%,
+      color-mix(in srgb, var(--background) 40%, transparent) 76%,
+      transparent 92%
+    );
+  }
+
   .work-story-explorer--project-highlights .work-story-card[data-active='true'] .work-story-shade {
     background: linear-gradient(
       180deg,
-      transparent 0%,
-      color-mix(in srgb, var(--background) 24%, transparent) 30%,
-      color-mix(in srgb, var(--background) 78%, transparent) 48%,
-      color-mix(in srgb, var(--background) 92%, transparent) 62%,
+      color-mix(in srgb, var(--background) 8%, transparent) 0%,
+      color-mix(in srgb, var(--background) 18%, transparent) 18%,
+      color-mix(in srgb, var(--background) 58%, transparent) 30%,
+      color-mix(in srgb, var(--background) 86%, transparent) 42%,
+      color-mix(in srgb, var(--background) 92%, transparent) 54%,
+      color-mix(in srgb, var(--background) 94%, transparent) 68%,
       color-mix(in srgb, var(--background) 94%, transparent) 100%
     );
   }
@@ -3297,5 +3345,26 @@
 @media (prefers-reduced-motion: reduce) {
   .work-story-explorer--project-highlights .work-story-row--project-highlights {
     transition: none;
+  }
+}
+
+.home-manifesto .manifesto-content h2 {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  font-size: clamp(2rem, 4.6vw, 5rem);
+  line-height: 0.98;
+  white-space: nowrap;
+  text-wrap: nowrap;
+}
+
+@media (max-width: 760px) {
+  .home-manifesto .manifesto-content h2 {
+    width: 100%;
+    max-width: 100%;
+    font-size: clamp(1.25rem, 8vw, 2.75rem);
+    line-height: 1.04;
+    white-space: normal;
+    text-wrap: initial;
   }
 }

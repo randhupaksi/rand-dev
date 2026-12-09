@@ -273,6 +273,26 @@ export function getPublicProjects(): ProjectSummary[] {
   })
 }
 
+const homeFeaturedProjectSlugs = [
+  'ranbience',
+  'ranmotion',
+  'rancode-lab',
+  'ranledger',
+  'rand-studio',
+  'ranfession',
+] as const
+
+export function getHomeFeaturedProjects(): ProjectSummary[] {
+  const publicProjectsBySlug = new Map(
+    getPublicProjects().map(project => [project.slug, project] as const),
+  )
+
+  return homeFeaturedProjectSlugs.flatMap(slug => {
+    const project = publicProjectsBySlug.get(slug)
+    return project ? [project] : []
+  })
+}
+
 export function getAdjacentProjects(slug: string): {
   previous: ProjectSummary | null
   next: ProjectSummary | null
