@@ -48,7 +48,10 @@ export default function AboutPage() {
             </picture>
           </div>
           <div>
-            <p className="type-body" data-page-hero-reveal="copy">
+            <span className="folio-label about-profile-badge" data-page-hero-reveal="prelude">
+              WHO I AM
+            </span>
+            <p className="type-body about-profile-copy" data-page-hero-reveal="copy">
               {editorial.aboutIntro}
             </p>
             <dl data-reveal data-reveal-motion="panel">
@@ -105,48 +108,74 @@ export default function AboutPage() {
             </div>
           </aside>
           <ol className="journey-list" ref={journeyRef}>
-            {journeyItems.map((item, index) => (
-              <li
-                key={item.title}
-                data-reveal
-                data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
-                data-scroll-item
-                data-scroll-index={index}
-                data-active={index === activeJourneyIndex}
-              >
-                <span className="journey-story-marker" aria-hidden="true">
-                  {String(index + 1).padStart(2, '0')}
-                </span>
-                <span className="folio-label">{item.period}</span>
-                <div>
-                  <h3>{item.title}</h3>
-                  <p>{item.organization}</p>
-                </div>
-                <div>
-                  <p>{item.description}</p>
-                  {item.organizationHref && (
-                    <a
-                      className="folio-text-link"
-                      href={item.organizationHref}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      Visit organization <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                  )}
-                  {item.evidence && (
-                    <a
-                      className="folio-text-link"
-                      href={item.evidence.href}
-                      target="_blank"
-                      rel="noreferrer"
-                    >
-                      {item.evidence.label} <ArrowUpRight size={16} aria-hidden="true" />
-                    </a>
-                  )}
-                </div>
-              </li>
-            ))}
+            {journeyItems.map((item, index) => {
+              const project = item.projectSlug
+                ? publicProjects.find(({ slug }) => slug === item.projectSlug)
+                : undefined
+
+              return (
+                <li
+                  key={item.title}
+                  data-reveal
+                  data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
+                  data-scroll-item
+                  data-scroll-index={index}
+                  data-active={index === activeJourneyIndex}
+                >
+                  <span className="journey-story-marker" aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <span className="folio-label">{item.period}</span>
+                  <div>
+                    <h3>{item.title}</h3>
+                    <p>{item.organization}</p>
+                  </div>
+                  <div>
+                    <p>{item.description}</p>
+                    {item.metric && (
+                      <div
+                        className="journey-milestone"
+                        aria-label={`${item.metric.value} ${item.metric.label}`}
+                      >
+                        <strong>{item.metric.value}</strong>
+                        <span>{item.metric.label}</span>
+                      </div>
+                    )}
+                    {item.organizationHref && (
+                      <a
+                        className="folio-text-link"
+                        href={item.organizationHref}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        Visit organization <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                    {item.evidence && (
+                      <a
+                        className="folio-text-link"
+                        href={item.evidence.href}
+                        target="_blank"
+                        rel="noreferrer"
+                      >
+                        {item.evidence.label} <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                    {project?.links.demo && (
+                      <a
+                        className="folio-text-link"
+                        href={project.links.demo}
+                        target="_blank"
+                        rel="noreferrer"
+                        aria-label={`Visit ${project.name} live website`}
+                      >
+                        Visit attendance website <ArrowUpRight size={16} aria-hidden="true" />
+                      </a>
+                    )}
+                  </div>
+                </li>
+              )
+            })}
           </ol>
         </div>
       </section>

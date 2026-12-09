@@ -21,6 +21,11 @@ export type JourneyItem = {
   organizationHref?: string
   description: string
   kind: JourneyKind
+  projectSlug?: string
+  metric?: {
+    value: string
+    label: string
+  }
   evidence?: {
     label: string
     href: string

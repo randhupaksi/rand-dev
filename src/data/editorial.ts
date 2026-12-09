@@ -3,6 +3,6 @@ export const editorial = {
   intro:
     'I build responsive product and dashboard UI, plus interactive websites. My work with Matik Creative Technology began as an internship and continued as a freelance collaboration.',
   aboutIntro:
-    'I’m a Freelance Frontend Developer focused on responsive product and dashboard UI and interactive websites. At Matik Creative Technology, I started as an intern and continued as a freelance collaborator. I also build independent software and learning projects.',
+    'I’m a freelance frontend developer focused on responsive product and dashboard UI, interactive websites, and independent software and learning projects. I currently work with Matik Creative Technology, where I began as an intern and continued as a freelance collaborator.',
   closing: 'Contact Randhu about freelance frontend, product UI, and interactive website projects.',
 }

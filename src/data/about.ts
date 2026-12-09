@@ -1,4 +1,5 @@
 import type { FaqGroup, JourneyItem, ProfileHighlight, SkillGroup } from '@/types/about'
+import { attendanceExperience } from '@/data/experience'
 
 export const profileHighlights: ProfileHighlight[] = [
   {
@@ -89,7 +90,7 @@ export const aboutFacts: { label: string; value: string; detail: string; href?: 
   },
   {
     label: 'Recognition',
-    value: 'Student of the Year',
+    value: 'Best Student of the Year',
     detail: 'Citra Negara Awards 2026 · May 2026',
   },
 ]
@@ -106,7 +107,7 @@ export const journeyItems: JourneyItem[] = [
   },
   {
     period: 'May 2026',
-    title: 'Student of The Year',
+    title: 'Best Student of the Year',
     organization: 'Citra Negara Awards 2026 · SMK Citra Negara Depok',
     description: 'Recognized through the Citra Negara Awards 2026.',
     kind: 'award',
@@ -122,6 +123,11 @@ export const journeyItems: JourneyItem[] = [
     description:
       'Received an award for creating Citra Negara Attendance System, a digital attendance platform for the SMK Citra Negara Depok community.',
     kind: 'award',
+    projectSlug: 'absensi-cn',
+    metric: {
+      value: attendanceExperience.milestone,
+      label: attendanceExperience.milestoneUnit,
+    },
     evidence: {
       label: 'View school announcement',
       href: 'https://www.instagram.com/p/DcxmlwZBPpP/?stkn=OTdqZDNudjMxZnZn',
