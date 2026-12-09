@@ -41,6 +41,8 @@ export const projects: ProjectSummary[] = [
       'The public site for Randhu’s independent digital studio. It explains website and design services, sets expectations around project scope, and turns a browser-only brief into a copyable summary or an email draft when contact is configured.',
     thumbnail: {
       src: '/images/project/rand-studio/overview.jpg',
+      srcSet:
+        '/images/project/rand-studio/overview-640.webp 640w, /images/project/rand-studio/overview-1120.webp 1120w',
       alt: 'RandStudio homepage with its studio introduction, project call to action, and website mockup.',
     },
     stack: ['React 19', 'TypeScript', 'Vite 8', 'Tailwind CSS 4', 'GSAP', 'Lenis'],
@@ -63,6 +65,8 @@ export const projects: ProjectSummary[] = [
       'A collection of 50 ambient scenes across plants, creatures, weather, water, and light. Visitors tune a live preview, then copy or download the reusable SVG animation source.',
     thumbnail: {
       src: '/images/project/ranbience/overview.jpg',
+      srcSet:
+        '/images/project/ranbience/overview-640.webp 640w, /images/project/ranbience/overview-1120.webp 1120w',
       alt: 'Ranbience homepage with an ambient wildflower scene and motion preview.',
     },
     stack: ['React', 'TypeScript', 'Vite', 'SVG', 'GSAP'],
@@ -89,6 +93,8 @@ export const projects: ProjectSummary[] = [
       'A bilingual path with 42 lessons across nine sections: two visual introductions without code, followed by 40 guided animation practices with editable examples and live previews.',
     thumbnail: {
       src: '/images/project/ranmotion/overview.jpg',
+      srcSet:
+        '/images/project/ranmotion/overview-640.webp 640w, /images/project/ranmotion/overview-1120.webp 1120w',
       alt: 'RanMotion homepage with a GSAP motion study, code sample, and live preview controls.',
     },
     stack: ['React 19', 'TypeScript', 'Vite', 'GSAP', 'CodeMirror', 'Zod'],
@@ -115,6 +121,8 @@ export const projects: ProjectSummary[] = [
       'A bilingual frontend learning path with 272 core lessons, nine checkpoints, and nine self-reviewed projects. Optional Tailwind CSS and Vibe Coding paths extend the catalog to 341 lessons.',
     thumbnail: {
       src: '/images/project/rancode-lab/overview.jpg',
+      srcSet:
+        '/images/project/rancode-lab/overview-640.webp 640w, /images/project/rancode-lab/overview-1120.webp 1120w',
       alt: 'Rancode Lab homepage introducing hands-on programming with an editable web example and browser preview.',
     },
     stack: [
@@ -151,6 +159,8 @@ export const projects: ProjectSummary[] = [
       'An Indonesian finance app that keeps its default ledger in the browser and works offline. It connects wallets and obligations with budgets, recurring plans, CSV reconciliation, reports, and recovery; cloud sync is optional.',
     thumbnail: {
       src: '/images/project/ranledger/overview.jpg',
+      srcSet:
+        '/images/project/ranledger/overview-640.webp 640w, /images/project/ranledger/overview-1120.webp 1120w',
       alt: 'RanLedger finance overview in a fresh workspace, with local storage and wallet summaries visible.',
     },
     stack: [
@@ -187,6 +197,8 @@ export const projects: ProjectSummary[] = [
       'A digital letter that starts with a single-screen invitation, moves into scroll-led chapters, and keeps its main confession behind the reader’s deliberate Reveal action. Optional ambience is generated locally and starts off.',
     thumbnail: {
       src: '/images/project/ranfession/overview.jpg',
+      srcSet:
+        '/images/project/ranfession/overview-640.webp 640w, /images/project/ranfession/overview-1120.webp 1120w',
       alt: 'Ranfession opening invitation with an unopened envelope and a Begin action.',
     },
     stack: ['React 19', 'TypeScript', 'Vite', 'GSAP', 'ScrollTrigger', 'Zod', 'Web Audio API'],

@@ -8,6 +8,7 @@ type ResponsiveImageProps = Omit<
 > & {
   src: string
   srcSet?: string
+  highDensityJpegSrcSet?: string
   sizes?: string
   alt: string
   className?: string
@@ -17,6 +18,7 @@ type ResponsiveImageProps = Omit<
 export function ResponsiveImage({
   src,
   srcSet,
+  highDensityJpegSrcSet,
   sizes = '100vw',
   alt,
   className,
@@ -25,6 +27,14 @@ export function ResponsiveImage({
 }: ResponsiveImageProps) {
   return (
     <picture className={cn('block', className)}>
+      {highDensityJpegSrcSet ? (
+        <source
+          media="(min-width: 1100px) and (min-resolution: 1.5dppx)"
+          type="image/jpeg"
+          srcSet={highDensityJpegSrcSet}
+          sizes={sizes}
+        />
+      ) : null}
       {srcSet ? <source type="image/webp" srcSet={srcSet} sizes={sizes} /> : null}
       <img src={src} alt={alt} className={cn(imageClassName)} {...imageProps} />
     </picture>
