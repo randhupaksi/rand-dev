@@ -7,23 +7,35 @@ export function SiteNavbar() {
   const [open, setOpen] = useState(false)
   const [hidden, setHidden] = useState(false)
   const location = useLocation()
+  const hiddenRef = useRef(false)
+  const idleTimerRef = useRef<number | undefined>(undefined)
   const headerRef = useRef<HTMLElement>(null)
   const toggleRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
     setOpen(false)
+    hiddenRef.current = false
     setHidden(false)
+    if (idleTimerRef.current !== undefined) {
+      window.clearTimeout(idleTimerRef.current)
+      idleTimerRef.current = undefined
+    }
   }, [location.pathname])
   useEffect(() => {
     const desktopMedia = window.matchMedia('(min-width: 761px)')
     let previousY = window.scrollY
     let framePending = false
     let frameId: number | undefined
-    let idleTimer: number | undefined
+    let scrollDirection: 'down' | 'up' | null = null
+
+    const setNavbarHidden = (next: boolean) => {
+      hiddenRef.current = next
+      setHidden(next)
+    }
 
     const clearIdleTimer = () => {
-      if (idleTimer === undefined) return
-      window.clearTimeout(idleTimer)
-      idleTimer = undefined
+      if (idleTimerRef.current === undefined) return
+      window.clearTimeout(idleTimerRef.current)
+      idleTimerRef.current = undefined
     }
 
     const cancelPendingFrame = () => {
@@ -45,10 +57,11 @@ export function SiteNavbar() {
       clearIdleTimer()
       cancelPendingFrame()
       previousY = Math.max(0, window.scrollY)
+      scrollDirection = null
       if (!desktopMedia.matches && (headerRef.current?.contains(document.activeElement) ?? false)) {
         document.getElementById('main-content')?.focus({ preventScroll: true })
       }
-      setHidden(false)
+      setNavbarHidden(false)
     }
 
     desktopMedia.addEventListener('change', onBreakpointChange)
@@ -62,11 +75,25 @@ export function SiteNavbar() {
       const focusInsideNavbar = focusVisibleInsideNavbar()
 
       if (!desktopMedia.matches || open || focusInsideNavbar || currentY < 120) {
-        setHidden(false)
+        clearIdleTimer()
+        scrollDirection = null
+        setNavbarHidden(false)
       } else if (delta > 8 && currentY > 200) {
-        setHidden(true)
+        scrollDirection = 'down'
+        setNavbarHidden(true)
+        scheduleIdleReveal(2000, 'down')
       } else if (delta < -5) {
-        setHidden(false)
+        scrollDirection = 'up'
+        clearIdleTimer()
+        setNavbarHidden(false)
+      } else if (delta > 0) {
+        scrollDirection = 'down'
+        if (hiddenRef.current) scheduleIdleReveal(2000, 'down')
+      } else if (delta < 0) {
+        scrollDirection = 'up'
+        if (hiddenRef.current) scheduleIdleReveal(220, 'up')
+      } else if (hiddenRef.current && scrollDirection) {
+        scheduleIdleReveal(scrollDirection === 'down' ? 2000 : 220, scrollDirection)
       }
 
       previousY = currentY
@@ -74,18 +101,27 @@ export function SiteNavbar() {
       frameId = undefined
     }
 
-    const showAfterScrollIdle = () => {
-      idleTimer = undefined
-      if (!desktopMedia.matches || open || focusVisibleInsideNavbar()) return
-      setHidden(false)
+    const scheduleIdleReveal = (delay: number, direction: 'down' | 'up') => {
+      clearIdleTimer()
+      if (!desktopMedia.matches || open || !hiddenRef.current || focusVisibleInsideNavbar()) return
+
+      idleTimerRef.current = window.setTimeout(() => {
+        idleTimerRef.current = undefined
+        if (
+          !desktopMedia.matches ||
+          open ||
+          !hiddenRef.current ||
+          scrollDirection !== direction ||
+          focusVisibleInsideNavbar()
+        ) {
+          return
+        }
+        setNavbarHidden(false)
+      }, delay)
     }
 
     const onScroll = () => {
       clearIdleTimer()
-      if (desktopMedia.matches && !open) {
-        idleTimer = window.setTimeout(showAfterScrollIdle, 220)
-      }
-
       if (framePending) {
         return
       }
@@ -101,7 +137,7 @@ export function SiteNavbar() {
       clearIdleTimer()
       cancelPendingFrame()
     }
-  }, [open])
+  }, [location.pathname, open])
   useEffect(() => {
     if (!open) return
     const escape = (event: KeyboardEvent) => {
@@ -119,7 +155,14 @@ export function SiteNavbar() {
       className="folio-navbar"
       data-hidden={hidden}
       data-menu-open={open}
-      onFocusCapture={() => setHidden(false)}
+      onFocusCapture={() => {
+        hiddenRef.current = false
+        setHidden(false)
+        if (idleTimerRef.current !== undefined) {
+          window.clearTimeout(idleTimerRef.current)
+          idleTimerRef.current = undefined
+        }
+      }}
     >
       <Link to="/" className="folio-brand" aria-label="RandhuPaksi home">
         RandhuPaksi

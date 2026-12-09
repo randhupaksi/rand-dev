@@ -9,6 +9,21 @@ import { usePageMeta } from '@/hooks/use-page-meta'
 import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
 import { SectionHeading } from '@/components/ui/section-heading'
 import { useReveal } from '@/hooks/use-reveal'
+import type { SocialKey } from '@/types/site'
+
+function getSocialHandle(key: SocialKey, href: string) {
+  try {
+    const segments = new URL(href).pathname.split('/').filter(Boolean)
+    if (key === 'linkedin' && segments[0] === 'in' && segments[1]) {
+      return `in/${decodeURIComponent(segments[1])}`
+    }
+
+    const username = segments.at(-1)
+    return username ? `@${decodeURIComponent(username)}` : null
+  } catch {
+    return null
+  }
+}
 
 export default function ContactPage() {
   usePageMeta(
@@ -103,26 +118,33 @@ export default function ContactPage() {
             <ul className="contact-social-list">
               {socialLinks
                 .filter(link => link.href)
-                .map(link => (
-                  <li key={link.key}>
-                    <a
-                      className="contact-social-link"
-                      href={link.href!}
-                      target="_blank"
-                      rel="noreferrer"
-                      data-reveal
-                      data-reveal-motion="side-right"
-                    >
-                      <SocialIcon
-                        socialKey={link.key}
-                        className="contact-profile-icon"
-                        aria-hidden="true"
-                      />
-                      <span>{link.label}</span>
-                      <ArrowUpRight className="contact-profile-arrow" aria-hidden="true" />
-                    </a>
-                  </li>
-                ))}
+                .map(link => {
+                  const handle = getSocialHandle(link.key, link.href!)
+
+                  return (
+                    <li key={link.key}>
+                      <a
+                        className="contact-social-link"
+                        href={link.href!}
+                        target="_blank"
+                        rel="noreferrer"
+                        data-reveal
+                        data-reveal-motion="side-right"
+                      >
+                        <SocialIcon
+                          socialKey={link.key}
+                          className="contact-profile-icon"
+                          aria-hidden="true"
+                        />
+                        <span className="contact-social-copy">
+                          <span>{link.label}</span>
+                          {handle ? <span className="contact-social-handle">{handle}</span> : null}
+                        </span>
+                        <ArrowUpRight className="contact-profile-arrow" aria-hidden="true" />
+                      </a>
+                    </li>
+                  )
+                })}
             </ul>
           </section>
         </div>

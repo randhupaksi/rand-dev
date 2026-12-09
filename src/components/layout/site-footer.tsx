@@ -54,7 +54,7 @@ export function SiteFooter() {
 
         <section className="footer-focus" aria-labelledby="footer-focus-title" data-reveal>
           <p className="footer-eyebrow">Current focus</p>
-          <h2 id="footer-focus-title">Frontend &amp; product UI</h2>
+          <h2 id="footer-focus-title">Freelancer Frontend Developer</h2>
           <p>Web applications, responsive interfaces, and interactive experiences.</p>
           <Link to="/contact">
             Discuss a collaboration <ArrowUpRight size={17} aria-hidden="true" />

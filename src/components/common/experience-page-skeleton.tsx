@@ -121,7 +121,22 @@ export function ExperiencePageSkeleton() {
         </div>
       </header>
 
-      <section className="folio-section experience-primary-section">
+      <section className="folio-section experience-impact-section">
+        <header className="folio-heading">
+          <Shape className="experience-skeleton-eyebrow" />
+          <div>
+            <Shape className="experience-skeleton-title experience-skeleton-title--impact" />
+            <Lines />
+          </div>
+        </header>
+        <div className="experience-impact-grid">
+          <RecognitionCardSkeleton />
+          <ImpactCardSkeleton />
+          <SecondaryCardSkeleton />
+        </div>
+      </section>
+
+      <section className="folio-section paper-field experience-primary-section">
         <header className="folio-heading">
           <Shape className="experience-skeleton-eyebrow" />
           <div>
@@ -147,21 +162,6 @@ export function ExperiencePageSkeleton() {
             ))}
           </ul>
         </article>
-      </section>
-
-      <section className="folio-section paper-field experience-secondary-section">
-        <header className="folio-heading">
-          <Shape className="experience-skeleton-eyebrow" />
-          <div>
-            <Shape className="experience-skeleton-title" />
-            <Lines />
-          </div>
-        </header>
-        <div className="experience-impact-grid">
-          <RecognitionCardSkeleton />
-          <ImpactCardSkeleton />
-          <SecondaryCardSkeleton />
-        </div>
       </section>
     </div>
   )

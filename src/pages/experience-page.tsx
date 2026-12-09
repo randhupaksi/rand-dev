@@ -42,31 +42,39 @@ export default function ExperiencePage() {
                   I build responsive product and dashboard UI, as well as interactive websites, with
                   care for how each interface works in practice.
                 </p>
-                <Link className="folio-text-link experience-intro-link" to="/contact">
+                <Link
+                  className="folio-text-link experience-intro-link"
+                  to="/contact"
+                  data-page-hero-reveal="action"
+                >
                   Discuss freelance work <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
               </div>
             </div>
             <section className="experience-glance" aria-labelledby="experience-glance-title">
-              <h2 id="experience-glance-title" className="folio-label">
+              <h2
+                id="experience-glance-title"
+                className="folio-label"
+                data-page-hero-reveal="support"
+              >
                 Experience at a glance
               </h2>
               <ol className="experience-glance-list">
-                <li className="experience-glance-row">
+                <li className="experience-glance-row" data-page-hero-reveal="support">
                   <span className="experience-glance-index">01</span>
                   <div>
                     <h3>Product &amp; dashboard UI</h3>
                     <p>Matik Creative Technology / Internship to freelance</p>
                   </div>
                 </li>
-                <li className="experience-glance-row">
+                <li className="experience-glance-row" data-page-hero-reveal="support">
                   <span className="experience-glance-index">02</span>
                   <div>
                     <h3>Citra Negara Attendance System</h3>
                     <p>Solo developer / School operations</p>
                   </div>
                 </li>
-                <li className="experience-glance-row">
+                <li className="experience-glance-row" data-page-hero-reveal="support">
                   <span className="experience-glance-index">03</span>
                   <div>
                     <h3>Mentorship &amp; recognition</h3>
@@ -79,42 +87,9 @@ export default function ExperiencePage() {
         </div>
       </header>
 
-      <section className="folio-section experience-primary-section">
+      <section className="folio-section experience-impact-section">
         <SectionHeading
           index="01"
-          label="Professional experience"
-          title={
-            <>
-              Internship to <em>freelance</em>
-            </>
-          }
-        >
-          Frontend features and product delivery at Matik Creative Technology.
-        </SectionHeading>
-
-        <article className="experience-feature-card" data-reveal data-reveal-motion="panel">
-          <div className="experience-feature-overview">
-            <div className="experience-feature-meta">
-              <span className="folio-label">01 / Work</span>
-              <span className="experience-stage">{matikExperience.stage}</span>
-            </div>
-            <h3>{matikExperience.organization}</h3>
-            <p>{matikExperience.introduction}</p>
-          </div>
-          <ul className="experience-contributions">
-            {matikExperience.contributions.map(item => (
-              <li key={item.label}>
-                <span className="folio-label">{item.label}</span>
-                <p>{item.detail}</p>
-              </li>
-            ))}
-          </ul>
-        </article>
-      </section>
-
-      <section className="folio-section paper-field experience-secondary-section">
-        <SectionHeading
-          index="02"
           label="Selected impact & recognition"
           title={
             <>
@@ -126,17 +101,18 @@ export default function ExperiencePage() {
         </SectionHeading>
 
         <div className="experience-impact-grid">
-          <article
-            className="experience-secondary-card experience-recognition-card"
-            data-reveal
-            data-reveal-motion="side-left"
-          >
-            <div className="experience-secondary-meta">
+          <article className="experience-secondary-card experience-recognition-card">
+            <div className="experience-secondary-meta" data-reveal data-reveal-motion="badge">
               <span className="folio-label">01 / School recognition</span>
             </div>
             <div className="experience-recognition-list">
               <div className="experience-recognition-entry experience-recognition-entry--student">
-                <div className="experience-recognition-entry-inner experience-recognition-entry-inner--student">
+                <div
+                  className="experience-recognition-entry-inner experience-recognition-entry-inner--student"
+                  data-reveal
+                  data-reveal-motion="feature-left"
+                  data-reveal-cascade
+                >
                   <a
                     className="experience-recognition-link"
                     href={recognitionExperience.postHref}
@@ -144,9 +120,17 @@ export default function ExperiencePage() {
                     rel="noreferrer"
                     aria-label="View the Student of the Year award post on LinkedIn"
                   >
-                    <h3>{recognitionExperience.title}</h3>
-                    <p>{recognitionExperience.description}</p>
-                    <span className="experience-recognition-preview-frame">
+                    <h3 data-reveal-step="title" data-reveal-motion="headline">
+                      {recognitionExperience.title}
+                    </h3>
+                    <p data-reveal-step="copy" data-reveal-motion="side-left">
+                      {recognitionExperience.description}
+                    </p>
+                    <span
+                      className="experience-recognition-preview-frame"
+                      data-reveal-step="media"
+                      data-reveal-motion="image"
+                    >
                       <img
                         className="experience-recognition-preview-image"
                         src={recognitionExperience.previewImage}
@@ -165,7 +149,11 @@ export default function ExperiencePage() {
                         </span>
                       </span>
                     </span>
-                    <span className="experience-recognition-cta">
+                    <span
+                      className="experience-recognition-cta"
+                      data-reveal-step="action"
+                      data-reveal-motion="badge"
+                    >
                       <SocialIcon
                         socialKey="linkedin"
                         className="experience-recognition-platform-icon"
@@ -179,7 +167,12 @@ export default function ExperiencePage() {
                 </div>
               </div>
               <div className="experience-recognition-entry experience-recognition-entry--innovator">
-                <div className="experience-recognition-entry-inner experience-recognition-entry-inner--innovator">
+                <div
+                  className="experience-recognition-entry-inner experience-recognition-entry-inner--innovator"
+                  data-reveal
+                  data-reveal-motion="feature-right"
+                  data-reveal-cascade
+                >
                   <a
                     className="experience-recognition-link"
                     href={attendanceWebsiteRecognition.announcementHref}
@@ -187,9 +180,17 @@ export default function ExperiencePage() {
                     rel="noreferrer"
                     aria-label="View the School Digital Innovator announcement on Instagram"
                   >
-                    <h3>{attendanceWebsiteRecognition.title}</h3>
-                    <p>{attendanceWebsiteRecognition.description}</p>
-                    <span className="experience-recognition-preview-frame experience-recognition-preview-frame--innovator">
+                    <h3 data-reveal-step="title" data-reveal-motion="headline">
+                      {attendanceWebsiteRecognition.title}
+                    </h3>
+                    <p data-reveal-step="copy" data-reveal-motion="side-right">
+                      {attendanceWebsiteRecognition.description}
+                    </p>
+                    <span
+                      className="experience-recognition-preview-frame experience-recognition-preview-frame--innovator"
+                      data-reveal-step="media"
+                      data-reveal-motion="image"
+                    >
                       <img
                         className="experience-recognition-preview-image"
                         src={attendanceWebsiteRecognition.previewImage}
@@ -208,7 +209,11 @@ export default function ExperiencePage() {
                         </span>
                       </span>
                     </span>
-                    <span className="experience-recognition-cta">
+                    <span
+                      className="experience-recognition-cta"
+                      data-reveal-step="action"
+                      data-reveal-motion="badge"
+                    >
                       <SocialIcon
                         socialKey="instagram"
                         className="experience-recognition-platform-icon"
@@ -228,22 +233,34 @@ export default function ExperiencePage() {
             className="experience-impact-featured experience-impact-featured--compact"
             data-reveal
             data-reveal-motion="panel"
+            data-reveal-cascade
           >
             <div className="experience-impact-overview">
-              <div className="experience-secondary-meta">
+              <div className="experience-secondary-meta" data-reveal-step="frame">
                 <span className="folio-label">02 / {attendanceExperience.role}</span>
                 <span className="experience-impact-context">School operations</span>
               </div>
-              <h3>{attendanceExperience.title}</h3>
-              <p>{attendanceExperience.description}</p>
+              <h3 data-reveal-step="title" data-reveal-motion="headline">
+                {attendanceExperience.title}
+              </h3>
+              <p data-reveal-step="copy" data-reveal-motion="side-left">
+                {attendanceExperience.description}
+              </p>
               <div className="experience-impact-actions">
                 <Link
                   className="folio-text-link experience-case-link"
                   to={attendanceExperience.caseStudyHref}
+                  data-reveal-step="action"
+                  data-reveal-motion="side-left"
                 >
                   Project details <ArrowUpRight size={16} aria-hidden="true" />
                 </Link>
-                <aside className="experience-impact-milestone" aria-label="Current user count">
+                <aside
+                  className="experience-impact-milestone"
+                  aria-label="Current user count"
+                  data-reveal-step="stat"
+                  data-reveal-motion="badge"
+                >
                   <span className="folio-label">Current user count</span>
                   <span className="experience-milestone-line">
                     <span className="experience-milestone-value">
@@ -262,14 +279,23 @@ export default function ExperiencePage() {
             className="experience-secondary-card experience-mentorship-card"
             data-reveal
             data-reveal-motion="side-right"
+            data-reveal-cascade
           >
-            <div className="experience-secondary-meta">
+            <div className="experience-secondary-meta" data-reveal-step="frame">
               <span className="folio-label">03 / Mentorship</span>
               <span className="experience-instructor-role">{mentoringExperience.role}</span>
             </div>
-            <h3>{mentoringExperience.title}</h3>
-            <p>{mentoringExperience.description}</p>
-            <span className="experience-recognition-preview-frame experience-mentorship-photo-frame">
+            <h3 data-reveal-step="title" data-reveal-motion="headline">
+              {mentoringExperience.title}
+            </h3>
+            <p data-reveal-step="copy" data-reveal-motion="side-left">
+              {mentoringExperience.description}
+            </p>
+            <span
+              className="experience-recognition-preview-frame experience-mentorship-photo-frame"
+              data-reveal-step="media"
+              data-reveal-motion="image"
+            >
               <img
                 className="experience-recognition-preview-image"
                 src={mentoringExperience.previewImage}
@@ -283,6 +309,52 @@ export default function ExperiencePage() {
             </span>
           </article>
         </div>
+      </section>
+
+      <section className="folio-section paper-field experience-primary-section">
+        <SectionHeading
+          index="02"
+          label="Professional experience"
+          title={
+            <>
+              Internship to <em>freelance</em>
+            </>
+          }
+        >
+          Frontend features and product delivery at Matik Creative Technology.
+        </SectionHeading>
+
+        <article
+          className="experience-feature-card"
+          data-reveal
+          data-reveal-motion="panel"
+          data-reveal-cascade
+        >
+          <div className="experience-feature-overview">
+            <div className="experience-feature-meta" data-reveal-step="frame">
+              <span className="folio-label">PRODUCT DEVELOPMENT</span>
+              <span className="experience-stage">{matikExperience.stage}</span>
+            </div>
+            <h3 data-reveal-step="title" data-reveal-motion="headline">
+              {matikExperience.organization}
+            </h3>
+            <p data-reveal-step="copy" data-reveal-motion="side-left">
+              {matikExperience.introduction}
+            </p>
+          </div>
+          <ul
+            className="experience-contributions"
+            data-reveal-step="action"
+            data-reveal-motion="panel"
+          >
+            {matikExperience.contributions.map(item => (
+              <li key={item.label}>
+                <span className="folio-label">{item.label}</span>
+                <p>{item.detail}</p>
+              </li>
+            ))}
+          </ul>
+        </article>
       </section>
     </div>
   )

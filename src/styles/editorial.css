@@ -41,6 +41,20 @@ body:has(.experience-intro) {
   pointer-events: none;
 }
 
+@media (max-width: 760px) {
+  .folio-app:has(.contact-intro) > .folio-footer::after,
+  .folio-app:has(.experience-intro) > .folio-footer::after {
+    position: absolute;
+    z-index: -1;
+    top: 100%;
+    right: calc(50% - 50vw + 5px);
+    left: calc(50% - 50vw + 5px);
+    height: calc(var(--folio-bottom-navigation-height) + env(safe-area-inset-bottom) + 1rem);
+    background: var(--background);
+    content: '';
+    pointer-events: none;
+  }
+}
 .folio-app {
   max-width: var(--folio-width);
   margin: auto;
@@ -474,18 +488,6 @@ body:has(.experience-intro) {
   .folio-navbar-spacer {
     display: block;
     flex: 0 0 calc(var(--folio-navbar-height) + var(--folio-navbar-offset));
-  }
-
-  .folio-app:has(.contact-intro) .folio-navbar-spacer::before {
-    position: fixed;
-    z-index: 49;
-    top: 0;
-    right: 0;
-    left: 0;
-    height: calc(var(--folio-navbar-height) + var(--folio-navbar-offset));
-    background: var(--paper);
-    content: '';
-    pointer-events: none;
   }
 
   .folio-app main [id]:not(#main-content) {
