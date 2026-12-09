@@ -4,19 +4,43 @@ export const profileHighlights: ProfileHighlight[] = [
   {
     projectSlug: 'ranbience',
     fact: '50 ambient SVG scenes',
+    teaser: 'Tune 50 animated scenes across plants, weather, water, and light.',
     description: 'An ambient scene library with adjustable previews and reusable SVG exports.',
   },
   {
     projectSlug: 'ranledger',
     fact: 'Local-first · works offline',
+    teaser: 'Manage budgets, recurring plans, reconciliation, and reports—even offline.',
     description:
       'A personal finance app for wallets, budgets, recurring plans, CSV reconciliation, and reports, with optional cloud sync.',
   },
   {
     projectSlug: 'ranmotion',
     fact: '42 lessons · 40 GSAP practices',
+    teaser: 'Edit GSAP examples and preview each motion as you learn.',
     description:
       'A bilingual GSAP workshop with visual lessons, editable animation practice, and live previews.',
+  },
+  {
+    projectSlug: 'rancode-lab',
+    fact: '272 core lessons · 341 with optional tracks',
+    teaser: 'Follow 272 lessons across nine checkpoints; optional tracks extend it to 341.',
+    description:
+      'A bilingual programming curriculum with nine checkpoints, self-reviewed projects, and browser-based coding labs.',
+  },
+  {
+    projectSlug: 'rand-studio',
+    fact: 'Client-side project brief',
+    teaser: 'Shape a project brief into clear scope, a summary, or an email draft.',
+    description:
+      'An independent digital studio site that clarifies service fit and turns a project brief into a copyable summary or email draft.',
+  },
+  {
+    projectSlug: 'ranfession',
+    fact: 'Reader-controlled reveal',
+    teaser: 'Move through scroll-led chapters and reveal the letter when ready.',
+    description:
+      'An interactive digital letter paced through scroll-led chapters, with its main reveal deliberate and optional ambience off by default.',
   },
 ]
 

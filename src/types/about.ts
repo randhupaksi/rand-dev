@@ -1,6 +1,7 @@
 export type ProfileHighlight = {
   projectSlug: string
   fact: string
+  teaser: string
   description: string
 }
 

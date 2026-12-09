@@ -2,7 +2,7 @@ import { ArrowUpRight } from 'lucide-react'
 import type { CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import { SectionHeading } from '@/components/ui/section-heading'
-import { WorkIndex } from '@/components/common/work-index'
+import { FeaturedWorkExplorer } from '@/components/sections/featured-work-explorer'
 import { aboutFacts, journeyItems, profileHighlights, skillGroups } from '@/data/about'
 import { editorial } from '@/data/editorial'
 import { getPublicProjects } from '@/data/projects'
@@ -75,56 +75,9 @@ export default function AboutPage() {
           </div>
         </div>
       </header>
-      <section className="folio-section paper-field about-featured-projects">
-        <SectionHeading
-          index="01"
-          label="Three featured personal projects"
-          title={
-            <>
-              Projects in <em>context</em>
-            </>
-          }
-        />
-        <WorkIndex
-          projects={highlightProjects}
-          highlights={profileHighlights}
-          interaction="scroll-reveal"
-        />
-      </section>
-      <section className="folio-section">
-        <SectionHeading
-          index="02"
-          label="Skills & additional experience"
-          title={
-            <>
-              Frontend, API & <em>UI/UX</em>
-            </>
-          }
-        />
-        <div className="skill-list">
-          {skillGroups.map((group, index) => (
-            <article
-              key={group.title}
-              data-reveal
-              data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
-            >
-              <div className="skill-card-heading">
-                {group.isAdditional ? (
-                  <p className="folio-label skill-card-eyebrow">Additional skill</p>
-                ) : null}
-                <h3>{group.title}</h3>
-              </div>
-              <div>
-                <p>{group.description}</p>
-                <p className="skill-items">{group.items.join(' / ')}</p>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
       <section className="folio-section paper-field">
         <SectionHeading
-          index="03"
+          index="01"
           label="Experience & education"
           title={
             <>
@@ -196,6 +149,54 @@ export default function AboutPage() {
             ))}
           </ol>
         </div>
+      </section>
+      <section className="folio-section">
+        <SectionHeading
+          index="02"
+          label="Skills & additional experience"
+          title={
+            <>
+              Frontend, API & <em>UI/UX</em>
+            </>
+          }
+        />
+        <div className="skill-list">
+          {skillGroups.map((group, index) => (
+            <article
+              key={group.title}
+              data-reveal
+              data-reveal-motion={index % 2 === 0 ? 'side-left' : 'side-right'}
+              data-reveal-cascade
+            >
+              <div className="skill-card-heading" data-reveal-step="frame">
+                {group.isAdditional ? (
+                  <p className="folio-label skill-card-eyebrow">Additional skill</p>
+                ) : null}
+                <h3 data-reveal-step="title" data-reveal-motion="headline">
+                  {group.title}
+                </h3>
+              </div>
+              <div data-reveal-step="copy" data-reveal-motion="side-left">
+                <p>{group.description}</p>
+                <p className="skill-items" data-reveal-step="action" data-reveal-motion="badge">
+                  {group.items.join(' / ')}
+                </p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+      <section className="folio-section paper-field about-featured-projects">
+        <SectionHeading
+          index="03"
+          label="Six featured personal projects"
+          title={
+            <>
+              Projects in <em>context</em>
+            </>
+          }
+        />
+        <FeaturedWorkExplorer projects={highlightProjects} />
       </section>
       <section
         className="about-project-cta"

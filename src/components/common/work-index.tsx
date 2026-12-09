@@ -12,16 +12,19 @@ import {
 } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { ArrowUpRight, ChevronDown, Plus } from 'lucide-react'
+import { ArrowUpRight, ChevronDown, Plus, School } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 import { ResponsiveImage } from '@/components/common/responsive-image'
+import { scheduleScrollTriggerRefresh } from '@/lib/schedule-scroll-trigger-refresh'
 import type { ProfileHighlight } from '@/types/about'
 import type { ProjectSummary } from '@/types/project'
 
 type WorkIndexProps = {
   projects: ProjectSummary[]
   highlights?: ProfileHighlight[]
+  columnsPerRow?: number
+  variant?: 'default' | 'project-highlights'
   interaction?:
     'selected' | 'hover-accordion' | 'scroll-reveal' | 'expanded-list' | 'pinned-sequence'
 }
@@ -44,7 +47,13 @@ const projectMarkAssets: Record<string, string> = {
   ranfession: '/project-icons/ranfession.svg',
 }
 
-export function WorkIndex({ projects, highlights, interaction = 'selected' }: WorkIndexProps) {
+export function WorkIndex({
+  projects,
+  highlights,
+  columnsPerRow,
+  variant = 'default',
+  interaction = 'selected',
+}: WorkIndexProps) {
   const isPinnedSequence = interaction === 'pinned-sequence'
   const [sequenceAvailable, setSequenceAvailable] = useState(false)
   const [sequenceBypassed, setSequenceBypassed] = useState(false)
@@ -507,10 +516,10 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
         },
       })
     })
-    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+    const cancelScheduledRefresh = scheduleScrollTriggerRefresh()
 
     return () => {
-      window.cancelAnimationFrame(refreshFrame)
+      cancelScheduledRefresh()
       triggers.forEach(trigger => trigger.kill())
     }
   }, [activate, isMobileViewport, isScrollReveal, projects.length])
@@ -518,8 +527,8 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
   useLayoutEffect(() => {
     if (!(isScrollReveal && isMobileViewport)) return
 
-    const refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
-    return () => window.cancelAnimationFrame(refreshFrame)
+    const cancelScheduledRefresh = scheduleScrollTriggerRefresh()
+    return cancelScheduledRefresh
   }, [autoOpenIndices, isMobileViewport, isScrollReveal, manualOpenIndices])
   useLayoutEffect(() => {
     if (!isHoverAccordion) return
@@ -615,10 +624,219 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
     }
   }, [activeIndex, isHoverAccordion, stopFlipAnimations])
 
+  const isProjectActive = (index: number) =>
+    isExpandedList
+      ? true
+      : isScrollReveal
+        ? isMobileViewport
+          ? autoOpenIndices.has(index)
+          : manualOpenIndices.has(index) ||
+            (hoveredIndex === index && !manualClosedIndices.has(index))
+        : index === activeIndex
+
+  const renderWorkStoryCard = (project: ProjectSummary, index: number) => {
+    const isActive = isProjectActive(index)
+    const detailsId = 'work-story-details-' + project.slug
+    const highlight = highlights?.find(item => item.projectSlug === project.slug)
+    const isProjectHighlight = variant === 'project-highlights'
+
+    return (
+      <article
+        key={project.slug}
+        className={
+          'work-story-card' + (isProjectHighlight ? ' work-story-card--project-highlight' : '')
+        }
+        data-project-slug={project.slug}
+        data-work-story-card
+        data-work-story-index={index}
+        data-active={isActive}
+        data-reveal={isExpandedList ? true : undefined}
+        data-reveal-motion={
+          isExpandedList ? (index % 2 === 0 ? 'feature-left' : 'feature-right') : undefined
+        }
+        data-reveal-cascade={isExpandedList ? true : undefined}
+        aria-hidden={sequenceMode ? !isActive : undefined}
+        inert={sequenceMode && !isActive ? true : undefined}
+        style={{ '--story-order': index } as CSSProperties}
+        onFocusCapture={() => handleCardFocus(index)}
+        onBlurCapture={event => handleCardBlur(index, event)}
+        onKeyDownCapture={event => handleCardKeyDown(index, event)}
+        onPointerEnter={event => {
+          handleCardPointerEnter(index, event)
+          handleScrollRevealPointerEnter(index, event)
+        }}
+        onPointerLeave={event => {
+          handleCardPointerLeave(event)
+          handleScrollRevealPointerLeave(index, event)
+        }}
+      >
+        <div
+          className="work-story-surface"
+          aria-hidden="true"
+          data-reveal-step="media"
+          data-reveal-motion="image"
+        >
+          <div className="work-story-art">
+            {project.thumbnail?.src ? (
+              <ResponsiveImage
+                src={project.thumbnail.src}
+                srcSet={project.thumbnail.srcSet}
+                highDensityJpegSrcSet={
+                  isProjectHighlight && project.thumbnail.src.endsWith('.jpg')
+                    ? `${project.thumbnail.src} 1440w`
+                    : undefined
+                }
+                sizes={
+                  isProjectHighlight
+                    ? '(max-width: 760px) 100vw, 64vw'
+                    : '(max-width: 760px) 100vw, (max-width: 1100px) 38vw, 58vw'
+                }
+                alt=""
+                loading={index === 0 ? 'eager' : 'lazy'}
+                fetchPriority={index === 0 ? 'high' : 'auto'}
+                decoding="async"
+                className="size-full"
+                imageClassName={`size-full object-cover${project.slug === 'absensi-cn' ? ' media-image--trim-bottom' : ''}`}
+              />
+            ) : (
+              <span className="work-story-fallback" aria-hidden="true">
+                {project.name}
+              </span>
+            )}
+            <span className="work-story-shade" aria-hidden="true" />
+          </div>
+        </div>
+        {isExpandedList ? (
+          <div
+            className="work-story-heading"
+            data-reveal-step="title"
+            data-reveal-motion="headline"
+          >
+            <span className="work-story-index">{String(index + 1).padStart(2, '0')}</span>
+            <h2 className="work-story-name">{project.name}</h2>
+            <span className="work-story-category">{project.category}</span>
+            <span className="work-story-project-mark" aria-hidden="true">
+              {projectMarkAssets[project.slug] ? (
+                <img src={projectMarkAssets[project.slug]} alt="" decoding="async" />
+              ) : project.slug === 'absensi-cn' ? (
+                <School size={20} strokeWidth={1.7} />
+              ) : (
+                <span>
+                  {project.name
+                    .split(/\s+/)
+                    .map(word => word.charAt(0))
+                    .join('')
+                    .slice(0, 2)
+                    .toUpperCase()}
+                </span>
+              )}
+            </span>
+          </div>
+        ) : (
+          <button
+            className={
+              'work-story-toggle' +
+              (isProjectHighlight ? ' work-story-toggle--project-highlight' : '')
+            }
+            type="button"
+            aria-label={(isActive ? 'Showing ' : 'Show ') + project.name + ' project details'}
+            aria-expanded={isActive}
+            aria-controls={detailsId}
+            ref={element => {
+              toggleRefs.current[index] = element
+            }}
+            onClick={event => handleToggleClick(index, event)}
+          >
+            <span className="work-story-index">{String(index + 1).padStart(2, '0')}</span>
+            {isProjectHighlight ? (
+              <span className="project-highlight-copy">
+                <span className="work-story-name">{project.name}</span>
+                <span className="work-story-teaser">{highlight?.teaser ?? project.summary}</span>
+                <span className="work-story-category">{project.category}</span>
+              </span>
+            ) : (
+              <>
+                <span className="work-story-name">{project.name}</span>
+                <span className="work-story-category">{project.category}</span>
+              </>
+            )}
+            {isProjectHighlight ? (
+              <span className="work-story-project-mark" aria-hidden="true">
+                {projectMarkAssets[project.slug] ? (
+                  <img src={projectMarkAssets[project.slug]} alt="" decoding="async" />
+                ) : project.slug === 'absensi-cn' ? (
+                  <School size={20} strokeWidth={1.7} />
+                ) : (
+                  <span>
+                    {project.name
+                      .split(/\s+/)
+                      .map(word => word.charAt(0))
+                      .join('')
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </span>
+                )}
+              </span>
+            ) : null}
+            <span className="work-story-expand" aria-hidden="true">
+              {isScrollReveal ? <ChevronDown /> : <Plus />}
+            </span>
+          </button>
+        )}
+        <div
+          id={detailsId}
+          className="work-story-details"
+          data-reveal-step={isExpandedList ? 'copy' : undefined}
+          data-reveal-motion={isExpandedList ? 'side-left' : undefined}
+          hidden={!isExpandedList && !isHoverAccordion && !isActive}
+          aria-hidden={!isActive}
+          inert={isHoverAccordion || isScrollReveal ? !isActive : undefined}
+        >
+          {highlight ? <p className="work-story-fact">{highlight.fact}</p> : null}
+          <p>{highlight?.description ?? project.summary}</p>
+          {!highlight ? (
+            <ul aria-label={`${project.name} focus areas`}>
+              {project.focusAreas.slice(0, 2).map(area => (
+                <li key={area}>{area}</li>
+              ))}
+            </ul>
+          ) : null}
+          <div
+            className="work-story-actions"
+            data-reveal-step={isExpandedList ? 'action' : undefined}
+            data-reveal-motion={isExpandedList ? 'badge' : undefined}
+          >
+            <Link to={`/projects/${project.slug}`}>
+              Project details <ArrowUpRight aria-hidden="true" />
+            </Link>
+            {project.links.demo ? (
+              <a href={project.links.demo} target="_blank" rel="noreferrer">
+                Live product <ArrowUpRight aria-hidden="true" />
+              </a>
+            ) : null}
+          </div>
+        </div>
+      </article>
+    )
+  }
+
+  const projectRowSize = Math.max(0, Math.floor(columnsPerRow ?? 0))
+  const projectRows =
+    projectRowSize > 0
+      ? Array.from({ length: Math.ceil(projects.length / projectRowSize) }, (_, rowIndex) => {
+          const startIndex = rowIndex * projectRowSize
+          return projects.slice(startIndex, startIndex + projectRowSize).map((project, index) => ({
+            project,
+            index: startIndex + index,
+          }))
+        })
+      : null
+
   return (
     <div
       className={
         'work-story-explorer' +
+        (variant === 'project-highlights' ? ' work-story-explorer--project-highlights' : '') +
         (isHoverAccordion ? ' work-story-explorer--accordion' : '') +
         (isPinnedSequence ? ' work-story-explorer--sequence' : '') +
         (isExpandedList ? ' work-story-explorer--expanded-list' : '')
@@ -628,139 +846,43 @@ export function WorkIndex({ projects, highlights, interaction = 'selected' }: Wo
     >
       <div
         ref={railRef}
-        className="work-story-rail"
+        className={'work-story-rail' + (projectRows ? ' work-story-rail--rows' : '')}
         role="group"
-        aria-label={isExpandedList ? 'Project list' : 'Select a project to explore'}
+        aria-label={
+          isExpandedList
+            ? 'Project list'
+            : projectRows
+              ? 'Featured personal projects'
+              : 'Select a project to explore'
+        }
         onPointerLeave={event => {
           if (isFineHoverPointer(event)) schedulePointerClose()
         }}
       >
-        {projects.map((project, index) => {
-          const isActive = isExpandedList
-            ? true
-            : isScrollReveal
-              ? isMobileViewport
-                ? autoOpenIndices.has(index)
-                : manualOpenIndices.has(index) ||
-                  (hoveredIndex === index && !manualClosedIndices.has(index))
-              : index === activeIndex
-          const detailsId = 'work-story-details-' + project.slug
-          const highlight = highlights?.find(item => item.projectSlug === project.slug)
-
-          return (
-            <article
-              key={project.slug}
-              className="work-story-card"
-              data-work-story-card
-              data-work-story-index={index}
-              data-active={isActive}
-              aria-hidden={sequenceMode ? !isActive : undefined}
-              inert={sequenceMode && !isActive ? true : undefined}
-              style={{ '--story-order': index } as CSSProperties}
-              onFocusCapture={() => handleCardFocus(index)}
-              onBlurCapture={event => handleCardBlur(index, event)}
-              onKeyDownCapture={event => handleCardKeyDown(index, event)}
-              onPointerEnter={event => {
-                handleCardPointerEnter(index, event)
-                handleScrollRevealPointerEnter(index, event)
-              }}
-              onPointerLeave={event => {
-                handleCardPointerLeave(event)
-                handleScrollRevealPointerLeave(index, event)
-              }}
-            >
-              <div className="work-story-surface" aria-hidden="true">
-                <div className="work-story-art">
-                  {project.thumbnail?.src ? (
-                    <ResponsiveImage
-                      src={project.thumbnail.src}
-                      srcSet={project.thumbnail.srcSet}
-                      sizes="(max-width: 760px) 100vw, (max-width: 1100px) 38vw, 58vw"
-                      alt=""
-                      loading={index === 0 ? 'eager' : 'lazy'}
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
-                      decoding="async"
-                      className="size-full"
-                      imageClassName={`size-full object-cover${project.slug === 'absensi-cn' ? ' media-image--trim-bottom' : ''}`}
-                    />
-                  ) : (
-                    <span className="work-story-fallback" aria-hidden="true">
-                      {project.name}
-                    </span>
-                  )}
-                  <span className="work-story-shade" aria-hidden="true" />
-                </div>
-              </div>
-              {isExpandedList ? (
-                <div className="work-story-heading">
-                  <span className="work-story-index">{String(index + 1).padStart(2, '0')}</span>
-                  <h2 className="work-story-name">{project.name}</h2>
-                  <span className="work-story-category">{project.category}</span>
-                  <span className="work-story-project-mark" aria-hidden="true">
-                    {projectMarkAssets[project.slug] ? (
-                      <img src={projectMarkAssets[project.slug]} alt="" decoding="async" />
-                    ) : (
-                      <span>
-                        {project.name
-                          .split(/\s+/)
-                          .map(word => word.charAt(0))
-                          .join('')
-                          .slice(0, 2)
-                          .toUpperCase()}
-                      </span>
-                    )}
-                  </span>
-                </div>
-              ) : (
-                <button
-                  className="work-story-toggle"
-                  type="button"
-                  aria-label={(isActive ? 'Showing ' : 'Show ') + project.name + ' project details'}
-                  aria-expanded={isActive}
-                  aria-controls={detailsId}
-                  ref={element => {
-                    toggleRefs.current[index] = element
-                  }}
-                  onClick={event => handleToggleClick(index, event)}
+        {projectRows
+          ? projectRows.map((row, rowIndex) => {
+              const firstIndex = row[0]?.index ?? 0
+              const lastIndex = row[row.length - 1]?.index ?? firstIndex
+              return (
+                <div
+                  key={`project-row-${rowIndex}`}
+                  className={
+                    'work-story-row' +
+                    (variant === 'project-highlights' ? ' work-story-row--project-highlights' : '')
+                  }
+                  data-active={
+                    variant === 'project-highlights'
+                      ? row.some(({ index }) => isProjectActive(index))
+                      : undefined
+                  }
+                  role="group"
+                  aria-label={`Featured projects ${firstIndex + 1} to ${lastIndex + 1}`}
                 >
-                  <span className="work-story-index">{String(index + 1).padStart(2, '0')}</span>
-                  <span className="work-story-name">{project.name}</span>
-                  <span className="work-story-category">{project.category}</span>
-                  <span className="work-story-expand" aria-hidden="true">
-                    {isScrollReveal ? <ChevronDown /> : <Plus />}
-                  </span>
-                </button>
-              )}
-              <div
-                id={detailsId}
-                className="work-story-details"
-                hidden={!isExpandedList && !isHoverAccordion && !isActive}
-                aria-hidden={!isActive}
-                inert={isHoverAccordion || isScrollReveal ? !isActive : undefined}
-              >
-                {highlight ? <p className="work-story-fact">{highlight.fact}</p> : null}
-                <p>{highlight?.description ?? project.summary}</p>
-                {!highlight ? (
-                  <ul aria-label={`${project.name} focus areas`}>
-                    {project.focusAreas.slice(0, 2).map(area => (
-                      <li key={area}>{area}</li>
-                    ))}
-                  </ul>
-                ) : null}
-                <div className="work-story-actions">
-                  <Link to={`/projects/${project.slug}`}>
-                    Project details <ArrowUpRight aria-hidden="true" />
-                  </Link>
-                  {project.links.demo ? (
-                    <a href={project.links.demo} target="_blank" rel="noreferrer">
-                      Live product <ArrowUpRight aria-hidden="true" />
-                    </a>
-                  ) : null}
+                  {row.map(({ project, index }) => renderWorkStoryCard(project, index))}
                 </div>
-              </div>
-            </article>
-          )
-        })}
+              )
+            })
+          : projects.map(renderWorkStoryCard)}
       </div>
       {!isExpandedList ? (
         <div className="work-story-status" aria-live="polite" aria-atomic="true">

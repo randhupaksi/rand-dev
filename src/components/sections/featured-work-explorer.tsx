@@ -16,31 +16,31 @@ export function FeaturedWorkExplorer({ projects }: { projects: ProjectSummary[] 
   }
 
   return (
-    <div className="home-featured-grid">
+    <div className="featured-project-grid">
       {projects.map((project, index) => (
         <article
-          className="home-featured-card"
+          className="featured-project-card"
           key={project.slug}
           data-reveal
           data-reveal-motion={index % 2 === 0 ? 'feature-left' : 'feature-right'}
         >
           <Link
-            className="home-featured-card-preview-link"
+            className="featured-project-card-preview-link"
             to={'/projects/' + project.slug}
             aria-label={'Open ' + project.name + ' project details'}
           >
             <div
               className={
                 project.slug === 'absensi-cn'
-                  ? 'home-featured-card-preview is-cover'
-                  : 'home-featured-card-preview'
+                  ? 'featured-project-card-preview is-cover'
+                  : 'featured-project-card-preview'
               }
             >
               {project.thumbnail?.src ? (
                 <ResponsiveImage
                   src={project.thumbnail.src}
                   srcSet={project.thumbnail.srcSet}
-                  sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 899px) calc((100vw - 3.5rem) / 2), (max-width: 1199px) calc((100vw - 4rem) / 3), (max-width: 1599px) calc((100vw - 7rem) / 4), calc((100vw - 8rem) / 4)"
+                  sizes="(max-width: 639px) calc(100vw - 2.5rem), (max-width: 900px) calc((100vw - 3.5rem) / 2), calc((100vw - 6rem) / 3)"
                   alt={project.thumbnail.alt}
                   loading={index === 0 ? 'eager' : 'lazy'}
                   fetchPriority={index === 0 ? 'high' : 'auto'}
@@ -49,18 +49,18 @@ export function FeaturedWorkExplorer({ projects }: { projects: ProjectSummary[] 
                   imageClassName={`size-full object-contain${project.slug === 'absensi-cn' ? ' media-image--trim-bottom' : ''}`}
                 />
               ) : (
-                <span className="home-featured-card-preview-fallback" aria-hidden="true">
+                <span className="featured-project-card-preview-fallback" aria-hidden="true">
                   {project.name}
                 </span>
               )}
             </div>
           </Link>
-          <div className="home-featured-card-copy">
+          <div className="featured-project-card-copy">
             <p className="folio-label">
               {featuredCategoryLabels[project.slug] ?? project.category}
             </p>
             <h3>{project.name}</h3>
-            <div className="home-featured-card-actions">
+            <div className="featured-project-card-actions">
               <Link to={'/projects/' + project.slug}>
                 Project details <ArrowUpRight aria-hidden="true" />
               </Link>

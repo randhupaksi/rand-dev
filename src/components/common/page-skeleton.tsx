@@ -2,6 +2,7 @@ import { useLocation } from 'react-router-dom'
 import { ExperiencePageSkeleton } from '@/components/common/experience-page-skeleton'
 import { profileHighlights, skillGroups } from '@/data/about'
 import { getPublicProjects, isPublicProjectSlug, projectExplorerSlugs } from '@/data/projects'
+import type { ProjectSummary } from '@/types/project'
 
 const publicProjects = getPublicProjects()
 const homeProjects = publicProjects.filter(project => project.slug !== 'ranfession')
@@ -99,21 +100,7 @@ function HomeSkeleton() {
             <Lines count={3} />
           </div>
         </div>
-        <div className="home-featured-grid page-skeleton-featured-grid">
-          {homeProjects.map(project => (
-            <article className="home-featured-card" key={project.slug}>
-              <Shape className="home-featured-card-preview page-skeleton-featured-preview" />
-              <div className="home-featured-card-copy">
-                <Shape className="page-skeleton-featured-label" />
-                <Shape className="page-skeleton-featured-name" />
-                <div className="home-featured-card-actions">
-                  <Shape className="page-skeleton-featured-action" />
-                  <Shape className="page-skeleton-featured-action page-skeleton-featured-action--secondary" />
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectHighlightsSkeleton projects={homeProjects} />
         <div className="page-skeleton-index-link">
           <Shape className="page-skeleton-link-copy" />
           <Shape className="page-skeleton-arrow page-skeleton-arrow--small" />
@@ -295,14 +282,19 @@ function StoryCardSkeleton({
   index,
   active = false,
   showProjectMark = false,
+  projectHighlight = false,
 }: {
   index: number
   active?: boolean
   showProjectMark?: boolean
+  projectHighlight?: boolean
 }) {
   return (
     <article
-      className="work-story-card page-skeleton-story-card"
+      className={
+        'work-story-card page-skeleton-story-card' +
+        (projectHighlight ? ' work-story-card--project-highlight' : '')
+      }
       data-work-story-card
       data-work-story-index={index}
       data-active={active}
@@ -314,10 +306,33 @@ function StoryCardSkeleton({
         </div>
         <span className="work-story-shade" />
       </div>
-      <div className={showProjectMark ? 'work-story-heading' : 'work-story-toggle'}>
+      <div
+        className={
+          showProjectMark
+            ? 'work-story-heading'
+            : 'work-story-toggle' +
+              (projectHighlight ? ' work-story-toggle--project-highlight' : '')
+        }
+      >
         <Shape className="work-story-index page-skeleton-story-index" />
-        <Shape className="work-story-name page-skeleton-story-name" />
-        <Shape className="work-story-category page-skeleton-story-category" />
+        {projectHighlight ? (
+          <span className="project-highlight-copy">
+            <Shape className="work-story-name page-skeleton-story-name" />
+            <span className="work-story-teaser page-skeleton-story-teaser" aria-hidden="true">
+              <Shape />
+              <Shape />
+            </span>
+            <Shape className="work-story-category page-skeleton-story-category" />
+          </span>
+        ) : (
+          <>
+            <Shape className="work-story-name page-skeleton-story-name" />
+            <Shape className="work-story-category page-skeleton-story-category" />
+          </>
+        )}
+        {projectHighlight ? (
+          <Shape className="work-story-project-mark page-skeleton-work-story-project-mark" />
+        ) : null}
         {showProjectMark ? (
           <Shape className="work-story-project-mark page-skeleton-story-mark" />
         ) : (
@@ -357,15 +372,54 @@ function StoryStatusSkeleton() {
   )
 }
 
-function FeatureHighlightsSkeleton() {
+function ProjectHighlightsSkeleton({ projects }: { projects: ProjectSummary[] }) {
+  const projectRows = Array.from({ length: Math.ceil(projects.length / 3) }, (_, rowIndex) =>
+    projects.slice(rowIndex * 3, rowIndex * 3 + 3).map((project, index) => ({
+      project,
+      index: rowIndex * 3 + index,
+    })),
+  )
+
   return (
-    <div className="work-story-explorer page-skeleton-about-work">
-      <div className="work-story-rail" role="group">
-        {highlightProjects.map((project, index) => (
-          <StoryCardSkeleton key={project.slug} index={index} />
+    <div className="work-story-explorer work-story-explorer--project-highlights page-skeleton-project-highlights">
+      <div className="work-story-rail work-story-rail--rows" role="group">
+        {projectRows.map((row, rowIndex) => (
+          <div
+            key={`project-row-${rowIndex}`}
+            className="work-story-row work-story-row--project-highlights"
+            role="group"
+            aria-label={`Featured projects ${rowIndex * 3 + 1} to ${rowIndex * 3 + row.length}`}
+            data-active="false"
+          >
+            {row.map(({ project, index }) => (
+              <StoryCardSkeleton key={project.slug} index={index} projectHighlight />
+            ))}
+          </div>
         ))}
       </div>
       <StoryStatusSkeleton />
+    </div>
+  )
+}
+
+function FeaturedProjectGridSkeleton({ projects }: { projects: ProjectSummary[] }) {
+  return (
+    <div className="featured-project-grid page-skeleton-featured-grid">
+      {projects.map(project => (
+        <article className="featured-project-card" key={project.slug}>
+          <Shape className="featured-project-card-preview page-skeleton-featured-preview" />
+          <div className="featured-project-card-copy">
+            <Shape className="page-skeleton-featured-label" />
+            <Shape className="page-skeleton-featured-name" />
+            <div className="featured-project-card-actions">
+              <Shape className="page-skeleton-featured-action" />
+              {project.links.demo ? (
+                <Shape className="page-skeleton-featured-action page-skeleton-featured-action--secondary" />
+              ) : null}
+            </div>
+          </div>
+        </article>
+      ))}
     </div>
   )
 }
@@ -422,7 +476,21 @@ function AboutSkeleton() {
 
       <section className="folio-section paper-field">
         <SectionHeading />
-        <FeatureHighlightsSkeleton />
+        <ol className="journey-list">
+          {Array.from({ length: 4 }, (_, index) => (
+            <li key={index}>
+              <Shape className="page-skeleton-eyebrow" />
+              <div>
+                <Shape className="page-skeleton-subheading" />
+                <Lines count={1} />
+              </div>
+              <div>
+                <Lines count={2} />
+                <Shape className="page-skeleton-action" />
+              </div>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section className="folio-section">
@@ -447,21 +515,7 @@ function AboutSkeleton() {
 
       <section className="folio-section paper-field">
         <SectionHeading />
-        <ol className="journey-list">
-          {Array.from({ length: 4 }, (_, index) => (
-            <li key={index}>
-              <Shape className="page-skeleton-eyebrow" />
-              <div>
-                <Shape className="page-skeleton-subheading" />
-                <Lines count={1} />
-              </div>
-              <div>
-                <Lines count={2} />
-                <Shape className="page-skeleton-action" />
-              </div>
-            </li>
-          ))}
-        </ol>
+        <FeaturedProjectGridSkeleton projects={highlightProjects} />
       </section>
 
       <section className="about-project-cta page-skeleton-about-cta">
@@ -646,7 +700,10 @@ function ContactSkeleton() {
                 <li key={index}>
                   <div className="contact-social-link">
                     <Shape className="contact-profile-icon page-skeleton-contact-icon" />
-                    <Shape className="page-skeleton-contact-social" />
+                    <span className="contact-social-copy">
+                      <Shape className="page-skeleton-contact-social" />
+                      <Shape className="page-skeleton-contact-social-handle" />
+                    </span>
                     <Shape className="contact-profile-arrow page-skeleton-contact-arrow" />
                   </div>
                 </li>

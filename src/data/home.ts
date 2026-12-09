@@ -19,10 +19,10 @@ export const expertiseItems: ExpertiseItem[] = [
     bullets: ['React', 'Next.js', 'TypeScript & JavaScript'],
   },
   {
-    title: 'Production school software',
+    title: 'Enterprise interfaces',
     description:
-      'The Citra Negara Attendance System supports school attendance, review, and reporting workflows for SMK Citra Negara Depok. Its case study documents the frontend and Go API architecture.',
-    bullets: ['Attendance review', 'School reporting', 'React, Go & MySQL'],
+      'I build dashboards and operational tools that make complex workflows easier to use. The Citra Negara Attendance System is one example, bringing attendance, review, and reporting into one place.',
+    bullets: ['DASHBOARDS', 'OPERATIONAL WORKFLOWS', 'REPORTING'],
   },
   {
     title: 'Interactive learning products',

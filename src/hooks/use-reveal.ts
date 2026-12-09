@@ -1,6 +1,7 @@
 import { useLayoutEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { scheduleScrollTriggerRefresh } from '@/lib/schedule-scroll-trigger-refresh'
 
 let scrollTriggerConfigured = false
 function configureScrollTrigger() {
@@ -62,6 +63,7 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
     configureScrollTrigger()
 
     let cleanupRevealSafety = () => {}
+    let cascadeTargets: HTMLElement[] = []
     const ctx = gsap.context(self => {
       if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
         return
@@ -133,9 +135,15 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
 
       const maskedElements = elements.filter(element => element.hasAttribute('data-reveal-mask'))
       const standardElements = elements.filter(element => !element.hasAttribute('data-reveal-mask'))
+      cascadeTargets = standardElements.filter(element =>
+        element.hasAttribute('data-reveal-cascade'),
+      )
 
       standardElements.forEach(element => {
         gsap.set(element, { autoAlpha: 0, ...getRevealPose(element, isCompactViewport) })
+        if (element.hasAttribute('data-reveal-cascade')) {
+          element.dataset.revealState = 'hidden'
+        }
       })
       maskedElements.forEach(element => {
         gsap.set(element, {
@@ -163,6 +171,11 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
           return
         }
 
+        batch.forEach(element => {
+          if (element.hasAttribute('data-reveal-cascade')) {
+            element.dataset.revealState = 'visible'
+          }
+        })
         gsap.set(batch, {
           willChange: isCompactViewport ? 'transform,opacity' : 'transform,opacity,clip-path',
         })
@@ -201,6 +214,11 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
           return
         }
 
+        resetBatch.forEach(element => {
+          if (element.hasAttribute('data-reveal-cascade')) {
+            element.dataset.revealState = 'hidden'
+          }
+        })
         gsap.set(resetBatch, {
           willChange: isCompactViewport ? 'transform,opacity' : 'transform,opacity,clip-path',
         })
@@ -514,12 +532,10 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
     }, scopeRef)
 
     let disposed = false
-    let refreshFrame = window.requestAnimationFrame(() => ScrollTrigger.refresh())
+    let cancelScheduledRefresh = scheduleScrollTriggerRefresh()
     const scheduleRefresh = () => {
-      window.cancelAnimationFrame(refreshFrame)
-      refreshFrame = window.requestAnimationFrame(() => {
-        if (!disposed) ScrollTrigger.refresh()
-      })
+      cancelScheduledRefresh()
+      cancelScheduledRefresh = scheduleScrollTriggerRefresh()
     }
     const resizeObserver =
       typeof ResizeObserver !== 'undefined' && scopeRef.current
@@ -536,12 +552,15 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
 
     return () => {
       disposed = true
-      window.cancelAnimationFrame(refreshFrame)
+      cancelScheduledRefresh()
       window.removeEventListener('resize', scheduleRefresh)
       window.removeEventListener('load', scheduleRefresh)
       window.visualViewport?.removeEventListener('resize', scheduleRefresh)
       resizeObserver?.disconnect()
       cleanupRevealSafety()
+      cascadeTargets.forEach(element => {
+        delete element.dataset.revealState
+      })
       ctx.revert()
     }
   }, [dependencyKey])

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 
 import { FaviconMark } from '@/components/common/favicon-mark'
 import { SocialLinks } from '@/components/common/social-links'
-import { FeaturedWorkExplorer } from '@/components/sections/featured-work-explorer'
+import { WorkIndex } from '@/components/common/work-index'
 import { ToolsSection } from '@/components/sections/tools-section'
 import { editorial } from '@/data/editorial'
 import { expertiseItems, processSteps } from '@/data/home'
@@ -111,7 +111,12 @@ export default function HomePage() {
             </p>
           </div>
         </div>
-        <FeaturedWorkExplorer projects={homeFeaturedProjects} />
+        <WorkIndex
+          projects={homeFeaturedProjects}
+          variant="project-highlights"
+          interaction="scroll-reveal"
+          columnsPerRow={3}
+        />
         <Link className="home-index-link" to="/projects" data-reveal>
           <span>See the full project index</span>
           <ArrowUpRight aria-hidden="true" />
@@ -123,7 +128,7 @@ export default function HomePage() {
           <span data-reveal data-section-reveal-part="eyebrow">
             02 / CURRENT ROLE
           </span>
-          <FaviconMark className="manifesto-brand-mark" />
+          <FaviconMark className="manifesto-brand-mark" data-reveal data-reveal-motion="badge" />
         </div>
         <div className="manifesto-content">
           <h2 data-reveal-mask data-section-reveal-part="title">
@@ -153,7 +158,7 @@ export default function HomePage() {
             What I work on
           </h2>
           <p data-reveal data-section-reveal-part="copy">
-            Frontend development, production school software, and interactive learning products.
+            Frontend development, enterprise UI, and interactive learning products.
           </p>
           <div className="capability-current" data-reveal data-reveal-motion="badge">
             <span className="folio-label">
