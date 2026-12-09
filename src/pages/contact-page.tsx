@@ -56,7 +56,11 @@ export default function ContactPage() {
           freelance collaboration.
         </p>
       </header>
-      <section className="folio-section paper-field contact-channels-section">
+      <section
+        className="folio-section paper-field contact-channels-section"
+        data-reveal-late
+        data-reveal-slow
+      >
         <SectionHeading
           index="01"
           label="Contact channels"
@@ -67,7 +71,12 @@ export default function ContactPage() {
           }
         />
         <div className="contact-profile-layout">
-          <section className="contact-profile-panel" aria-labelledby="contact-direct-title">
+          <section
+            className="contact-profile-panel"
+            aria-labelledby="contact-direct-title"
+            data-reveal
+            data-reveal-motion="panel"
+          >
             <h3 id="contact-direct-title" data-reveal data-reveal-motion="side-left">
               Get in touch
             </h3>
@@ -111,7 +120,12 @@ export default function ContactPage() {
               )}
             </div>
           </section>
-          <section className="contact-profile-panel" aria-labelledby="contact-online-title">
+          <section
+            className="contact-profile-panel"
+            aria-labelledby="contact-online-title"
+            data-reveal
+            data-reveal-motion="panel"
+          >
             <h3 id="contact-online-title" data-reveal data-reveal-motion="side-right">
               Find me online
             </h3>

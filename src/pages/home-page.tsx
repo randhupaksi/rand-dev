@@ -8,6 +8,7 @@ import { ToolsSection } from '@/components/sections/tools-section'
 import { editorial } from '@/data/editorial'
 import { expertiseItems, processSteps } from '@/data/home'
 import { getHomeFeaturedProjects } from '@/data/projects'
+import { routePaths } from '@/data/route-paths'
 import { siteIdentity } from '@/data/site'
 import { usePageMeta } from '@/hooks/use-page-meta'
 import { usePageHeroReveal } from '@/hooks/use-page-hero-reveal'
@@ -148,7 +149,7 @@ export default function HomePage() {
             <p>
               My work with Matik began as an internship and continued as a freelance collaboration.
             </p>
-            <Link className="manifesto-link" to="/about">
+            <Link className="manifesto-link" to={routePaths.experience}>
               Experience & education <ArrowUpRight size={18} aria-hidden="true" />
             </Link>
           </div>

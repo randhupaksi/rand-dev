@@ -1,0 +1,119 @@
+.site-entry-loader {
+  position: fixed;
+  z-index: 1000;
+  inset: 0;
+  display: grid;
+  min-height: 100vh;
+  min-height: 100dvh;
+  place-items: center;
+  padding: max(1.5rem, env(safe-area-inset-top)) max(1.5rem, env(safe-area-inset-right))
+    max(1.5rem, env(safe-area-inset-bottom)) max(1.5rem, env(safe-area-inset-left));
+  background: var(--background);
+  color: var(--foreground);
+  opacity: 1;
+  transition:
+    opacity 280ms var(--ease-standard),
+    visibility 280ms var(--ease-standard);
+}
+
+.site-entry-loader--dismissed {
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.site-entry-loader--dismissed .site-entry-loader__mark,
+.site-entry-loader--dismissed .site-entry-loader__track > span {
+  animation: none;
+}
+
+.site-entry-loader__content {
+  display: grid;
+  width: min(100%, 22rem);
+  justify-items: center;
+  text-align: center;
+}
+
+.site-entry-loader__mark {
+  width: 3.5rem;
+  height: 3.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 1rem;
+  animation: site-entry-mark-pulse 1.8s ease-in-out infinite;
+}
+
+.site-entry-loader__title {
+  margin: 1.15rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.055em;
+}
+
+.site-entry-loader__description {
+  margin: 0.45rem 0 0;
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+  line-height: 1.6;
+}
+
+.site-entry-loader__track {
+  position: relative;
+  display: block;
+  width: min(9rem, 60vw);
+  height: 2px;
+  margin-top: 1.4rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--border);
+}
+
+.site-entry-loader__track > span {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 38%;
+  border-radius: inherit;
+  background: var(--accent);
+  animation: site-entry-progress 1.2s var(--ease-standard) infinite;
+}
+
+@keyframes site-entry-progress {
+  from {
+    transform: translateX(-110%);
+  }
+
+  to {
+    transform: translateX(270%);
+  }
+}
+
+@keyframes site-entry-mark-pulse {
+  0%,
+  100% {
+    opacity: 0.82;
+    transform: translateY(0);
+  }
+
+  50% {
+    opacity: 1;
+    transform: translateY(-3px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .site-entry-loader,
+  .site-entry-loader__mark,
+  .site-entry-loader__track > span {
+    animation: none;
+    transition: none;
+  }
+
+  .site-entry-loader__mark {
+    opacity: 1;
+    transform: none;
+  }
+
+  .site-entry-loader__track > span {
+    width: 38%;
+    transform: translateX(0);
+  }
+}

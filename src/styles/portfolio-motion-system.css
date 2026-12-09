@@ -2210,7 +2210,11 @@
   }
 
   .contact-profile-value {
-    font-size: clamp(1.05rem, 5.4vw, 1.3rem);
+    font-size: clamp(0.82rem, 3.8vw, 1.05rem);
+  }
+
+  .contact-profile-secondary-value {
+    font-size: clamp(0.82rem, 3.8vw, 0.95rem);
   }
 
   .contact-faq-group-heading {

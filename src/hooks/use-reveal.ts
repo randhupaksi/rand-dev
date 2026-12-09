@@ -14,8 +14,20 @@ function configureScrollTrigger() {
 const revealSelector = '[data-reveal], [data-reveal-mask], [data-project-flow-reveal]'
 const sectionRevealSelector = '[data-section-reveal]'
 const sectionRevealPartSelector = '[data-section-reveal-part]'
-const getRevealDuration = (element: HTMLElement, defaultDuration: number) =>
-  element.hasAttribute('data-reveal-fast') ? defaultDuration * 0.8 : defaultDuration
+const getRevealDuration = (
+  element: HTMLElement,
+  defaultDuration: number,
+  isCompactViewport: boolean,
+) => {
+  if (element.hasAttribute('data-reveal-fast')) return defaultDuration * 0.8
+  if (isCompactViewport && element.closest('[data-reveal-slow]')) {
+    return defaultDuration * 1.35
+  }
+
+  return defaultDuration
+}
+const getRevealLineFraction = (element: HTMLElement, defaultFraction: number) =>
+  element.closest('[data-reveal-late]') ? Math.min(defaultFraction, 0.56) : defaultFraction
 
 type RevealPose = { x?: number; y: number; scale?: number; rotation?: number; scaleX?: number }
 
@@ -185,7 +197,8 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
           const isMasked = first.hasAttribute('data-reveal-mask')
           const isImage = first.dataset.revealMotion === 'image'
           const isLine = first.dataset.revealMotion === 'line'
-          const duration = getRevealDuration(first, motion.duration) * (isImage ? 1.12 : 1)
+          const duration =
+            getRevealDuration(first, motion.duration, isCompactViewport) * (isImage ? 1.12 : 1)
           gsap.to(group, {
             autoAlpha: 1,
             x: 0,
@@ -254,6 +267,7 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
       const revealHeadingGroup = (group: HTMLElement) => {
         const parts = Array.from(group.querySelectorAll<HTMLElement>(sectionRevealPartSelector))
         if (!parts.length) return
+        const headingDuration = getRevealDuration(group, motion.headingDuration, isCompactViewport)
 
         gsap.set(parts, { willChange: 'transform,opacity' })
         const timeline = gsap.timeline({
@@ -274,7 +288,7 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
               x: 0,
               y: 0,
               scale: 1,
-              duration: motion.headingDuration,
+              duration: headingDuration,
               stagger: motion.headingStagger,
               overwrite: 'auto',
             },
@@ -292,7 +306,7 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
               x: 0,
               y: 0,
               scale: 1,
-              duration: motion.headingDuration,
+              duration: headingDuration,
               stagger: motion.headingStagger,
               overwrite: 'auto',
             },
@@ -336,10 +350,13 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
         const bounds = isCompactViewport
           ? (initialMobileBounds.get(element) ?? element.getBoundingClientRect())
           : element.getBoundingClientRect()
-        return (
-          (isCompactViewport ? bounds.top < window.innerHeight : bounds.top <= revealLine) &&
-          bounds.bottom > 0
-        )
+        const elementRevealLine = isCompactViewport
+          ? element.closest('[data-reveal-late]')
+            ? window.innerHeight * getRevealLineFraction(element, motion.revealLine)
+            : window.innerHeight
+          : revealLine
+
+        return bounds.top <= elementRevealLine && bounds.bottom > 0
       })
 
       let recoveryFrame = 0
@@ -359,7 +376,11 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
             const bounds = target.getBoundingClientRect()
             const currentY = Number.parseFloat(String(gsap.getProperty(target, 'y'))) || 0
             const documentTop = bounds.top + window.scrollY - currentY
-            let revealLine = window.innerHeight * revealLineFraction
+            let revealLine =
+              window.innerHeight *
+              (isCompactViewport
+                ? getRevealLineFraction(target, revealLineFraction)
+                : revealLineFraction)
 
             if (isCompactViewport) {
               const lastReachableTop = documentTop - ScrollTrigger.maxScroll(window)
@@ -452,17 +473,18 @@ export function useReveal<T extends HTMLElement>(dependencyKey?: string) {
           const currentY = Number.parseFloat(String(gsap.getProperty(trigger, 'y'))) || 0
           const documentTop = trigger.getBoundingClientRect().top + window.scrollY - currentY
           const lastReachableTop = documentTop - ScrollTrigger.maxScroll(window)
-          const startLine =
-            lastReachableTop > window.innerHeight * revealLineFraction
-              ? window.innerHeight
-              : window.innerHeight * revealLineFraction
+          const revealLine = window.innerHeight * getRevealLineFraction(trigger, revealLineFraction)
+          const startLine = lastReachableTop > revealLine ? window.innerHeight : revealLine
 
           return documentTop - startLine
         }
 
         headingGroups.forEach(group => {
           const bounds = initialMobileBounds.get(group) ?? group.getBoundingClientRect()
-          if (bounds.top < window.innerHeight && bounds.bottom > 0) {
+          const headingRevealLine = group.closest('[data-reveal-late]')
+            ? window.innerHeight * getRevealLineFraction(group, motion.headingRevealLine)
+            : window.innerHeight
+          if (bounds.top <= headingRevealLine && bounds.bottom > 0) {
             revealHeading(group)
           }
 

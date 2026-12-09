@@ -5,6 +5,7 @@
 @import './styles/home-composition.css';
 @import './styles/page-skeleton.css';
 @import './styles/portfolio-motion-system.css';
+@import './styles/site-entry-loader.css';
 
 @font-face {
   font-family: 'Geist Sans';
