@@ -12,7 +12,7 @@ export type SeoRoute = {
   structuredData?: Record<string, unknown>
 }
 
-const portraitImage = '/images/profile/randhu-no-bg-clean.png'
+const portraitImage = '/images/profile/randhu-no-bg-clean.webp'
 const projectsDescription =
   'Selected case studies by Randhu Paksi Membumi, spanning production school software, interactive learning products, frontend interfaces, and product UI.'
 const contactDescription =

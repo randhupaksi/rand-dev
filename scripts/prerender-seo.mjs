@@ -174,9 +174,9 @@ try {
       resourceHrefs.add(href)
       return true
     })
-    if (route?.path === '/' && !resourceHrefs.has('/images/profile/randhu-no-bg-clean.avif')) {
+    if (route?.path === '/' && !resourceHrefs.has('/images/profile/randhu-no-bg-clean.webp')) {
       headResources.push(
-        '<link rel="preload" href="/images/profile/randhu-no-bg-clean.avif" as="image" type="image/avif" fetchpriority="high" />',
+        '<link rel="preload" href="/images/profile/randhu-no-bg-clean.webp" as="image" type="image/webp" fetchpriority="high" />',
       )
     }
 
@@ -455,9 +455,9 @@ async function verifyHttpOutput() {
       )
     }
 
-    const portraitResponse = await fetch(origin + '/images/profile/randhu-no-bg-clean.png')
+    const portraitResponse = await fetch(origin + '/images/profile/randhu-no-bg-clean.webp')
     assert.equal(portraitResponse.status, 200, 'Public profile image is unavailable.')
-    assert.match(portraitResponse.headers.get('content-type') ?? '', /^image\/png/)
+    assert.match(portraitResponse.headers.get('content-type') ?? '', /^image\/webp/)
 
     const cvResponse = await fetch(origin + '/files/Randhu_Paksi_Membumi_Frontend_Developer_CV.pdf')
     assert.equal(cvResponse.status, 200, 'Existing CV asset is unavailable.')

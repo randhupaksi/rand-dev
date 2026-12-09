@@ -72,10 +72,11 @@ export default function HomePage() {
                 R
               </span>
               <picture className="cover-portrait-picture">
-                <source srcSet="/images/profile/randhu-no-bg-clean.avif" type="image/avif" />
                 <img
-                  src="/images/profile/randhu-no-bg-clean.png"
+                  src="/images/profile/randhu-no-bg-clean.webp"
                   alt="Randhu Paksi Membumi"
+                  data-randhu-photo
+                  draggable={false}
                   loading="eager"
                   fetchPriority="high"
                   decoding="async"

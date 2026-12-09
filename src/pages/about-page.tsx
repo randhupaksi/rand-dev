@@ -37,10 +37,11 @@ export default function AboutPage() {
         <div className="about-profile">
           <div className="about-profile-portrait" data-page-hero-reveal="visual">
             <picture>
-              <source srcSet="/images/profile/randhu-no-bg-clean.avif" type="image/avif" />
               <img
-                src="/images/profile/randhu-no-bg-clean.png"
+                src="/images/profile/randhu-no-bg-clean.webp"
                 alt="Randhu Paksi Membumi"
+                data-randhu-photo
+                draggable={false}
                 fetchPriority="high"
                 loading="eager"
                 decoding="async"

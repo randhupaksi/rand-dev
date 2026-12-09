@@ -1,4 +1,10 @@
 /* Scroll-led, image-first compositions adapted from the local SPMB reference. */
+img[data-randhu-photo] {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .editorial-page a,
 .creative-home a {
   text-decoration: none;

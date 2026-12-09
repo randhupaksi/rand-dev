@@ -136,6 +136,8 @@ export default function ExperiencePage() {
                         className="experience-recognition-preview-image"
                         src={recognitionExperience.previewImage}
                         alt={recognitionExperience.previewAlt}
+                        data-randhu-photo
+                        draggable={false}
                         loading="lazy"
                         decoding="async"
                       />
@@ -196,6 +198,8 @@ export default function ExperiencePage() {
                         className="experience-recognition-preview-image"
                         src={attendanceWebsiteRecognition.previewImage}
                         alt={attendanceWebsiteRecognition.previewAlt}
+                        data-randhu-photo
+                        draggable={false}
                         loading="lazy"
                         decoding="async"
                       />
@@ -321,6 +325,8 @@ export default function ExperiencePage() {
                 className="experience-recognition-preview-image"
                 src={mentoringExperience.previewImage}
                 alt={mentoringExperience.previewAlt}
+                data-randhu-photo
+                draggable={false}
                 width={4096}
                 height={3072}
                 loading="lazy"
